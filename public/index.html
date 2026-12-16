@@ -3,328 +3,411 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Snowflake Screener Pro</title>
-  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0b1120" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="manifest" href="/manifest.json" />
+  <title>SnowflakeLab Screener</title>
   <style>
-    body { background-color: #0b1120; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; touch-action: manipulation; }
-    svg { touch-action: none; }
-    input[type="range"] { accent-color: #38bdf8; }
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card2: #1a2333;
+      --border: #263248;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 80px; max-width: 540px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; }
+    .brand-icon { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #38bdf8, #10b981); display: grid; place-items: center; color: #052e16; font-weight: 900; }
+    .badge { font-size: 0.68rem; padding: 3px 8px; border-radius: 999px; background: rgba(14,165,233,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); font-weight: 700; }
+    .sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .search-box { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; color: var(--text); font-size: 0.92rem; margin-bottom: 12px; outline: none; }
+    .search-box:focus { border-color: var(--accent); }
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill { white-space: nowrap; background: var(--card2); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .pill.active { background: var(--accent); color: #031525; border-color: var(--accent); font-weight: 800; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+    .top-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .score-big { font-size: 1.9rem; font-weight: 800; color: var(--green); line-height: 1; }
+    .score-big span { font-size: 1rem; color: var(--muted); font-weight: 600; }
+    canvas { display: block; margin: 0 auto; touch-action: none; }
+    .sliders { display: grid; gap: 10px; margin-top: 12px; }
+    .sl-row { display: grid; grid-template-columns: 78px 1fr 34px; align-items: center; gap: 10px; font-size: 0.82rem; }
+    .sl-row input[type=range] { width: 100%; accent-color: #38bdf8; height: 6px; }
+    .sl-val { text-align: right; color: var(--green); font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    select { width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px; font-size: 0.8rem; }
+    .range-block { margin-top: 10px; }
+    .range-head { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .range-head b { color: #38bdf8; }
+    .chk-line { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.82rem; color: var(--text); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; margin: 12px 0; scrollbar-width: none; }
+    .tab { padding: 6px 12px; border-radius: 8px; background: var(--card2); color: var(--muted); font-size: 0.78rem; font-weight: 700; border: 1px solid var(--border); cursor: pointer; white-space: nowrap; }
+    .tab.active { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+    .chk-item { display: flex; gap: 10px; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 8px; align-items: flex-start; }
+    .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+    .dot.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+    .dot.no { background: rgba(244,63,94,0.14); color: var(--red); border: 1px solid var(--red); }
+    .stock-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 10px; cursor: pointer; }
+    .stock-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .st-top { display: flex; justify-content: space-between; align-items: center; }
+    .st-tk { font-weight: 800; font-size: 1rem; color: #38bdf8; }
+    .st-pr { font-weight: 800; font-size: 0.95rem; }
+    .st-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.73rem; }
+    .tag { background: var(--card2); padding: 3px 8px; border-radius: 6px; color: var(--muted); border: 1px solid var(--border); }
+    .tag.up { color: var(--green); border-color: rgba(16,185,129,0.4); }
+    .links { display: flex; gap: 8px; margin-top: 10px; }
+    .links a { flex: 1; text-align: center; text-decoration: none; background: var(--card2); color: var(--text); font-size: 0.76rem; font-weight: 700; padding: 7px; border-radius: 8px; border: 1px solid var(--border); }
   </style>
 </head>
-<body class="pb-16">
-
-  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800 px-4 py-3 flex justify-between items-center">
+<body>
+  <header>
     <div>
-      <h1 class="text-base font-bold tracking-tight text-white flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        Snowflake Screener
-      </h1>
-      <p id="lastUpdate" class="text-[11px] text-slate-400">Caricamento database...</p>
+      <div class="brand"><div class="brand-icon">★</div> SnowflakeLab <span class="badge">LIVE</span></div>
+      <div class="sub" id="statusTxt">Caricamento database...</div>
     </div>
-    <div class="text-right">
-      <span id="matchCount" class="text-sm font-bold text-sky-400">0</span>
-      <span class="text-xs text-slate-400 block">azioni trovate</span>
+    <div style="text-align:right">
+      <div style="font-weight:800;color:#38bdf8;font-size:1.1rem" id="countTxt">0</div>
+      <div class="sub">trovate</div>
     </div>
   </header>
 
-  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+  <input type="text" id="searchInput" class="search-box" placeholder="Cerca ticker o azienda (es. DECK, ENEL, NU, ASML)..." />
 
-    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl">
-      <div class="flex justify-between items-center mb-1">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Trascina i vertici (Soglia Minima)</span>
-        <button onclick="resetFilters()" class="text-xs text-sky-400 hover:underline">Reset</button>
-      </div>
+  <div class="pills" id="quickPills"></div>
 
-      <div class="relative flex justify-center items-center my-1">
-        <svg id="snowflakeSvg" viewBox="0 0 320 300" class="w-full max-w-[300px] h-auto select-none">
-          <g id="gridRings" stroke="#1e293b" stroke-width="1" fill="none"></g>
-          <g id="axesLines" stroke="#334155" stroke-width="1"></g>
-          <polygon id="filterPoly" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"></polygon>
-          <g id="axisLabels" class="text-[11px] font-bold fill-slate-200"></g>
-          <g id="handlesGroup"></g>
-        </svg>
-      </div>
-
-      <div class="grid grid-cols-5 gap-1 text-center pt-2 border-t border-slate-800/80 text-[11px]">
-        <div><span class="text-slate-400 block">Valore</span><strong id="v0" class="text-sky-400 text-sm">2</strong>/6</div>
-        <div><span class="text-slate-400 block">Futuro</span><strong id="v1" class="text-sky-400 text-sm">2</strong>/6</div>
-        <div><span class="text-slate-400 block">Passato</span><strong id="v2" class="text-sky-400 text-sm">2</strong>/6</div>
-        <div><span class="text-slate-400 block">Salute</span><strong id="v3" class="text-sky-400 text-sm">2</strong>/6</div>
-        <div><span class="text-slate-400 block">Divid.</span><strong id="v4" class="text-sky-400 text-sm">0</strong>/6</div>
-      </div>
-    </section>
-
-    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-      <div class="grid grid-cols-2 gap-2">
-        <div>
-          <label class="text-[11px] text-slate-400 block mb-1">Mercato</label>
-          <select id="regionFilter" onchange="applyFilters()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
-            <option value="ALL">Tutti (USA + Europa)</option>
-            <option value="USA">Solo USA (Wall Street)</option>
-            <option value="Europa">Solo Europa / Biotech EU</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-[11px] text-slate-400 block mb-1">Capitalizzazione</label>
-          <select id="capFilter" onchange="applyFilters()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
-            <option value="ALL">Tutte (Small / Mid / Large)</option>
-            <option value="Small Cap">Small Cap (300M - 2B)</option>
-            <option value="Mid Cap">Mid Cap (2B - 10B)</option>
-            <option value="Large Cap">Large Cap (&gt; 10B)</option>
-          </select>
-        </div>
-      </div>
-
+  <div class="card">
+    <div class="top-row">
       <div>
-        <div class="flex justify-between text-xs mb-1">
-          <span class="text-slate-300">Max distanza dal Minimo 52 sett.:</span>
-          <strong id="low52Val" class="text-emerald-400">+200%</strong>
-        </div>
-        <input type="range" id="low52Slider" min="5" max="200" step="5" value="200" oninput="applyFilters()" class="w-full" />
-        <div class="flex justify-between text-[10px] text-slate-500">
-          <span>Vicino ai minimi (+5%)</span>
-          <span>Qualsiasi (+200%)</span>
-        </div>
+        <div style="font-weight:800;font-size:1.05rem" id="selTitle">Soglia Minima Snowflake</div>
+        <div class="sub" id="selSub">Trascina i 5 vertici o i cursori per filtrare</div>
       </div>
+      <div style="text-align:right">
+        <div class="sub" style="font-size:0.65rem">PUNTEGGIO</div>
+        <div class="score-big" id="totScore">10<span>/30</span></div>
+      </div>
+    </div>
 
+    <canvas id="radar" width="300" height="270"></canvas>
+
+    <div class="sliders" id="slidersBox"></div>
+    <div style="text-align:right;margin-top:8px">
+      <button onclick="resetFilters()" style="background:none;border:none;color:#38bdf8;font-size:0.78rem;font-weight:700;cursor:pointer">Reset filtri</button>
+    </div>
+  </div>
+
+  <div class="card" id="detailCard" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
       <div>
-        <div class="flex justify-between text-xs mb-1">
-          <span class="text-slate-300">Sconto minimo dal Massimo 52 sett.:</span>
-          <strong id="high52Val" class="text-amber-400">0%</strong>
-        </div>
-        <input type="range" id="high52Slider" min="0" max="70" step="5" value="0" oninput="applyFilters()" class="w-full" />
-        <div class="flex justify-between text-[10px] text-slate-500">
-          <span>Anche sui massimi (0%)</span>
-          <span>Crollate almeno -70%</span>
-        </div>
+        <div style="font-weight:800;font-size:1rem" id="detName">-</div>
+        <div class="sub" id="detMetrics">-</div>
       </div>
+      <button onclick="clearSelected()" style="background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:8px;font-size:0.75rem">Chiudi</button>
+    </div>
+    <div class="tabs" id="axisTabs"></div>
+    <div id="checklistBox"></div>
+  </div>
 
-      <label class="flex items-center gap-2 pt-1 text-xs text-slate-300 cursor-pointer">
-        <input type="checkbox" id="onlyUndervalued" onchange="applyFilters()" class="rounded bg-slate-950 border-slate-700 text-sky-400" />
-        Mostra solo azioni sotto il Valore Intrinseco (DCF &gt; Prezzo)
-      </label>
-    </section>
+  <div class="card">
+    <div class="grid-2">
+      <div>
+        <div class="sub" style="margin-bottom:4px">Mercato</div>
+        <select id="fMercato">
+          <option value="ALL">Tutti (USA + Europa)</option>
+          <option value="USA">Solo USA</option>
+          <option value="Europa">Solo Europa</option>
+        </select>
+      </div>
+      <div>
+        <div class="sub" style="margin-bottom:4px">Ordina per</div>
+        <select id="fSort">
+          <option value="tot">Punteggio Snowflake</option>
+          <option value="up">Più sottovalutate (DCF)</option>
+          <option value="dmin">Vicine ai minimi 52 sett.</option>
+          <option value="smax">Più scontate dai massimi</option>
+        </select>
+      </div>
+    </div>
 
-    <section id="resultsList" class="space-y-3"></section>
+    <div class="grid-2">
+      <div>
+        <div class="sub" style="margin-bottom:4px">Capitalizzazione</div>
+        <select id="fCap">
+          <option value="ALL">Tutte (Small/Mid/Large)</option>
+          <option value="Large">Large Cap (&gt;10B)</option>
+          <option value="Mid">Mid Cap (2B–10B)</option>
+          <option value="Small">Small Cap (&lt;2B)</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <label class="chk-line" style="margin:0 0 8px">
+          <input type="checkbox" id="fDcfOnly" />
+          <span>Solo DCF &gt; Prezzo</span>
+        </label>
+      </div>
+    </div>
 
-  </main>
+    <div class="range-block">
+      <div class="range-head"><span>Max distanza dal Minimo 52 sett.</span><b id="lblMin">Qualsiasi</b></div>
+      <input type="range" id="rMin" min="5" max="250" value="250" style="width:100%;accent-color:#38bdf8" />
+    </div>
+
+    <div class="range-block">
+      <div class="range-head"><span>Sconto minimo dal Massimo 52 sett.</span><b id="lblMax">0% (Tutti)</b></div>
+      <input type="range" id="rMax" min="0" max="75" value="0" style="width:100%;accent-color:#38bdf8" />
+    </div>
+  </div>
+
+  <div id="resultsList"></div>
 
   <script>
+    const AXES = ["Valore", "Futuro", "Passato", "Salute", "Dividendo"];
     let allStocks = [];
     let minScores = [2, 2, 2, 2, 0];
-    const labels = ["Valore", "Futuro", "Passato", "Salute", "Dividendo"];
-    const cx = 160, cy = 150, maxR = 105;
-    let draggingIdx = null;
+    let selectedStock = null;
+    let activeTab = "Valore";
+    let draggingIdx = -1;
 
-    async function loadDatabase() {
-      try {
-        const res = await fetch('azioni.json?v=' + Date.now());
-        const data = await res.json();
-        allStocks = data.stocks || [];
-        document.getElementById('lastUpdate').textContent = `Aggiornato: ${data.updated_at} (${data.count} titoli)`;
-        applyFilters();
-      } catch (e) {
-        document.getElementById('lastUpdate').textContent = "In attesa del primo aggiornamento azioni.json";
-      }
+    const canvas = document.getElementById("radar");
+    const ctx = canvas.getContext("2d");
+
+    function buildSliders() {
+      const box = document.getElementById("slidersBox");
+      box.innerHTML = AXES.map((ax, i) => `
+        <div class="sl-row">
+          <span>${ax}</span>
+          <input type="range" min="0" max="6" value="${minScores[i]}" oninput="setAxis(${i}, this.value)" />
+          <span class="sl-val" id="sv_${i}">${minScores[i]}/6</span>
+        </div>
+      `).join("");
     }
 
-    function getPoint(idx, val) {
-      const angle = (Math.PI * 2 * idx) / 5 - Math.PI / 2;
-      const r = (val / 6) * maxR;
-      return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
-    }
-
-    function initSnowflake() {
-      const grid = document.getElementById('gridRings');
-      const axes = document.getElementById('axesLines');
-      const lbls = document.getElementById('axisLabels');
-
-      for (let ring = 1; ring <= 6; ring++) {
-        let pts = [];
-        for (let i = 0; i < 5; i++) {
-          const p = getPoint(i, ring);
-          pts.push(`${p.x},${p.y}`);
-        }
-        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
-        poly.setAttribute("points", pts.join(" "));
-        grid.appendChild(poly);
-      }
-
-      for (let i = 0; i < 5; i++) {
-        const p = getPoint(i, 6);
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", cx); line.setAttribute("y1", cy);
-        line.setAttribute("x2", p.x); line.setAttribute("y2", p.y);
-        axes.appendChild(line);
-
-        const lp = getPoint(i, 7.1);
-        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        txt.setAttribute("x", lp.x);
-        txt.setAttribute("y", lp.y + 4);
-        txt.setAttribute("text-anchor", "middle");
-        txt.textContent = labels[i];
-        lbls.appendChild(txt);
-      }
-      renderSnowflake();
-    }
-
-    function renderSnowflake() {
-      const poly = document.getElementById('filterPoly');
-      const handles = document.getElementById('handlesGroup');
-      handles.innerHTML = "";
-      let pts = [];
-
-      minScores.forEach((val, i) => {
-        const p = getPoint(i, val);
-        pts.push(`${p.x},${p.y}`);
-        document.getElementById(`v${i}`).textContent = val;
-
-        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c.setAttribute("cx", p.x);
-        c.setAttribute("cy", p.y);
-        c.setAttribute("r", 11);
-        c.setAttribute("fill", "#38bdf8");
-        c.setAttribute("stroke", "#0f172a");
-        c.setAttribute("stroke-width", "2.5");
-        c.style.cursor = "grab";
-        c.addEventListener("pointerdown", (e) => { draggingIdx = i; e.target.setPointerCapture(e.pointerId); });
-        handles.appendChild(c);
-      });
-
-      poly.setAttribute("points", pts.join(" "));
-    }
-
-    document.getElementById('snowflakeSvg').addEventListener("pointermove", (e) => {
-      if (draggingIdx === null) return;
-      const svg = e.currentTarget;
-      const rect = svg.getBoundingClientRect();
-      const scaleX = 320 / rect.width;
-      const scaleY = 300 / rect.height;
-      const mx = (e.clientX - rect.left) * scaleX - cx;
-      const my = (e.clientY - rect.top) * scaleY - cy;
-
-      const angle = (Math.PI * 2 * draggingIdx) / 5 - Math.PI / 2;
-      const proj = mx * Math.cos(angle) + my * Math.sin(angle);
-      const val = Math.max(0, Math.min(6, Math.round((proj / maxR) * 6)));
-
-      if (minScores[draggingIdx] !== val) {
-        minScores[draggingIdx] = val;
-        renderSnowflake();
-        applyFilters();
-      }
-    });
-
-    window.addEventListener("pointerup", () => { draggingIdx = null; });
-
-    function resetFilters() {
-      minScores = [2, 2, 2, 2, 0];
-      document.getElementById('regionFilter').value = "ALL";
-      document.getElementById('capFilter').value = "ALL";
-      document.getElementById('low52Slider').value = 200;
-      document.getElementById('high52Slider').value = 0;
-      document.getElementById('onlyUndervalued').checked = false;
-      renderSnowflake();
+    function setAxis(i, val) {
+      selectedStock = null;
+      document.getElementById("detailCard").style.display = "none";
+      minScores[i] = parseInt(val, 10);
+      document.getElementById(`sv_${i}`).textContent = `${minScores[i]}/6`;
+      updateHeader();
+      drawRadar();
       applyFilters();
     }
 
-    function applyFilters() {
-      const region = document.getElementById('regionFilter').value;
-      const cap = document.getElementById('capFilter').value;
-      const maxDistLow = Number(document.getElementById('low52Slider').value);
-      const minDropHigh = Number(document.getElementById('high52Slider').value);
-      const onlyDcf = document.getElementById('onlyUndervalued').checked;
+    function resetFilters() {
+      minScores = [2, 2, 2, 2, 0];
+      selectedStock = null;
+      document.getElementById("detailCard").style.display = "none";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("fMercato").value = "ALL";
+      document.getElementById("fCap").value = "ALL";
+      document.getElementById("fDcfOnly").checked = false;
+      document.getElementById("rMin").value = 250;
+      document.getElementById("rMax").value = 0;
+      buildSliders();
+      updateHeader();
+      drawRadar();
+      applyFilters();
+    }
 
-      document.getElementById('low52Val').textContent = maxDistLow >= 200 ? "Qualsiasi" : `+${maxDistLow}%`;
-      document.getElementById('high52Val').textContent = minDropHigh === 0 ? "0% (Tutti)" : `-${minDropHigh}% o più`;
+    function updateHeader() {
+      const arr = selectedStock ? selectedStock.s : minScores;
+      const tot = arr.reduce((a, b) => a + b, 0);
+      document.getElementById("totScore").innerHTML = `${tot}<span>/30</span>`;
+      document.getElementById("selTitle").textContent = selectedStock ? `${selectedStock.t} · ${selectedStock.n}` : "Soglia Minima Snowflake";
+      document.getElementById("selSub").textContent = selectedStock ? `Prezzo: ${selectedStock.p} ${selectedStock.cur} · DCF: ${selectedStock.dcf || 'N/D'}` : "Trascina i 5 vertici o i cursori per filtrare";
+      arr.forEach((v, i) => {
+        const el = document.getElementById(`sv_${i}`);
+        if (el) el.textContent = `${v}/6`;
+        const inp = document.querySelectorAll("#slidersBox input")[i];
+        if (inp) inp.value = v;
+      });
+    }
 
-      const filtered = allStocks.filter(st => {
+    function drawRadar() {
+      const w = canvas.width, h = canvas.height;
+      const cx = w / 2, cy = h / 2 + 6, maxR = 88;
+      ctx.clearRect(0, 0, w, h);
+
+      for (let ring = 1; ring <= 6; ring++) {
+        const r = (maxR / 6) * ring;
+        ctx.beginPath();
         for (let i = 0; i < 5; i++) {
-          if (st.sf[i] < minScores[i]) return false;
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+          const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
         }
-        if (region !== "ALL" && st.r !== region) return false;
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(148,163,184,0.16)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      const pts = [];
+      const arr = selectedStock ? selectedStock.s : minScores;
+      for (let i = 0; i < 5; i++) {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        const x2 = cx + maxR * Math.cos(ang), y2 = cy + maxR * Math.sin(ang);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x2, y2);
+        ctx.strokeStyle = "rgba(148,163,184,0.2)"; ctx.stroke();
+
+        const lx = cx + (maxR + 28) * Math.cos(ang), ly = cy + (maxR + 20) * Math.sin(ang);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(AXES[i].toUpperCase(), lx, ly);
+        ctx.fillStyle = "#10b981"; ctx.font = "bold 10px sans-serif";
+        ctx.fillText(`${arr[i]}/6`, lx, ly + 13);
+
+        const vr = (maxR / 6) * arr[i];
+        pts.push({ x: cx + vr * Math.cos(ang), y: cy + vr * Math.sin(ang), ang });
+      }
+
+      ctx.beginPath();
+      pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fillStyle = selectedStock ? "rgba(16,185,129,0.28)" : "rgba(14,165,233,0.25)";
+      ctx.fill();
+      ctx.strokeStyle = selectedStock ? "#10b981" : "#38bdf8";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      pts.forEach(p => {
+        ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+        ctx.strokeStyle = selectedStock ? "#10b981" : "#0ea5e9";
+        ctx.lineWidth = 2.5; ctx.stroke();
+      });
+    }
+
+    function handlePointer(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = clientX - rect.left, y = clientY - rect.top;
+      const cx = canvas.width / 2, cy = canvas.height / 2 + 6, maxR = 88;
+
+      if (e.type === "pointerdown" || e.type === "touchstart") {
+        let best = -1, minD = 32;
+        for (let i = 0; i < 5; i++) {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+          const vr = (maxR / 6) * (selectedStock ? selectedStock.s[i] : minScores[i]);
+          const px = cx + vr * Math.cos(ang), py = cy + vr * Math.sin(ang);
+          const d = Math.hypot(x - px, y - py);
+          if (d < minD) { minD = d; best = i; }
+        }
+        draggingIdx = best;
+      } else if ((e.type === "pointermove" || e.type === "touchmove") && draggingIdx >= 0) {
+        const ang = -Math.PI / 2 + (draggingIdx * 2 * Math.PI) / 5;
+        const proj = (x - cx) * Math.cos(ang) + (y - cy) * Math.sin(ang);
+        const val = Math.max(0, Math.min(6, Math.round((proj / maxR) * 6)));
+        setAxis(draggingIdx, val);
+      } else {
+        draggingIdx = -1;
+      }
+    }
+
+    canvas.addEventListener("pointerdown", handlePointer);
+    canvas.addEventListener("pointermove", handlePointer);
+    window.addEventListener("pointerup", () => draggingIdx = -1);
+
+    function selectStock(tk) {
+      selectedStock = allStocks.find(s => s.t === tk) || null;
+      if (!selectedStock) return;
+      updateHeader();
+      drawRadar();
+      renderDetail();
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearSelected() {
+      selectedStock = null;
+      document.getElementById("detailCard").style.display = "none";
+      updateHeader();
+      drawRadar();
+      applyFilters();
+    }
+
+    function renderDetail() {
+      if (!selectedStock) return;
+      const card = document.getElementById("detailCard");
+      card.style.display = "block";
+      document.getElementById("detName").textContent = `${selectedStock.t} — ${selectedStock.n}`;
+      document.getElementById("detMetrics").textContent = `P/E: ${selectedStock.pe ?? 'N/D'} · ROE: ${selectedStock.roe}% · Debt/Eq: ${selectedStock.de}%`;
+      document.getElementById("axisTabs").innerHTML = AXES.map(ax => `
+        <div class="tab ${activeTab === ax ? 'active' : ''}" onclick="setTab('${ax}')">${ax}</div>
+      `).join("");
+      const items = (selectedStock.chk && selectedStock.chk[activeTab]) || [];
+      document.getElementById("checklistBox").innerHTML = items.map(([title, desc, ok]) => `
+        <div class="chk-item">
+          <div class="dot ${ok ? 'ok' : 'no'}">${ok ? '✓' : '✕'}</div>
+          <div>
+            <div style="font-weight:700;font-size:0.85rem">${title}</div>
+            <div class="sub">${desc}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setTab(ax) {
+      activeTab = ax;
+      renderDetail();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const merc = document.getElementById("fMercato").value;
+      const cap = document.getElementById("fCap").value;
+      const dcfOnly = document.getElementById("fDcfOnly").checked;
+      const maxDmin = parseInt(document.getElementById("rMin").value, 10);
+      const minSmax = parseInt(document.getElementById("rMax").value, 10);
+      const sortBy = document.getElementById("fSort").value;
+
+      document.getElementById("lblMin").textContent = maxDmin >= 250 ? "Qualsiasi" : `+${maxDmin}%`;
+      document.getElementById("lblMax").textContent = minSmax === 0 ? "0% (Tutti)" : `-${minSmax}%`;
+
+      let filtered = allStocks.filter(st => {
+        if (q && !st.t.toLowerCase().includes(q) && !st.n.toLowerCase().includes(q)) return false;
+        if (merc !== "ALL" && st.m !== merc) return false;
         if (cap !== "ALL" && st.c !== cap) return false;
-        if (maxDistLow < 200 && st.dLow > maxDistLow) return false;
-        if (minDropHigh > 0 && Math.abs(st.dHigh) < minDropHigh) return false;
-        if (onlyDcf && st.up <= 0) return false;
+        if (dcfOnly && !(st.dcf > st.p)) return false;
+        if (maxDmin < 250 && st.dmin > maxDmin) return false;
+        if (minSmax > 0 && st.smax < minSmax) return false;
+        if (!selectedStock) {
+          for (let i = 0; i < 5; i++) {
+            if (st.s[i] < minScores[i]) return false;
+          }
+        }
         return true;
       });
 
-      document.getElementById('matchCount').textContent = filtered.length;
-      renderList(filtered.slice(0, 60));
-    }
+      filtered.sort((a, b) => {
+        if (sortBy === "up") return b.up - a.up;
+        if (sortBy === "dmin") return a.dmin - b.dmin;
+        if (sortBy === "smax") return b.smax - a.smax;
+        return b.tot - a.tot || b.up - a.up;
+      });
 
-    function miniSnowflakeSVG(sf) {
-      const total = sf.reduce((a, b) => a + b, 0);
-      const color = total >= 20 ? "#10b981" : total >= 14 ? "#f59e0b" : "#ef4444";
-      let pts = sf.map((v, i) => {
-        const a = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-        const r = (v / 6) * 24;
-        return `${28 + r * Math.cos(a)},${28 + r * Math.sin(a)}`;
-      }).join(" ");
-      return `<svg width="56" height="56" viewBox="0 0 56 56">
-        <circle cx="28" cy="28" r="24" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
-        <polygon points="${pts}" fill="${color}44" stroke="${color}" stroke-width="1.8"/>
-      </svg>`;
-    }
+      document.getElementById("countTxt").textContent = filtered.length;
 
-    function renderList(stocks) {
-      const container = document.getElementById('resultsList');
-      if (stocks.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Nessuna azione corrisponde a questa forma del fiocco di neve. Prova ad abbassare un vertice.</div>`;
-        return;
-      }
+      document.getElementById("quickPills").innerHTML = filtered.slice(0, 12).map(st => `
+        <div class="pill ${selectedStock && selectedStock.t === st.t ? 'active' : ''}" onclick="selectStock('${st.t}')">${st.t} (${st.tot}/30)</div>
+      `).join("");
 
-      container.innerHTML = stocks.map(s => {
-        const dcfBadge = s.up > 0
-          ? `<span class="text-emerald-400 font-bold">+${s.up}% sottovalutata</span>`
-          : `<span class="text-rose-400 font-semibold">${s.up}% sopra DCF</span>`;
-
-        return `
-        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-              ${miniSnowflakeSVG(s.sf)}
-              <div>
-                <div class="flex items-center gap-1.5">
-                  <span class="font-bold text-white text-sm">${s.t}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${s.c}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">${s.r}</span>
-                </div>
-                <p class="text-xs text-slate-400 line-clamp-1">${s.n}</p>
-              </div>
-            </div>
-            <div class="text-right">
-              <div class="text-sm font-bold text-white">${s.p} ${s.cur}</div>
-              <div class="text-[11px]">DCF: <strong class="text-slate-200">${s.iv}</strong></div>
-            </div>
+      document.getElementById("resultsList").innerHTML = filtered.slice(0, 60).map(st => `
+        <div class="stock-card ${selectedStock && selectedStock.t === st.t ? 'selected' : ''}" onclick="selectStock('${st.t}')">
+          <div class="st-top">
+            <div><span class="st-tk">${st.t}</span> · <span style="font-weight:700">${st.n}</span></div>
+            <div class="st-pr">${st.p} ${st.cur}</div>
           </div>
-
-          <div class="bg-slate-950/70 rounded-xl p-2 text-[11px] space-y-1">
-            <div class="flex justify-between text-slate-400">
-              <span>Min 52w: ${s.l52} (<strong class="text-emerald-400">+${s.dLow}%</strong>)</span>
-              <span>Max 52w: ${s.h52} (<strong class="text-amber-400">${s.dHigh}%</strong>)</span>
-            </div>
-            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-              <div class="h-full bg-sky-400" style="width: ${Math.min(100, Math.max(4, s.pos52))}%"></div>
-            </div>
+          <div class="st-meta">
+            <span class="tag up">Snowflake ${st.tot}/30 (${st.s.join('-')})</span>
+            <span class="tag ${st.up > 0 ? 'up' : ''}">DCF: ${st.dcf > 0 ? st.dcf + ' (' + (st.up > 0 ? '+' : '') + st.up + '%)' : 'N/D'}</span>
+            <span class="tag">Min 52w: +${st.dmin}%</span>
+            <span class="tag">Max 52w: -${st.smax}%</span>
+            <span class="tag">${st.m} · ${st.c}</span>
           </div>
-
-          <div class="flex justify-between items-center text-[11px] text-slate-300 pt-1">
-            <div>P/E: <strong>${s.pe || '-'}</strong> · Crescita: <strong>${s.eg}%</strong> · ${dcfBadge}</div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <a href="https://it.tradingview.com/chart/?symbol=${s.tv}" target="_blank" class="text-center py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-400">Apri su TradingView</a>
-            <a href="https://finviz.com/quote.ashx?t=${s.t}" target="_blank" class="text-center py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">Scheda Finviz</a>
-          </div>
-        </article>`;
-      }).join('');
-    }
-
-    initSnowflake();
-    loadDatabase();
-  </script>
-</body>
-</html>
+          <div cl
