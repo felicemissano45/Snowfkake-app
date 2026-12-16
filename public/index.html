@@ -16,8 +16,10 @@
     .brand-title span { color: #22d3ee; }
     .pill-inter { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; padding: 4px 8px; border-radius: 7px; background: rgba(14,165,233,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.28); }
     .db-pill { font-size: 0.72rem; font-weight: 700; color: #94a3b8; background: #111c33; border: 1px solid #1e293b; padding: 5px 10px; border-radius: 999px; }
-    .search-bar { width: 100%; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 11px 14px; color: #f8fafc; font-size: 0.9rem; margin-bottom: 14px; outline: none; }
+    .search-bar { width: 100%; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 11px 14px; color: #f8fafc; font-size: 0.9rem; margin-bottom: 10px; outline: none; }
     .search-bar:focus { border-color: #38bdf8; }
+    .sec-select { width: 100%; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 10px 12px; color: #f8fafc; font-size: 0.86rem; font-weight: 700; margin-bottom: 14px; outline: none; }
+    .sec-select:focus { border-color: #10b981; }
     .panel { background: #0d172a; border: 1px solid #1b2842; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
     .sf-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .sf-h1 { font-size: 1.4rem; font-weight: 800; line-height: 1.15; color: #f8fafc; }
@@ -28,21 +30,23 @@
     .score-num { font-size: 1.95rem; font-weight: 900; color: #10b981; line-height: 1.05; }
     .score-num span { font-size: 1rem; color: #64748b; font-weight: 700; }
     canvas { display: block; margin: 4px auto 10px; touch-action: none; will-change: transform; }
-    .slider-list { display: grid; gap: 12px; margin-top: 6px; }
-    .sl-item { display: grid; grid-template-columns: 78px 1fr 38px; align-items: center; gap: 10px; }
-    .sl-name { font-size: 0.9rem; font-weight: 600; color: #cbd5e1; }
+    .slider-list { display: grid; gap: 11px; margin-top: 6px; }
+    .sl-item { display: grid; grid-template-columns: 82px 1fr 44px; align-items: center; gap: 10px; }
+    .sl-name { font-size: 0.88rem; font-weight: 600; color: #cbd5e1; }
     .sl-name.bold { font-weight: 800; color: #f8fafc; }
     .sl-track { position: relative; height: 24px; display: flex; align-items: center; }
     .sl-track input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #1e293b; outline: none; }
     .sl-track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; border: 3px solid #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.6); cursor: pointer; }
-    .sl-score { text-align: right; font-size: 0.92rem; font-weight: 800; color: #10b981; }
+    .sl-score { text-align: right; font-size: 0.86rem; font-weight: 800; color: #10b981; }
+    .w52-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid #18253c; display: grid; gap: 10px; }
+    .w52-lbl { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; color: #38bdf8; text-transform: uppercase; }
     .ctrl-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #18253c; font-size: 0.78rem; color: #94a3b8; flex-wrap: wrap; }
     .btn-mini { background: #132038; border: 1px solid #243656; color: #38bdf8; font-weight: 700; font-size: 0.75rem; padding: 6px 11px; border-radius: 8px; cursor: pointer; }
     .btn-mini.on { background: rgba(16,185,129,0.16); border-color: #10b981; color: #34d399; }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .sec-title { font-size: 1rem; font-weight: 800; color: #f8fafc; }
     .sec-cnt { font-size: 0.8rem; font-weight: 800; color: #10b981; background: rgba(16,185,129,0.14); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(16,185,129,0.3); }
-    .stock-card { background: #0a1220; border: 1px solid #1b2a46; border-radius: 15px; padding: 13px; margin-bottom: 9px; cursor: pointer; content-visibility: auto; contain-intrinsic-size: 84px; }
+    .stock-card { background: #0a1220; border: 1px solid #1b2a46; border-radius: 15px; padding: 13px; margin-bottom: 9px; cursor: pointer; content-visibility: auto; contain-intrinsic-size: 88px; }
     .stock-card.active { border-color: #38bdf8; }
     .sc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .sc-tk { font-size: 1rem; font-weight: 900; color: #38bdf8; }
@@ -55,7 +59,7 @@
     .detail-box { border: 1px solid #1e3a5f; background: #0c1629; border-radius: 18px; padding: 15px; margin-bottom: 14px; }
     .det-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .det-title { font-size: 1.2rem; font-weight: 900; color: #f8fafc; }
-    .det-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
+    .det-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
     .crit-desc { background: #09101d; border: 1px solid #18253c; border-radius: 13px; padding: 11px 13px; font-size: 0.84rem; color: #94a3b8; line-height: 1.4; margin-bottom: 10px; }
     .crit-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .crit-tabs::-webkit-scrollbar { display: none; }
@@ -82,7 +86,11 @@
       <div class="db-pill" id="dbBadge">Caricamento...</div>
     </div>
 
-    <input type="text" id="qSearch" class="search-bar" placeholder="Cerca azione, ticker o settore (es. NVDA, AXSM, biotech, banche)..." oninput="scheduleList()" />
+    <input type="text" id="qSearch" class="search-bar" placeholder="Cerca azione o ticker (es. NVDA, AXSM, DECK, ENEL)..." oninput="scheduleList()" />
+
+    <select id="fSector" class="sec-select" onchange="scheduleList()">
+      <option value="ALL">Tutti i settori</option>
+    </select>
 
     <div class="panel">
       <div class="sf-head">
@@ -100,6 +108,24 @@
       <canvas id="sfCanvas" width="290" height="255"></canvas>
 
       <div class="slider-list" id="slidersWrap"></div>
+
+      <div class="w52-box">
+        <div class="w52-lbl">Distanza 52 settimane</div>
+        <div class="sl-item">
+          <span class="sl-name">Max da Min</span>
+          <div class="sl-track">
+            <input type="range" id="rMaxMin" min="5" max="300" value="300" oninput="update52Labels(); scheduleList();" />
+          </div>
+          <span class="sl-score" id="vMaxMin">Tutte</span>
+        </div>
+        <div class="sl-item">
+          <span class="sl-name">Sconto Max</span>
+          <div class="sl-track">
+            <input type="range" id="rMinMax" min="0" max="80" value="0" oninput="update52Labels(); scheduleList();" />
+          </div>
+          <span class="sl-score" id="vMinMax">0%+</span>
+        </div>
+      </div>
 
       <div class="ctrl-row">
         <span id="filterHint">Mostra azioni ≥ soglia impostata</span>
@@ -146,12 +172,12 @@
     };
 
     const BASE_STOCKS = [
-      { t: "NVDA", n: "NVIDIA Corp", sec: "Semiconduttori AI", m: "USA", p: 135.0, cur: "USD", dcf: 152.0, dmin: 48.0, smax: 11.2, s: [4, 6, 6, 6, 1], chk: {} },
-      { t: "GOOGL", n: "Alphabet Inc", sec: "Tech & AI", m: "USA", p: 175.0, cur: "USD", dcf: 210.0, dmin: 31.0, smax: 9.5, s: [5, 5, 5, 6, 1], chk: {} },
-      { t: "NU", n: "Nu Holdings", sec: "Fintech", m: "USA", p: 13.4, cur: "USD", dcf: 17.5, dmin: 42.0, smax: 16.0, s: [5, 6, 4, 5, 0], chk: {} },
-      { t: "DECK", n: "Deckers Outdoor", sec: "Consumer", m: "USA", p: 168.0, cur: "USD", dcf: 195.0, dmin: 38.0, smax: 14.0, s: [4, 5, 6, 6, 0], chk: {} },
-      { t: "AXSM", n: "Axsome Therapeutics", sec: "Biotech", m: "USA", p: 96.0, cur: "USD", dcf: 145.0, dmin: 29.0, smax: 12.5, s: [4, 6, 2, 4, 0], chk: {} },
-      { t: "ENEL.MI", n: "Enel SpA", sec: "Energia Utility", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, dmin: 19.0, smax: 6.5, s: [5, 3, 4, 3, 5], chk: {} }
+      { t: "NVDA", n: "NVIDIA Corp", sec: "Technology", m: "USA", p: 135.0, cur: "USD", dcf: 152.0, dmin: 48.0, smax: 11.2, s: [4, 6, 6, 6, 1], chk: {} },
+      { t: "GOOGL", n: "Alphabet Inc", sec: "Communication Services", m: "USA", p: 175.0, cur: "USD", dcf: 210.0, dmin: 31.0, smax: 9.5, s: [5, 5, 5, 6, 1], chk: {} },
+      { t: "NU", n: "Nu Holdings", sec: "Financial Services", m: "USA", p: 13.4, cur: "USD", dcf: 17.5, dmin: 42.0, smax: 16.0, s: [5, 6, 4, 5, 0], chk: {} },
+      { t: "DECK", n: "Deckers Outdoor", sec: "Consumer Cyclical", m: "USA", p: 168.0, cur: "USD", dcf: 195.0, dmin: 38.0, smax: 14.0, s: [4, 5, 6, 6, 0], chk: {} },
+      { t: "AXSM", n: "Axsome Therapeutics", sec: "Healthcare", m: "USA", p: 96.0, cur: "USD", dcf: 145.0, dmin: 29.0, smax: 12.5, s: [4, 6, 2, 4, 0], chk: {} },
+      { t: "ENEL.MI", n: "Enel SpA", sec: "Utilities", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, dmin: 19.0, smax: 6.5, s: [5, 3, 4, 3, 5], chk: {} }
     ];
 
     let allStocks = [];
@@ -172,13 +198,36 @@
     function indexStocks(arr) {
       return arr.map(st => {
         const s = st.s || [0, 0, 0, 0, 0];
+        const secClean = (st.sec || "Altro").trim() || "Altro";
         return {
           ...st,
+          secClean,
           s,
           _tot: s.reduce((a, b) => a + (b || 0), 0),
-          _hay: `${st.t} ${st.n} ${st.sec || ''} ${st.m || ''}`.toLowerCase()
+          _hay: `${st.t} ${st.n} ${secClean} ${st.m || ''}`.toLowerCase()
         };
       }).sort((a, b) => b._tot - a._tot);
+    }
+
+    function populateSectors() {
+      const sel = document.getElementById("fSector");
+      const prev = sel.value || "ALL";
+      const counts = {};
+      for (let i = 0; i < allStocks.length; i++) {
+        const k = allStocks[i].secClean;
+        counts[k] = (counts[k] || 0) + 1;
+      }
+      const sorted = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      sel.innerHTML = `<option value="ALL">Tutti i settori (${allStocks.length})</option>` +
+        sorted.map(sc => `<option value="${sc.replace(/"/g, '&quot;')}">${sc} (${counts[sc]})</option>`).join("");
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
+
+    function update52Labels() {
+      const maxMin = parseInt(document.getElementById("rMaxMin").value, 10);
+      const minMax = parseInt(document.getElementById("rMinMax").value, 10);
+      document.getElementById("vMaxMin").textContent = maxMin >= 300 ? "Tutte" : `≤+${maxMin}%`;
+      document.getElementById("vMinMax").textContent = minMax === 0 ? "0%+" : `-${minMax}%+`;
     }
 
     function renderSliders() {
@@ -250,11 +299,15 @@
       selectedStock = null;
       visibleLimit = 40;
       document.getElementById("qSearch").value = "";
+      document.getElementById("fSector").value = "ALL";
+      document.getElementById("rMaxMin").value = 300;
+      document.getElementById("rMinMax").value = 0;
       document.getElementById("detailBox").style.display = "none";
       const b = document.getElementById("btnExact");
       b.classList.remove("on");
       b.textContent = "Match esatto";
       document.getElementById("filterHint").textContent = "Mostra azioni ≥ soglia impostata";
+      update52Labels();
       renderSliders();
       document.getElementById("totalScore").innerHTML = `0<span>/30</span>`;
       scheduleRadar();
@@ -388,7 +441,7 @@
       box.style.display = "block";
       const s = selectedStock.s;
       document.getElementById("detTitle").textContent = `${selectedStock.t} · ${selectedStock.n}`;
-      document.getElementById("detSub").textContent = `${selectedStock.sec || selectedStock.m || ''} · Prezzo: ${selectedStock.p} ${selectedStock.cur || ''}${selectedStock.dcf > 0 ? ' · DCF: ' + selectedStock.dcf : ''} · Min52w: +${selectedStock.dmin ?? 0}% · Max52w: -${selectedStock.smax ?? 0}%`;
+      document.getElementById("detSub").textContent = `${selectedStock.secClean} (${selectedStock.m || ''}) · Prezzo: ${selectedStock.p} ${selectedStock.cur || ''}${selectedStock.dcf > 0 ? ' · DCF: ' + selectedStock.dcf : ''} · Min52w: +${selectedStock.dmin ?? 0}% · Max52w: -${selectedStock.smax ?? 0}%`;
       document.getElementById("detScore").innerHTML = `${selectedStock._tot}<span>/30</span>`;
       drawRadar(dc, detCvs.width, detCvs.height, 66, s, false);
 
@@ -426,6 +479,9 @@
 
     function renderList() {
       const q = document.getElementById("qSearch").value.trim().toLowerCase();
+      const sec = document.getElementById("fSector").value;
+      const maxMin = parseInt(document.getElementById("rMaxMin").value, 10);
+      const minMax = parseInt(document.getElementById("rMinMax").value, 10);
       const matches = [];
 
       for (let i = 0; i < allStocks.length; i++) {
@@ -436,6 +492,9 @@
         } else {
           if (s[0] < minScores[0] || s[1] < minScores[1] || s[2] < minScores[2] || s[3] < minScores[3] || s[4] < minScores[4]) continue;
         }
+        if (sec !== "ALL" && st.secClean !== sec) continue;
+        if (maxMin < 300 && (st.dmin ?? 0) > maxMin) continue;
+        if (minMax > 0 && (st.smax ?? 0) < minMax) continue;
         if (q && !st._hay.includes(q)) continue;
         matches.push(st);
       }
@@ -444,7 +503,7 @@
       const wrap = document.getElementById("resultsWrap");
 
       if (!matches.length) {
-        wrap.innerHTML = `<div class="empty-msg">Nessuna azione corrisponde ai punteggi impostati.<br/>Muovi i cursori, disattiva <b>Match esatto</b> oppure premi <b>Azzera</b>.</div>`;
+        wrap.innerHTML = `<div class="empty-msg">Nessuna azione corrisponde ai filtri impostati.<br/>Regola i cursori, il settore o la distanza 52 settimane oppure premi <b>Azzera</b>.</div>`;
         return;
       }
 
@@ -459,6 +518,7 @@
                 <div><span class="sc-tk">${st.t}</span> · <span class="sc-name">${st.n}</span></div>
                 <div class="sc-badges">
                   <span class="b-tag hi">Snowflake ${st._tot}/30</span>
+                  <span class="b-tag">${st.secClean}</span>
                   <span class="b-tag">V:${s[0]} F:${s[1]} P:${s[2]} S:${s[3]} D:${s[4]}</span>
                   <span class="b-tag">Min 52w: +${st.dmin ?? 0}%</span>
                   <span class="b-tag">Max 52w: -${st.smax ?? 0}%</span>
@@ -481,6 +541,8 @@
 
     async function init() {
       allStocks = indexStocks(BASE_STOCKS);
+      populateSectors();
+      update52Labels();
       renderSliders();
       drawRadar(c, cvs.width, cvs.height, 76, minScores, true);
       renderList();
@@ -491,6 +553,7 @@
         const d = await r.json();
         if (Array.isArray(d.azioni) && d.azioni.length > 0) {
           allStocks = indexStocks(d.azioni);
+          populateSectors();
           document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
           renderList();
           return;
