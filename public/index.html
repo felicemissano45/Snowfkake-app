@@ -7,26 +7,26 @@
   <title>SnowflakeLab — Analisi Snowflake</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #070d19; color: #e2e8f0; padding: 14px 12px 60px; max-width: 520px; margin: 0 auto; }
+    body { background: #070d19; color: #e2e8f0; padding: 14px 12px 75px; max-width: 520px; margin: 0 auto; }
     .shell { background: #0b1324; border: 1px solid #1e293b; border-radius: 22px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
-    .top-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .top-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
     .star-box { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #06b6d4, #10b981); display: grid; place-items: center; color: #042f2e; font-size: 1.15rem; font-weight: 900; }
     .brand-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
     .brand-title span { color: #22d3ee; }
     .pill-inter { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; padding: 4px 8px; border-radius: 7px; background: rgba(14,165,233,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.28); }
-    .stock-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px; scrollbar-width: none; }
-    .stock-pills::-webkit-scrollbar { display: none; }
-    .s-pill { flex: 0 0 auto; padding: 10px 15px; border-radius: 12px; background: #111c33; border: 1px solid #1e293b; color: #cbd5e1; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
-    .s-pill.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; box-shadow: 0 6px 18px rgba(2,132,199,0.35); }
+    .db-pill { font-size: 0.72rem; font-weight: 700; color: #94a3b8; background: #111c33; border: 1px solid #1e293b; padding: 5px 10px; border-radius: 999px; }
+    .search-bar { width: 100%; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 11px 14px; color: #f8fafc; font-size: 0.9rem; margin-bottom: 14px; outline: none; }
+    .search-bar:focus { border-color: #38bdf8; }
     .panel { background: #0d172a; border: 1px solid #1b2842; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
     .sf-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-    .sf-h1 { font-size: 1.45rem; font-weight: 800; line-height: 1.15; color: #f8fafc; }
-    .sf-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.35; }
-    .drag-badge { background: #132038; border: 1px solid #243656; color: #94a3b8; font-size: 0.72rem; font-weight: 700; padding: 6px 10px; border-radius: 10px; text-align: center; line-height: 1.25; }
+    .sf-h1 { font-size: 1.4rem; font-weight: 800; line-height: 1.15; color: #f8fafc; }
+    .sf-sub { font-size: 0.78rem; color: #94a3b8; margin-top: 5px; line-height: 1.35; }
+    .drag-badge { background: #132038; border: 1px solid #243656; color: #94a3b8; font-size: 0.7rem; font-weight: 700; padding: 6px 9px; border-radius: 10px; text-align: center; line-height: 1.25; }
     .score-box { text-align: right; }
-    .score-lbl { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; color: #64748b; }
-    .score-num { font-size: 2rem; font-weight: 900; color: #10b981; line-height: 1.05; }
-    .score-num span { font-size: 1.05rem; color: #64748b; font-weight: 700; }
+    .score-lbl { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; color: #64748b; }
+    .score-num { font-size: 1.95rem; font-weight: 900; color: #10b981; line-height: 1.05; }
+    .score-num span { font-size: 1rem; color: #64748b; font-weight: 700; }
     canvas { display: block; margin: 4px auto 10px; touch-action: none; }
     .slider-list { display: grid; gap: 12px; margin-top: 6px; }
     .sl-item { display: grid; grid-template-columns: 78px 1fr 38px; align-items: center; gap: 10px; }
@@ -36,70 +36,105 @@
     .sl-track input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #1e293b; outline: none; }
     .sl-track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 3px solid #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.6); cursor: pointer; }
     .sl-score { text-align: right; font-size: 0.92rem; font-weight: 800; color: #10b981; }
-    .match-box { background: #0a1220; border: 1px solid #18253c; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
-    .match-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.8rem; font-weight: 700; color: #94a3b8; }
-    .match-top b { color: #38bdf8; }
-    .match-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .m-chip { background: #111c33; border: 1px solid #243656; color: #f1f5f9; padding: 6px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .m-chip.sel { background: rgba(16,185,129,0.18); border-color: #10b981; color: #34d399; }
-    .crit-desc { background: #0a1220; border: 1px solid #18253c; border-radius: 14px; padding: 13px 14px; font-size: 0.88rem; color: #94a3b8; line-height: 1.45; margin-bottom: 12px; }
+    .ctrl-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #18253c; font-size: 0.78rem; color: #94a3b8; flex-wrap: wrap; }
+    .btn-mini { background: #132038; border: 1px solid #243656; color: #38bdf8; font-weight: 700; font-size: 0.75rem; padding: 6px 11px; border-radius: 8px; cursor: pointer; }
+    .btn-mini.on { background: rgba(16,185,129,0.16); border-color: #10b981; color: #34d399; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .sec-title { font-size: 1rem; font-weight: 800; color: #f8fafc; }
+    .sec-cnt { font-size: 0.8rem; font-weight: 800; color: #10b981; background: rgba(16,185,129,0.14); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(16,185,129,0.3); }
+    .stock-card { background: #0a1220; border: 1px solid #1b2a46; border-radius: 15px; padding: 13px; margin-bottom: 9px; cursor: pointer; transition: border-color 0.15s; }
+    .stock-card:hover, .stock-card.active { border-color: #38bdf8; }
+    .sc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .sc-tk { font-size: 1rem; font-weight: 900; color: #38bdf8; }
+    .sc-name { font-size: 0.92rem; font-weight: 700; color: #f1f5f9; }
+    .sc-price { font-size: 0.95rem; font-weight: 800; color: #f8fafc; text-align: right; }
+    .sc-tot { font-size: 0.8rem; font-weight: 800; color: #10b981; text-align: right; margin-top: 2px; }
+    .sc-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .b-tag { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: #111c33; border: 1px solid #1e293b; color: #94a3b8; }
+    .b-tag.hi { color: #34d399; border-color: rgba(16,185,129,0.35); }
+    .detail-box { border: 1px solid #1e3a5f; background: #0c1629; border-radius: 18px; padding: 15px; margin-bottom: 14px; }
+    .det-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .det-title { font-size: 1.2rem; font-weight: 900; color: #f8fafc; }
+    .det-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
+    .crit-desc { background: #09101d; border: 1px solid #18253c; border-radius: 13px; padding: 11px 13px; font-size: 0.84rem; color: #94a3b8; line-height: 1.4; margin-bottom: 10px; }
     .crit-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .crit-tabs::-webkit-scrollbar { display: none; }
-    .c-tab { padding: 6px 11px; border-radius: 9px; background: #111c33; border: 1px solid #1e293b; color: #94a3b8; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .c-tab { padding: 6px 11px; border-radius: 9px; background: #111c33; border: 1px solid #1e293b; color: #94a3b8; font-size: 0.75rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .c-tab.active { background: rgba(16,185,129,0.16); border-color: #10b981; color: #10b981; }
-    .check-card { display: flex; align-items: flex-start; gap: 12px; background: #0d182b; border: 1px solid #1b2a46; border-radius: 14px; padding: 13px; margin-bottom: 9px; }
-    .chk-circle { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 0.82rem; font-weight: 900; margin-top: 1px; }
+    .check-card { display: flex; align-items: flex-start; gap: 11px; background: #0d182b; border: 1px solid #1b2a46; border-radius: 13px; padding: 12px; margin-bottom: 8px; }
+    .chk-circle { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 0.78rem; font-weight: 900; margin-top: 1px; }
     .chk-circle.yes { background: rgba(16,185,129,0.16); color: #10b981; border: 1px solid rgba(16,185,129,0.45); }
     .chk-circle.no { background: rgba(100,116,139,0.14); color: #64748b; border: 1px solid #334155; }
-    .chk-title { font-size: 0.92rem; font-weight: 800; color: #f1f5f9; }
-    .chk-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 3px; line-height: 1.35; }
+    .chk-title { font-size: 0.88rem; font-weight: 800; color: #f1f5f9; }
+    .chk-sub { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
+    .empty-msg { text-align: center; padding: 20px 10px; color: #94a3b8; font-size: 0.85rem; line-height: 1.45; }
   </style>
 </head>
 <body>
   <div class="shell">
     <div class="top-brand">
-      <div class="star-box">★</div>
-      <div class="brand-title">Snowflake<span>Lab</span></div>
-      <div class="pill-inter">INTERATTIVO</div>
+      <div class="brand-left">
+        <div class="star-box">★</div>
+        <div class="brand-title">Snowflake<span>Lab</span></div>
+        <div class="pill-inter">INTERATTIVO</div>
+      </div>
+      <div class="db-pill" id="dbBadge">Caricamento...</div>
     </div>
 
-    <div class="stock-pills" id="pillsRow"></div>
+    <input type="text" id="qSearch" class="search-bar" placeholder="Cerca azione, ticker o settore (es. NVDA, AXSM, biotech, banche)..." oninput="renderList()" />
 
     <div class="panel">
       <div class="sf-head">
         <div>
-          <div class="sf-h1">Analisi<br/>Snowflake</div>
-          <div class="sf-sub">Clicca o trascina i 5 vertici per<br/>modellare il punteggio</div>
+          <div class="sf-h1">Filtro<br/>Snowflake</div>
+          <div class="sf-sub">Trascina i 5 vertici o i cursori per<br/>vedere sotto le azioni corrispondenti</div>
         </div>
         <div class="drag-badge">Trascina i<br/>punti</div>
         <div class="score-box">
-          <div class="score-lbl">PUNTEGGIO<br/>TOTALE</div>
-          <div class="score-num" id="totalScore">21<span>/30</span></div>
+          <div class="score-lbl">SOGLIA<br/>MINIMA</div>
+          <div class="score-num" id="totalScore">10<span>/30</span></div>
         </div>
       </div>
 
-      <canvas id="sfCanvas" width="290" height="260"></canvas>
+      <canvas id="sfCanvas" width="290" height="255"></canvas>
 
       <div class="slider-list" id="slidersWrap"></div>
+
+      <div class="ctrl-row">
+        <span id="filterHint">Mostra azioni ≥ soglia impostata</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn-mini" id="btnExact" onclick="toggleMode()">Match esatto</button>
+          <button class="btn-mini" onclick="resetAll()">Azzera</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-box" id="detailBox" style="display:none">
+      <div class="det-head">
+        <div>
+          <div class="det-title" id="detTitle">-</div>
+          <div class="det-sub" id="detSub">-</div>
+        </div>
+        <div class="score-box">
+          <div class="score-lbl">PUNTEGGIO</div>
+          <div class="score-num" id="detScore">0<span>/30</span></div>
+        </div>
+      </div>
+      <canvas id="detCanvas" width="270" height="230"></canvas>
+      <div class="crit-desc" id="detDesc"></div>
+      <div class="crit-tabs" id="detTabs"></div>
+      <div id="detChecks"></div>
     </div>
 
     <div class="panel">
-      <div class="match-box">
-        <div class="match-top">
-          <span>Titoli con punteggio simile</span>
-          <b id="matchCount">0 titoli</b>
-        </div>
-        <div class="match-pills" id="matchedStocks"></div>
+      <div class="sec-head">
+        <div class="sec-title">Azioni trovate</div>
+        <div class="sec-cnt" id="resCount">0 titoli</div>
       </div>
-
-      <div class="crit-desc" id="critDesc">
-        Misura il prezzo corrente rispetto al valore intrinseco (DCF) e ai multipli P/E e P/B del settore.
-      </div>
-      <div class="crit-tabs" id="critTabs"></div>
-      <div id="checksWrap"></div>
+      <div id="resultsWrap"></div>
     </div>
   </div>
-    <script>
+  <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
     const DESC = {
       VALORE: "Misura il prezzo corrente rispetto al valore intrinseco (DCF) e ai multipli P/E e P/B del settore.",
@@ -109,152 +144,162 @@
       DIVIDENDO: "Controlla rendimento cedolare, sostenibilità del payout e copertura tramite Free Cash Flow."
     };
 
-    const FALLBACK_STOCKS = [
-      { t: "NVDA", n: "NVIDIA Corp", p: 135.0, cur: "USD", s: [4, 5, 5, 6, 1], chk: {} },
-      { t: "AAPL", n: "Apple Inc", p: 225.0, cur: "USD", s: [3, 4, 5, 5, 2], chk: {} },
-      { t: "MSFT", n: "Microsoft Corp", p: 420.0, cur: "USD", s: [3, 5, 5, 6, 2], chk: {} },
-      { t: "NU", n: "Nu Holdings", p: 13.5, cur: "USD", s: [5, 5, 4, 5, 0], chk: {} },
-      { t: "DECK", n: "Deckers Outdoor", p: 165.0, cur: "USD", s: [4, 5, 6, 6, 0], chk: {} },
-      { t: "AXSM", n: "Axsome Therapeutics", p: 95.0, cur: "USD", s: [4, 6, 2, 4, 0], chk: {} },
-      { t: "ENEL.MI", n: "Enel SpA", p: 6.9, cur: "EUR", s: [5, 3, 4, 3, 5], chk: {} },
-      { t: "ISP.MI", n: "Intesa Sanpaolo", p: 3.9, cur: "EUR", s: [5, 3, 5, 4, 6], chk: {} },
-      { t: "ASML.AS", n: "ASML Holding", p: 690.0, cur: "EUR", s: [3, 5, 5, 5, 2], chk: {} }
+    const BASE_STOCKS = [
+      { t: "NVDA", n: "NVIDIA Corp", sec: "Semiconduttori AI", m: "USA", p: 135.0, cur: "USD", dcf: 152.0, s: [4, 6, 6, 6, 1], chk: {} },
+      { t: "MSFT", n: "Microsoft Corp", sec: "Software Cloud", m: "USA", p: 422.0, cur: "USD", dcf: 465.0, s: [3, 5, 5, 6, 2], chk: {} },
+      { t: "AAPL", n: "Apple Inc", sec: "Tecnologia", m: "USA", p: 226.0, cur: "USD", dcf: 235.0, s: [3, 4, 5, 5, 2], chk: {} },
+      { t: "GOOGL", n: "Alphabet Inc", sec: "Tech & AI", m: "USA", p: 175.0, cur: "USD", dcf: 210.0, s: [5, 5, 5, 6, 1], chk: {} },
+      { t: "META", n: "Meta Platforms", sec: "Social & AI", m: "USA", p: 585.0, cur: "USD", dcf: 650.0, s: [4, 5, 6, 6, 1], chk: {} },
+      { t: "NU", n: "Nu Holdings", sec: "Fintech", m: "USA", p: 13.4, cur: "USD", dcf: 17.5, s: [5, 6, 4, 5, 0], chk: {} },
+      { t: "DECK", n: "Deckers Outdoor", sec: "Consumer", m: "USA", p: 168.0, cur: "USD", dcf: 195.0, s: [4, 5, 6, 6, 0], chk: {} },
+      { t: "AXSM", n: "Axsome Therapeutics", sec: "Biotech", m: "USA", p: 96.0, cur: "USD", dcf: 145.0, s: [4, 6, 2, 4, 0], chk: {} },
+      { t: "VRTX", n: "Vertex Pharmaceuticals", sec: "Biotech", m: "USA", p: 470.0, cur: "USD", dcf: 540.0, s: [4, 5, 5, 6, 0], chk: {} },
+      { t: "MELI", n: "MercadoLibre", sec: "E-commerce Fintech", m: "USA", p: 1920.0, cur: "USD", dcf: 2250.0, s: [4, 6, 5, 5, 0], chk: {} },
+      { t: "ASML.AS", n: "ASML Holding", sec: "Semiconduttori", m: "Europa", p: 685.0, cur: "EUR", dcf: 780.0, s: [4, 5, 5, 5, 2], chk: {} },
+      { t: "ENEL.MI", n: "Enel SpA", sec: "Energia Utility", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, s: [5, 3, 4, 3, 5], chk: {} },
+      { t: "ISP.MI", n: "Intesa Sanpaolo", sec: "Banche Finanza", m: "Europa", p: 3.9, cur: "EUR", dcf: 4.5, s: [5, 3, 5, 4, 6], chk: {} },
+      { t: "UCG.MI", n: "UniCredit SpA", sec: "Banche Finanza", m: "Europa", p: 38.5, cur: "EUR", dcf: 44.0, s: [5, 4, 5, 4, 5], chk: {} }
     ];
 
-    let stocks = FALLBACK_STOCKS;
-    let targetScores = [4, 5, 5, 6, 1];
-    let activeTicker = "NVDA";
-    let curAxis = "VALORE";
+    let allStocks = BASE_STOCKS;
+    let minScores = [2, 2, 2, 2, 0];
+    let exactMatch = false;
+    let selectedStock = null;
+    let detailAxis = "VALORE";
     let dragging = -1;
 
     const cvs = document.getElementById("sfCanvas");
     const c = cvs.getContext("2d");
-
-    function getCurrentStock() {
-      return stocks.find(s => s.t === activeTicker) || stocks[0];
-    }
-
-    function renderTopPills() {
-      const top = stocks.slice(0, 12);
-      document.getElementById("pillsRow").innerHTML = top.map(s => `
-        <div class="s-pill ${s.t === activeTicker ? 'active' : ''}" onclick="selectStock('${s.t}')">${s.t}</div>
-      `).join("");
-    }
-
-    function selectStock(tk) {
-      const found = stocks.find(s => s.t === tk);
-      if (!found) return;
-      activeTicker = found.t;
-      targetScores = [...found.s];
-      renderTopPills();
-      renderSliders();
-      updateScore();
-      drawRadar();
-      renderMatches();
-      renderChecks();
-    }
+    const detCvs = document.getElementById("detCanvas");
+    const dc = detCvs.getContext("2d");
 
     function renderSliders() {
       document.getElementById("slidersWrap").innerHTML = AXES.map((ax, i) => {
         const lbl = ax.charAt(0) + ax.slice(1).toLowerCase();
         return `
           <div class="sl-item">
-            <span class="sl-name ${ax === 'FUTURO' ? 'bold' : ''}">${lbl}</span>
+            <span class="sl-name ${minScores[i] >= 4 ? 'bold' : ''}">${lbl}</span>
             <div class="sl-track">
-              <input type="range" min="0" max="6" value="${targetScores[i]}" oninput="changeScore(${i}, this.value)" />
+              <input type="range" min="0" max="6" value="${minScores[i]}" oninput="setAxis(${i}, this.value)" />
             </div>
-            <span class="sl-score" id="val_${i}">${targetScores[i]}/6</span>
+            <span class="sl-score" id="sv_${i}">${minScores[i]}/6</span>
           </div>
         `;
       }).join("");
     }
 
-    function changeScore(i, v) {
-      targetScores[i] = Math.max(0, Math.min(6, parseInt(v, 10)));
-      const el = document.getElementById(`val_${i}`);
-      if (el) el.textContent = `${targetScores[i]}/6`;
+    function setAxis(i, val) {
+      minScores[i] = Math.max(0, Math.min(6, parseInt(val, 10)));
+      const lbl = document.getElementById(`sv_${i}`);
+      if (lbl) lbl.textContent = `${minScores[i]}/6`;
       const inp = document.querySelectorAll("#slidersWrap input")[i];
-      if (inp) inp.value = targetScores[i];
-      updateScore();
-      drawRadar();
-      renderMatches();
+      if (inp) inp.value = minScores[i];
+      updateTopScore();
+      drawRadar(c, cvs.width, cvs.height, 76, minScores, true);
+      renderList();
     }
 
-    function updateScore() {
-      const tot = targetScores.reduce((a, b) => a + b, 0);
+    function toggleMode() {
+      exactMatch = !exactMatch;
+      const b = document.getElementById("btnExact");
+      b.classList.toggle("on", exactMatch);
+      b.textContent = exactMatch ? "Match esatto: ON" : "Match esatto";
+      document.getElementById("filterHint").textContent = exactMatch
+        ? "Mostra azioni con punteggio identico"
+        : "Mostra azioni ≥ soglia impostata";
+      renderList();
+    }
+
+    function resetAll() {
+      minScores = [0, 0, 0, 0, 0];
+      exactMatch = false;
+      selectedStock = null;
+      document.getElementById("qSearch").value = "";
+      document.getElementById("detailBox").style.display = "none";
+      const b = document.getElementById("btnExact");
+      b.classList.remove("on");
+      b.textContent = "Match esatto";
+      document.getElementById("filterHint").textContent = "Mostra azioni ≥ soglia impostata";
+      renderSliders();
+      updateTopScore();
+      drawRadar(c, cvs.width, cvs.height, 76, minScores, true);
+      renderList();
+    }
+
+    function updateTopScore() {
+      const tot = minScores.reduce((a, b) => a + b, 0);
       document.getElementById("totalScore").innerHTML = `${tot}<span>/30</span>`;
     }
 
-    function drawRadar() {
-      const w = cvs.width, h = cvs.height;
-      const cx = w / 2, cy = h / 2 + 4, rMax = 78;
-      c.clearRect(0, 0, w, h);
+    function drawRadar(ctx, w, h, rMax, scores, showMinPrefix) {
+      const cx = w / 2, cy = h / 2 + 4;
+      ctx.clearRect(0, 0, w, h);
 
       for (let ring = 1; ring <= 5; ring++) {
         const rr = (rMax / 5) * ring;
-        c.beginPath();
+        ctx.beginPath();
         for (let i = 0; i < 5; i++) {
           const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
           const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
-          i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
         }
-        c.closePath();
-        c.strokeStyle = "rgba(148,163,184,0.16)";
-        c.lineWidth = 1;
-        c.stroke();
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(148,163,184,0.16)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
       }
 
       const pts = [];
       for (let i = 0; i < 5; i++) {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-        c.beginPath();
-        c.moveTo(cx, cy);
-        c.lineTo(cx + rMax * Math.cos(a), cy + rMax * Math.sin(a));
-        c.strokeStyle = "rgba(148,163,184,0.22)";
-        c.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + rMax * Math.cos(a), cy + rMax * Math.sin(a));
+        ctx.strokeStyle = "rgba(148,163,184,0.22)";
+        ctx.stroke();
 
         const lx = cx + (rMax + 34) * Math.cos(a);
-        const ly = cy + (rMax + 24) * Math.sin(a);
-        c.fillStyle = "#e2e8f0";
-        c.font = "800 10px sans-serif";
-        c.textAlign = "center";
-        c.fillText(AXES[i], lx, ly);
-        c.fillStyle = "#94a3b8";
-        c.font = "700 10px sans-serif";
-        c.fillText(`${targetScores[i]}/6`, lx, ly + 13);
+        const ly = cy + (rMax + 23) * Math.sin(a);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "800 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(AXES[i], lx, ly);
+        ctx.fillStyle = "#10b981";
+        ctx.font = "700 10px sans-serif";
+        ctx.fillText(showMinPrefix ? `≥ ${scores[i]}/6` : `${scores[i]}/6`, lx, ly + 13);
 
-        const vr = (rMax / 6) * targetScores[i];
+        const vr = (rMax / 6) * scores[i];
         pts.push({ x: cx + vr * Math.cos(a), y: cy + vr * Math.sin(a) });
       }
 
-      c.beginPath();
+      ctx.beginPath();
       for (let i = 0; i < 5; i++) {
         const p0 = pts[(i + 4) % 5];
         const p1 = pts[i];
         const p2 = pts[(i + 1) % 5];
         const mx1 = (p0.x + p1.x) / 2, my1 = (p0.y + p1.y) / 2;
         const mx2 = (p1.x + p2.x) / 2, my2 = (p1.y + p2.y) / 2;
-        if (i === 0) c.moveTo(mx1, my1);
-        c.quadraticCurveTo(p1.x, p1.y, mx2, my2);
+        if (i === 0) ctx.moveTo(mx1, my1);
+        ctx.quadraticCurveTo(p1.x, p1.y, mx2, my2);
       }
-      c.closePath();
-      const grad = c.createRadialGradient(cx, cy, 8, cx, cy, rMax);
+      ctx.closePath();
+      const grad = ctx.createRadialGradient(cx, cy, 6, cx, cy, rMax);
       grad.addColorStop(0, "rgba(16, 185, 129, 0.55)");
       grad.addColorStop(1, "rgba(16, 185, 129, 0.16)");
-      c.fillStyle = grad;
-      c.fill();
-      c.strokeStyle = "#10b981";
-      c.lineWidth = 3;
-      c.stroke();
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 3;
+      ctx.stroke();
 
-      pts.forEach((p, idx) => {
-        c.beginPath();
-        c.arc(p.x, p.y, idx === 1 ? 8.5 : 6, 0, Math.PI * 2);
-        c.fillStyle = "#ffffff";
-        c.fill();
-        c.strokeStyle = idx === 1 ? "#34d399" : "#10b981";
-        c.lineWidth = idx === 1 ? 3.5 : 2.5;
-        c.stroke();
+      pts.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
       });
     }
 
@@ -262,11 +307,11 @@
       const r = cvs.getBoundingClientRect();
       const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
       const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
-      const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 78;
+      const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 76;
       let best = -1, minD = 32;
       for (let i = 0; i < 5; i++) {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-        const vr = (rMax / 6) * targetScores[i];
+        const vr = (rMax / 6) * minScores[i];
         const d = Math.hypot(x - (cx + vr * Math.cos(a)), y - (cy + vr * Math.sin(a)));
         if (d < minD) { minD = d; best = i; }
       }
@@ -278,91 +323,143 @@
       const r = cvs.getBoundingClientRect();
       const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
       const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
-      const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 78;
+      const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 76;
       const a = -Math.PI / 2 + (dragging * 2 * Math.PI) / 5;
       const proj = (x - cx) * Math.cos(a) + (y - cy) * Math.sin(a);
       const val = Math.max(0, Math.min(6, Math.round((proj / rMax) * 6)));
-      changeScore(dragging, val);
+      setAxis(dragging, val);
     }
 
     cvs.addEventListener("pointerdown", onDown);
     cvs.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", () => dragging = -1);
 
-    function renderMatches() {
-      const ranked = stocks.map(st => {
-        const diff = st.s.reduce((acc, v, i) => acc + Math.abs((v || 0) - targetScores[i]), 0);
-        const tot = st.s.reduce((a, b) => a + (b || 0), 0);
-        return { st, diff, tot };
-      }).sort((a, b) => a.diff - b.diff || b.tot - a.tot);
-
-      const best = ranked.slice(0, 10);
-      document.getElementById("matchCount").textContent = `${ranked.length} titoli · top ${best.length}`;
-      document.getElementById("matchedStocks").innerHTML = best.map(({ st, tot }) => `
-        <div class="m-chip ${st.t === activeTicker ? 'sel' : ''}" onclick="selectStock('${st.t}')">${st.t} (${tot}/30)</div>
-      `).join("");
+    function openStock(tk) {
+      const st = allStocks.find(x => x.t === tk);
+      if (!st) return;
+      selectedStock = st;
+      detailAxis = "VALORE";
+      renderDetail();
+      renderList();
+      document.getElementById("detailBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function renderTabs() {
-      document.getElementById("critTabs").innerHTML = AXES.map(ax => `
-        <div class="c-tab ${ax === curAxis ? 'active' : ''}" onclick="pickAxis('${ax}')">${ax}</div>
-      `).join("");
+    function pickDetailAxis(ax) {
+      detailAxis = ax;
+      renderDetail();
     }
 
-    function pickAxis(ax) {
-      curAxis = ax;
-      document.getElementById("critDesc").textContent = DESC[ax];
-      renderTabs();
-      renderChecks();
-    }
+    function renderDetail() {
+      const box = document.getElementById("detailBox");
+      if (!selectedStock) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      const s = selectedStock.s || [0, 0, 0, 0, 0];
+      const tot = s.reduce((a, b) => a + b, 0);
+      document.getElementById("detTitle").textContent = `${selectedStock.t} · ${selectedStock.n}`;
+      document.getElementById("detSub").textContent = `${selectedStock.sec || selectedStock.m || ''} · Prezzo: ${selectedStock.p} ${selectedStock.cur || ''}${selectedStock.dcf > 0 ? ' · Fair Value DCF: ' + selectedStock.dcf : ''}`;
+      document.getElementById("detScore").innerHTML = `${tot}<span>/30</span>`;
+      drawRadar(dc, detCvs.width, detCvs.height, 66, s, false);
 
-    function renderChecks() {
-      const st = getCurrentStock();
+      document.getElementById("detDesc").textContent = DESC[detailAxis];
       const idxMap = { VALORE: 0, FUTURO: 1, PASSATO: 2, SALUTE: 3, DIVIDENDO: 4 };
-      const sc = st.s[idxMap[curAxis]] || 0;
-      const capKey = curAxis.charAt(0) + curAxis.slice(1).toLowerCase();
-      const custom = (st.chk && st.chk[capKey]) || [];
+      const capKey = detailAxis.charAt(0) + detailAxis.slice(1).toLowerCase();
+
+      document.getElementById("detTabs").innerHTML = AXES.map((ax, i) => `
+        <div class="c-tab ${ax === detailAxis ? 'active' : ''}" onclick="pickDetailAxis('${ax}')">${ax} (${s[i]}/6)</div>
+      `).join("");
+
+      const axScore = s[idxMap[detailAxis]] || 0;
+      const custom = (selectedStock.chk && selectedStock.chk[capKey]) || [];
       const rows = custom.length ? custom : Array.from({ length: 6 }, (_, k) => [
         `${capKey} — criterio ${k + 1}`,
-        `${st.n} (${st.t}) · Prezzo ${st.p} ${st.cur || ''}`,
-        k < sc
+        `Indicatore di analisi su ${selectedStock.n} (${selectedStock.t}) per ${capKey.toLowerCase()}.`,
+        k < axScore
       ]);
-      document.getElementById("checksWrap").innerHTML = rows.map(([t, s, ok]) => `
+
+      document.getElementById("detChecks").innerHTML = rows.map(([t, sub, ok]) => `
         <div class="check-card">
           <div class="chk-circle ${ok ? 'yes' : 'no'}">${ok ? '✓' : '·'}</div>
           <div>
             <div class="chk-title">${t}</div>
-            <div class="chk-sub">${s}</div>
+            <div class="chk-sub">${sub}</div>
           </div>
         </div>
       `).join("");
     }
 
+    function renderList() {
+      const q = document.getElementById("qSearch").value.trim().toLowerCase();
+      const matches = allStocks.filter(st => {
+        const s = st.s || [0, 0, 0, 0, 0];
+        for (let i = 0; i < 5; i++) {
+          const val = s[i] || 0;
+          if (exactMatch ? (val !== minScores[i]) : (val < minScores[i])) return false;
+        }
+        if (q) {
+          const hay = `${st.t} ${st.n} ${st.sec || ''} ${st.m || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        const ta = (a.s || []).reduce((x, y) => x + y, 0);
+        const tb = (b.s || []).reduce((x, y) => x + y, 0);
+        return tb - ta;
+      });
+
+      document.getElementById("resCount").textContent = `${matches.length} titoli`;
+      const wrap = document.getElementById("resultsWrap");
+
+      if (!matches.length) {
+        wrap.innerHTML = `<div class="empty-msg">Nessuna azione corrisponde ai punteggi impostati.<br/>Muovi i cursori, disattiva <b>Match esatto</b> oppure premi <b>Azzera</b>.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = matches.map(st => {
+        const s = st.s || [0, 0, 0, 0, 0];
+        const tot = s.reduce((a, b) => a + b, 0);
+        const isSel = selectedStock && selectedStock.t === st.t;
+        return `
+          <div class="stock-card ${isSel ? 'active' : ''}" onclick="openStock('${st.t}')">
+            <div class="sc-top">
+              <div>
+                <div><span class="sc-tk">${st.t}</span> · <span class="sc-name">${st.n}</span></div>
+                <div class="sc-badges">
+                  <span class="b-tag hi">Snowflake ${tot}/30</span>
+                  <span class="b-tag">V:${s[0]} F:${s[1]} P:${s[2]} S:${s[3]} D:${s[4]}</span>
+                  ${st.sec ? `<span class="b-tag">${st.sec}</span>` : ''}
+                </div>
+              </div>
+              <div>
+                <div class="sc-price">${st.p} ${st.cur || ''}</div>
+                <div class="sc-tot">${st.dcf > 0 ? 'DCF ' + st.dcf : (st.m || '')}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     async function init() {
-      renderTopPills();
       renderSliders();
-      updateScore();
-      drawRadar();
-      renderMatches();
-      renderTabs();
-      renderChecks();
+      updateTopScore();
+      drawRadar(c, cvs.width, cvs.height, 76, minScores, true);
+      renderList();
 
       try {
         const r = await fetch("/azioni.json?v=" + Date.now());
-        if (!r.ok) return;
+        if (!r.ok) throw new Error();
         const d = await r.json();
         if (Array.isArray(d.azioni) && d.azioni.length > 0) {
-          stocks = d.azioni;
-          activeTicker = stocks[0].t;
-          targetScores = [...stocks[0].s];
-          renderTopPills();
-          renderSliders();
-          updateScore();
-          drawRadar();
-          renderMatches();
-          renderChecks();
+          allStocks = d.azioni;
+          document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
+          renderList();
+          return;
         }
       } catch (e) {}
+      document.getElementById("dbBadge").textContent = `${allStocks.length} demo`;
     }
 
     init();
