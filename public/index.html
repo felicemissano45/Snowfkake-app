@@ -17,7 +17,7 @@
       -webkit-overflow-scrolling: touch;
     }
     .shell {
-      background: linear-gradient(180deg, rgba(16, 27, 48, 0.92) 0%, rgba(9, 16, 30, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(16, 27, 48, 0.94) 0%, rgba(9, 16, 30, 0.97) 100%);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 26px;
       padding: 16px;
@@ -37,13 +37,22 @@
       font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; padding: 4px 8px; border-radius: 8px;
       background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.28);
     }
+    .top-right { display: flex; align-items: center; gap: 6px; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.7rem; font-weight: 800; color: #34d399;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.32);
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .live-dot.pulse { transform: scale(1.35); background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
     .db-pill {
       font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
       background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.18);
       padding: 5px 11px; border-radius: 999px;
     }
 
-    .search-wrap { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .search-wrap { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
     .search-dot {
       position: absolute; left: 13px; width: 9px; height: 9px; border-radius: 50%;
       background: #475569; transition: transform 0.12s, background 0.12s, box-shadow 0.12s; pointer-events: none;
@@ -54,48 +63,39 @@
     .search-bar {
       flex: 1; background: rgba(15, 25, 45, 0.92); border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 14px; padding: 11px 12px 11px 30px; color: #f8fafc; font-size: 0.88rem; outline: none;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
     }
     .search-bar:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
     .btn-search {
       background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
       border: none; color: #032622; font-weight: 850; font-size: 0.82rem; padding: 11px 14px;
-      border-radius: 13px; cursor: pointer; white-space: nowrap; box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+      border-radius: 13px; cursor: pointer; white-space: nowrap;
     }
     .search-status { font-size: 0.76rem; color: #7dd3fc; margin-bottom: 10px; min-height: 16px; }
 
-    .found-spotlight {
+    .found-banner {
       display: none;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(14, 165, 233, 0.14) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.42);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; cursor: pointer;
     }
-    .found-spotlight.show { display: block; }
-    .spot-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .spot-tag { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; color: #34d399; text-transform: uppercase; }
-    .spot-title { font-size: 1.05rem; font-weight: 900; color: #f8fafc; margin-top: 2px; }
-    .spot-meta { font-size: 0.78rem; color: #cbd5e1; margin-top: 3px; }
-    .spot-right { text-align: right; }
-    .spot-px { font-size: 1rem; font-weight: 900; color: #f8fafc; }
-    .spot-sc { font-size: 0.78rem; font-weight: 800; color: #34d399; margin-top: 2px; }
+    .found-banner.show { display: flex; }
+    .fb-label { font-size: 0.65rem; font-weight: 800; color: #34d399; text-transform: uppercase; letter-spacing: 0.06em; }
+    .fb-name { font-size: 0.95rem; font-weight: 850; color: #f8fafc; margin-top: 2px; }
+    .fb-sub { font-size: 0.74rem; color: #cbd5e1; margin-top: 2px; }
+    .fb-right { text-align: right; }
+    .fb-px { font-size: 0.95rem; font-weight: 900; color: #f8fafc; }
+    .fb-sc { font-size: 0.76rem; font-weight: 800; color: #34d399; margin-top: 2px; }
 
     .sec-select {
       width: 100%; background: rgba(15, 25, 45, 0.92); border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 14px; padding: 10px 12px; color: #f8fafc; font-size: 0.86rem; font-weight: 700;
       margin-bottom: 14px; outline: none;
     }
-    .sec-select:focus { border-color: #10b981; }
 
     .panel {
-      background: linear-gradient(180deg, rgba(16, 26, 46, 0.86) 0%, rgba(11, 19, 35, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(16, 26, 46, 0.88) 0%, rgba(11, 19, 35, 0.95) 100%);
       border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border-radius: 20px; padding: 16px; margin-bottom: 14px;
     }
     .sf-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
     .sf-h1 { font-size: 1.38rem; font-weight: 850; line-height: 1.15; color: #f8fafc; }
@@ -151,7 +151,6 @@
     .stock-card {
       background: rgba(9, 16, 30, 0.88); border: 1px solid rgba(148, 163, 184, 0.15);
       border-radius: 16px; padding: 13px; margin-bottom: 9px; cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
     .stock-card.active { border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35); }
     .sc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -170,7 +169,6 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       background: linear-gradient(180deg, rgba(13, 25, 46, 0.95) 0%, rgba(8, 15, 29, 0.98) 100%);
       border-radius: 20px; padding: 15px; margin-bottom: 14px;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .det-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .det-title { font-size: 1.18rem; font-weight: 900; color: #f8fafc; }
@@ -215,27 +213,31 @@
         <div class="brand-title">Snowflake<span>Lab</span></div>
         <div class="pill-inter">USA + EU</div>
       </div>
-      <div class="db-pill" id="dbBadge">Pronto</div>
+      <div class="top-right">
+        <div class="live-pill" id="livePill" onclick="forceRealtimeSync()">
+          <span class="live-dot" id="liveDot"></span>
+          <span id="liveLabel">LIVE · AUTO</span>
+        </div>
+        <div class="db-pill" id="dbBadge">Pronto</div>
+      </div>
     </div>
 
     <div class="search-wrap">
       <div class="search-dot" id="searchDot"></div>
-      <input type="text" id="qSearch" class="search-bar" placeholder="Nome o ticker (es. Legend Biotech, LEGN, ENEL)..." onfocus="clearSelection()" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}" />
-      <button class="btn-search" type="button" onclick="submitSearch()">Cerca</button>
+      <input type="text" id="qSearch" class="search-bar" placeholder="Nome o ticker (es. Credo, CRDO, Vertex, AI)..." onfocus="clearSelection()" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch(true);}" />
+      <button class="btn-search" type="button" onclick="submitSearch(true)">Cerca</button>
     </div>
     <div class="search-status" id="searchStatus"></div>
 
-    <div class="found-spotlight" id="foundSpotlight" onclick="scrollToDetail()">
-      <div class="spot-top">
-        <div>
-          <div class="spot-tag">Risultato trovato · Tocca per dettagli</div>
-          <div class="spot-title" id="spotTitle">-</div>
-          <div class="spot-meta" id="spotMeta">-</div>
-        </div>
-        <div class="spot-right">
-          <div class="spot-px" id="spotPx">-</div>
-          <div class="spot-sc" id="spotSc">-</div>
-        </div>
+    <div class="found-banner" id="foundBanner" onclick="scrollToDetail()">
+      <div>
+        <div class="fb-label">Trovato · Vai al grafico</div>
+        <div class="fb-name" id="fbName">-</div>
+        <div class="fb-sub" id="fbSub">-</div>
+      </div>
+      <div class="fb-right">
+        <div class="fb-px" id="fbPx">-</div>
+        <div class="fb-sc" id="fbSc">-</div>
       </div>
     </div>
 
@@ -314,6 +316,7 @@
   </div>
   <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
+    const STORAGE_KEY = "snowflakelab_custom_stocks_v1";
     const DESC = {
       VALORE: "Misura il prezzo corrente rispetto al target/valore intrinseco e ai multipli P/E e P/B.",
       FUTURO: "Valuta crescita attesa di ricavi/utili, Forward P/E e generazione di cassa futura.",
@@ -323,12 +326,14 @@
     };
 
     const BASE_STOCKS = [
+      { t: "CRDO", n: "Credo Technology Group", sec: "Semiconductors", m: "USA", p: 65.0, cur: "USD", dcf: 78.0, dmin: 40.0, smax: 15.0, s: [4, 6, 4, 5, 0], chk: {} },
+      { t: "VRTX", n: "Vertex Pharmaceuticals", sec: "Healthcare", m: "USA", p: 450.0, cur: "USD", dcf: 510.0, dmin: 22.0, smax: 11.0, s: [4, 5, 6, 6, 0], chk: {} },
       { t: "LEGN", n: "Legend Biotech Corp", sec: "Healthcare", m: "USA", p: 42.5, cur: "USD", dcf: 68.0, dmin: 34.0, smax: 28.0, s: [4, 6, 3, 5, 0], chk: {} },
       { t: "NVDA", n: "NVIDIA Corp", sec: "Technology", m: "USA", p: 135.0, cur: "USD", dcf: 155.0, dmin: 48.0, smax: 11.2, s: [4, 6, 6, 6, 1], chk: {} },
+      { t: "PLTR", n: "Palantir Technologies", sec: "Technology", m: "USA", p: 65.0, cur: "USD", dcf: 72.0, dmin: 140.0, smax: 8.0, s: [3, 6, 4, 6, 0], chk: {} },
       { t: "GOOGL", n: "Alphabet Inc", sec: "Communication Services", m: "USA", p: 175.0, cur: "USD", dcf: 210.0, dmin: 31.0, smax: 9.5, s: [5, 5, 5, 6, 1], chk: {} },
-      { t: "NU", n: "Nu Holdings", sec: "Financial Services", m: "USA", p: 13.4, cur: "USD", dcf: 17.5, dmin: 42.0, smax: 16.0, s: [5, 6, 4, 5, 0], chk: {} },
-      { t: "DECK", n: "Deckers Outdoor", sec: "Consumer Cyclical", m: "USA", p: 168.0, cur: "USD", dcf: 195.0, dmin: 38.0, smax: 14.0, s: [4, 5, 6, 6, 0], chk: {} },
       { t: "ASML.AS", n: "ASML Holding NV", sec: "Technology", m: "Europa", p: 740.0, cur: "EUR", dcf: 860.0, dmin: 24.0, smax: 18.0, s: [4, 5, 6, 5, 2], chk: {} },
+      { t: "SAP.DE", n: "SAP SE", sec: "Technology", m: "Europa", p: 235.0, cur: "EUR", dcf: 265.0, dmin: 35.0, smax: 7.0, s: [4, 5, 5, 5, 2], chk: {} },
       { t: "ENEL.MI", n: "Enel SpA", sec: "Utilities", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, dmin: 19.0, smax: 6.5, s: [5, 3, 4, 3, 5], chk: {} }
     ];
 
@@ -341,6 +346,9 @@
     let visibleLimit = 50;
     let rafPending = false;
     let listTimer = null;
+    let liveSearchTimer = null;
+    let realtimeTimer = null;
+    let rotateCursor = 0;
 
     const cvs = document.getElementById("sfCanvas");
     const c = cvs.getContext("2d");
@@ -359,17 +367,25 @@
     setupHiDpi(cvs, c, 290, 255);
     setupHiDpi(detCvs, dc, 270, 230);
 
-    function hideSpotlight() {
-      document.getElementById("foundSpotlight").classList.remove("show");
+    function pulseLive(active = true) {
+      const dot = document.getElementById("liveDot");
+      const lbl = document.getElementById("liveLabel");
+      if (!dot || !lbl) return;
+      dot.classList.toggle("pulse", active);
+      lbl.textContent = active ? "LIVE · SYNC" : "LIVE · AUTO";
     }
 
-    function showSpotlight(st) {
-      const box = document.getElementById("foundSpotlight");
-      document.getElementById("spotTitle").textContent = `${st.t} · ${st.n}`;
-      document.getElementById("spotMeta").textContent = `${st.secClean} (${st.m || ""}) · Min52w +${st.dmin ?? 0}% · Max52w -${st.smax ?? 0}%`;
-      document.getElementById("spotPx").textContent = `${st.p} ${st.cur || ""}`;
-      document.getElementById("spotSc").textContent = `Snowflake ${st._tot}/30`;
-      box.classList.add("show");
+    function updateBanner(st) {
+      const b = document.getElementById("foundBanner");
+      if (!st) {
+        b.classList.remove("show");
+        return;
+      }
+      document.getElementById("fbName").textContent = `${st.t} · ${st.n}`;
+      document.getElementById("fbSub").textContent = `${st.secClean} (${st.m || ""}) · Min52w +${st.dmin ?? 0}% · Max52w -${st.smax ?? 0}%`;
+      document.getElementById("fbPx").textContent = `${st.p} ${st.cur || ""}`;
+      document.getElementById("fbSc").textContent = `Snowflake ${st._tot}/30`;
+      b.classList.add("show");
     }
 
     function scrollToDetail() {
@@ -377,8 +393,64 @@
       document.getElementById("detailBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
+    function loadSavedStocks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCustomStocks(list) {
+      try {
+        const baseSet = new Set(BASE_STOCKS.map(x => x.t));
+        const custom = list
+          .filter(st => st && st.t && !baseSet.has(st.t))
+          .slice(0, 120)
+          .map(st => ({
+            t: st.t,
+            n: st.n,
+            sec: st.secClean || st.sec || "Mercato",
+            m: st.m || "USA",
+            p: st.p,
+            cur: st.cur || "USD",
+            dcf: st.dcf || 0,
+            up: st.up || 0,
+            dmin: st.dmin ?? 0,
+            smax: st.smax ?? 0,
+            s: st.s,
+            chk: st.chk || {}
+          }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(custom));
+      } catch (_) {}
+    }
+
+    function mergeStocks(incomingArr, persist = true) {
+      const map = new Map();
+      for (const st of allStocks) {
+        if (st && st.t) map.set(st.t, st);
+      }
+      for (const st of incomingArr || []) {
+        if (!st || !st.t) continue;
+        const prev = map.get(st.t);
+        map.set(st.t, {
+          ...(prev || {}),
+          ...st,
+          s: Array.isArray(st.s) ? st.s : (prev?.s || [3, 4, 3, 4, 0]),
+          dcf: st.dcf || prev?.dcf || 0
+        });
+      }
+      allStocks = indexStocks([...map.values()]);
+      if (persist) saveCustomStocks(allStocks);
+      populateSectors();
+      document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
+    }
+
     function clearSelection() {
-      hideSpotlight();
+      updateBanner(null);
       if (!selectedStock) return;
       selectedStock = null;
       document.getElementById("detailBox").style.display = "none";
@@ -452,10 +524,18 @@
 
     function onSearchInput() {
       clearSelection();
+      clearTimeout(liveSearchTimer);
+      const val = document.getElementById("qSearch").value.trim();
       document.getElementById("searchStatus").textContent = "";
       const dot = document.getElementById("searchDot");
       dot.classList.add("searching");
       scheduleList(40, () => dot.classList.remove("searching"));
+
+      if (val.length >= 2) {
+        liveSearchTimer = setTimeout(() => {
+          submitSearch(false);
+        }, 350);
+      }
     }
 
     function scheduleList(delayMs = 45, onDone) {
@@ -501,11 +581,12 @@
     }
 
     function resetAll() {
+      clearTimeout(liveSearchTimer);
       minScores = [0, 0, 0, 0, 0];
       exactMatch = false;
       selectedStock = null;
       visibleLimit = 50;
-      hideSpotlight();
+      updateBanner(null);
       document.getElementById("qSearch").value = "";
       document.getElementById("searchStatus").textContent = "";
       document.getElementById("fSector").value = "ALL";
@@ -641,30 +722,30 @@
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
 
-    async function searchYahooSymbol(queryText) {
+    async function searchYahooSymbols(queryText) {
       try {
-        const r = await fetch(`https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(queryText)}&quotesCount=6&newsCount=0`);
-        if (!r.ok) return null;
+        const r = await fetch(`https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(queryText)}&quotesCount=12&newsCount=0`);
+        if (!r.ok) return [];
         const data = await r.json();
         const quotes = Array.isArray(data?.quotes) ? data.quotes : [];
-        const match = quotes.find(q => {
-          const sym = String(q?.symbol || "").toUpperCase();
-          return sym && !sym.endsWith(".SS") && !sym.endsWith(".SZ") && !sym.endsWith(".HK") && (q.quoteType === "EQUITY" || !q.quoteType);
-        });
-        if (!match) return null;
-        return {
-          symbol: String(match.symbol).toUpperCase(),
-          name: match.shortname || match.longname || match.symbol,
-          sector: match.sector || match.industry || "Mercato"
-        };
+        return quotes
+          .filter(q => {
+            const sym = String(q?.symbol || "").toUpperCase();
+            return sym && !sym.endsWith(".SS") && !sym.endsWith(".SZ") && !sym.endsWith(".HK") && (!q.quoteType || q.quoteType === "EQUITY" || q.quoteType === "ETF");
+          })
+          .map(q => ({
+            symbol: String(q.symbol).toUpperCase(),
+            name: q.shortname || q.longname || q.symbol,
+            sector: q.sector || q.industry || (q.quoteType === "ETF" ? "ETF" : "Mercato")
+          }));
       } catch (_) {
-        return null;
+        return [];
       }
     }
 
     async function tryFetchYahooTicker(tk, fallbackName, fallbackSec) {
       try {
-        const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1d&interval=5m`);
+        const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1d&interval=5m&_t=${Date.now()}`);
         if (!res.ok) return null;
         const meta = (await res.json())?.chart?.result?.[0]?.meta;
         const px = Number(meta?.regularMarketPrice || meta?.chartPreviousClose || 0);
@@ -673,8 +754,10 @@
         const isEu = /\.(MI|AS|PA|DE|MC|SW|L)$/i.test(tk);
         const l52 = Number(meta?.fiftyTwoWeekLow || px);
         const h52 = Number(meta?.fiftyTwoWeekHigh || px);
-        const dmin = l52 > 0 ? Number((((px - Math.min(l52, px)) / Math.min(l52, px)) * 100).toFixed(1)) : 0;
-        const smax = h52 > 0 ? Number((((Math.max(h52, px) - px) / Math.max(h52, px)) * 100).toFixed(1)) : 0;
+        const lowSafe = Math.min(l52 > 0 ? l52 : px, px);
+        const highSafe = Math.max(h52 > 0 ? h52 : px, px);
+        const dmin = lowSafe > 0 ? Number((((px - lowSafe) / lowSafe) * 100).toFixed(1)) : 0;
+        const smax = highSafe > 0 ? Number((((highSafe - px) / highSafe) * 100).toFixed(1)) : 0;
 
         return {
           t: tk,
@@ -695,54 +778,62 @@
       }
     }
 
-    async function submitSearch() {
-      clearSelection();
+    async function submitSearch(autoOpenFirst = true) {
       const raw = document.getElementById("qSearch").value.trim();
       if (!raw) return;
       const dot = document.getElementById("searchDot");
       const status = document.getElementById("searchStatus");
       dot.classList.add("searching");
+      pulseLive(true);
       status.textContent = `Ricerca "${raw}"...`;
-      visibleLimit = 50;
-      renderList();
 
       const qLow = raw.toLowerCase();
-      let found = allStocks.find(st => st._hay.includes(qLow));
+      let validNew = [];
 
-      if (!found) {
-        const hit = await searchYahooSymbol(raw);
+      try {
+        const apiRes = await fetch(`/api/search?q=${encodeURIComponent(raw)}&_t=${Date.now()}`);
+        if (apiRes.ok) {
+          const apiData = await apiRes.json();
+          if (Array.isArray(apiData?.results)) validNew = apiData.results;
+        }
+      } catch (_) {}
+
+      if (!validNew.length) {
         const candidates = [];
-        if (hit && hit.symbol) candidates.push(hit);
         if (/^[A-Za-z0-9.\-]{1,12}$/.test(raw)) {
           const baseTk = raw.toUpperCase().replace(/\s+/g, "");
-          const extra = baseTk.includes(".")
+          const directList = baseTk.includes(".")
             ? [baseTk]
-            : [baseTk, `${baseTk}.MI`, `${baseTk}.DE`, `${baseTk}.PA`, `${baseTk}.AS`, `${baseTk}.MC`, `${baseTk}.L`, `${baseTk}.SW`];
-          for (const sym of extra) {
-            if (!candidates.some(c0 => c0.symbol === sym)) candidates.push({ symbol: sym, name: "", sector: "" });
-          }
+            : [baseTk, `${baseTk}.MI`, `${baseTk}.DE`, `${baseTk}.PA`, `${baseTk}.AS`, `${baseTk}.MC`, `${baseTk}.L`];
+          for (const sym of directList) candidates.push({ symbol: sym, name: "", sector: "" });
         }
-
-        for (const cand of candidates) {
-          const item = await tryFetchYahooTicker(cand.symbol, cand.name, cand.sector);
-          if (item) {
-            allStocks = indexStocks([item, ...allStocks.filter(x => x.t !== item.t)]);
-            populateSectors();
-            found = allStocks.find(x => x.t === item.t) || null;
-            break;
-          }
+        const yahooHits = await searchYahooSymbols(raw);
+        for (const h of yahooHits) {
+          if (!candidates.some(c0 => c0.symbol === h.symbol)) candidates.push(h);
         }
+        const fetchedItems = await Promise.all(
+          candidates.slice(0, 6).map(c0 => tryFetchYahooTicker(c0.symbol, c0.name, c0.sector))
+        );
+        validNew = fetchedItems.filter(Boolean);
       }
 
+      if (validNew.length) mergeStocks(validNew, true);
+
+      const matches = allStocks.filter(st => st._hay.includes(qLow));
       dot.classList.remove("searching");
-      if (found) {
-        status.textContent = `Trovata: ${found.t} · ${found.n}`;
-        selectedStock = found;
-        detailAxis = "VALORE";
-        showSpotlight(found);
-        renderDetail();
+      pulseLive(false);
+
+      if (matches.length) {
+        status.textContent = `${matches.length} risultati per "${raw}" · Auto-aggiornamento attivo`;
+        if (autoOpenFirst) {
+          selectedStock = matches[0];
+          detailAxis = "VALORE";
+          updateBanner(selectedStock);
+          renderDetail();
+        }
       } else {
-        status.textContent = `Nessun risultato live per "${raw}"`;
+        updateBanner(null);
+        status.textContent = `Nessun risultato per "${raw}"`;
       }
       renderList();
     }
@@ -752,7 +843,7 @@
       if (!st) return;
       selectedStock = st;
       detailAxis = "VALORE";
-      showSpotlight(st);
+      updateBanner(st);
       renderDetail();
       renderList();
       refreshSelectedLive();
@@ -763,15 +854,72 @@
       const tk = selectedStock.t;
       const item = await tryFetchYahooTicker(tk, selectedStock.n, selectedStock.secClean);
       if (item && selectedStock && selectedStock.t === tk) {
-        selectedStock.p = item.p;
-        selectedStock.dmin = item.dmin;
-        selectedStock.smax = item.smax;
-        if (selectedStock.dcf > 0 && item.p > 0) {
-          selectedStock.up = Number((((selectedStock.dcf - item.p) / item.p) * 100).toFixed(1));
-        }
-        showSpotlight(selectedStock);
+        const prevDcf = selectedStock.dcf || 0;
+        const up = prevDcf > 0 && item.p > 0 ? Number((((prevDcf - item.p) / item.p) * 100).toFixed(1)) : 0;
+        mergeStocks([{ ...item, dcf: prevDcf, up, s: selectedStock.s, chk: selectedStock.chk }], true);
+        selectedStock = allStocks.find(x => x.t === tk) || selectedStock;
+        updateBanner(selectedStock);
         renderDetail();
+        renderList();
       }
+    }
+
+    async function syncJsonCatalog() {
+      try {
+        const r = await fetch("/azioni.json?v=" + Date.now());
+        if (!r.ok) return;
+        const d = await r.json();
+        if (d && Array.isArray(d.azioni) && d.azioni.length > 0) {
+          mergeStocks(d.azioni, false);
+          renderList();
+        }
+      } catch (_) {}
+    }
+
+    async function runRealtimeTick() {
+      if (dragging >= 0) return;
+      pulseLive(true);
+
+      const targets = [];
+      const seen = new Set();
+      function addTarget(st) {
+        if (!st || !st.t || seen.has(st.t)) return;
+        seen.add(st.t);
+        targets.push(st);
+      }
+
+      addTarget(selectedStock);
+      const batch = allStocks.slice(rotateCursor, rotateCursor + 5);
+      rotateCursor = (rotateCursor + 5) % Math.max(1, allStocks.length);
+      for (const b of batch) addTarget(b);
+
+      const updates = await Promise.all(
+        targets.slice(0, 6).map(async st => {
+          const live = await tryFetchYahooTicker(st.t, st.n, st.secClean);
+          if (!live) return null;
+          const dcf = st.dcf || 0;
+          const up = dcf > 0 && live.p > 0 ? Number((((dcf - live.p) / live.p) * 100).toFixed(1)) : 0;
+          return { ...live, dcf, up, s: st.s, chk: st.chk };
+        })
+      );
+
+      const valid = updates.filter(Boolean);
+      if (valid.length) {
+        mergeStocks(valid, true);
+        if (selectedStock) {
+          selectedStock = allStocks.find(x => x.t === selectedStock.t) || selectedStock;
+          updateBanner(selectedStock);
+          renderDetail();
+        }
+        renderList();
+      }
+
+      await syncJsonCatalog();
+      pulseLive(false);
+    }
+
+    function forceRealtimeSync() {
+      runRealtimeTick();
     }
 
     function pickDetailAxis(ax) {
@@ -887,25 +1035,22 @@
     }
 
     async function init() {
-      allStocks = indexStocks(BASE_STOCKS);
+      allStocks = indexStocks([...BASE_STOCKS, ...loadSavedStocks()]);
       populateSectors();
       update52Labels();
       renderSliders();
       drawRadar(c, 290, 255, 74, minScores, true);
       renderList();
-      document.getElementById("dbBadge").textContent = `${allStocks.length} base`;
+      document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
 
-      try {
-        const r = await fetch("/azioni.json?v=" + Date.now());
-        if (!r.ok) return;
-        const d = await r.json();
-        if (d && Array.isArray(d.azioni) && d.azioni.length > 0) {
-          allStocks = indexStocks(d.azioni);
-          populateSectors();
-          document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
-          renderList();
-        }
-      } catch (_) {}
+      await syncJsonCatalog();
+      runRealtimeTick();
+
+      clearInterval(realtimeTimer);
+      realtimeTimer = setInterval(runRealtimeTick, 25000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) runRealtimeTick();
+      });
     }
 
     init();
