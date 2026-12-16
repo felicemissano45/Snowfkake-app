@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#060b16" />
-  <title>SnowflakeLab — Analisi Snowflake</title>
+  <title>SnowflakeLab — Analisi Snowflake & Forecast</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
@@ -112,6 +112,7 @@
 
     canvas { display: block; margin: 6px auto 10px; touch-action: pan-y; cursor: grab; }
     canvas.grabbing { touch-action: none; cursor: grabbing; }
+    .price-chart { width: 100%; height: 115px; margin: 8px 0 12px; cursor: default; border-radius: 12px; background: rgba(8, 14, 26, 0.78); border: 1px solid rgba(148, 163, 184, 0.14); }
 
     .slider-list { display: grid; gap: 11px; margin-top: 6px; }
     .sl-item { display: grid; grid-template-columns: 82px 1fr 44px; align-items: center; gap: 10px; }
@@ -204,7 +205,7 @@
       display: grid; gap: 10px;
     }
     .fc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .fc-title { font-size: 0.82rem; font-weight: 900; color: #38bdf8; letter-spacing: 0.04em; text-transform: uppercase; }
+    .fc-title { font-size: 0.8rem; font-weight: 900; color: #38bdf8; letter-spacing: 0.04em; text-transform: uppercase; }
     .fc-verdict {
       font-size: 0.74rem; font-weight: 850; padding: 4px 10px; border-radius: 999px;
       border: 1px solid rgba(52, 211, 153, 0.4); color: #34d399; background: rgba(16, 185, 129, 0.14);
@@ -216,11 +217,12 @@
       background: rgba(8, 14, 26, 0.86); border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: 12px; padding: 10px;
     }
-    .fc-k { font-size: 0.68rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+    .fc-k { font-size: 0.66rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
     .fc-v { font-size: 0.9rem; font-weight: 900; color: #f8fafc; margin-top: 2px; }
+    .fc-s { font-size: 0.7rem; color: #7dd3fc; margin-top: 2px; }
     .fc-note {
       background: rgba(8, 14, 26, 0.82); border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 12px; padding: 10px 12px; font-size: 0.79rem; color: #cbd5e1; line-height: 1.42;
+      border-radius: 12px; padding: 10px 12px; font-size: 0.79rem; color: #cbd5e1; line-height: 1.44;
     }
     .news-list { display: grid; gap: 7px; }
     .news-item {
@@ -335,6 +337,7 @@
         </div>
       </div>
       <canvas id="detCanvas" width="270" height="230"></canvas>
+      <canvas id="priceCanvas" class="price-chart" width="460" height="115"></canvas>
       <div class="crit-desc" id="detDesc"></div>
       <div class="crit-tabs" id="detTabs"></div>
       <div id="detChecks"></div>
@@ -349,15 +352,15 @@
       <div id="resultsWrap"></div>
     </div>
   </div>
-  <script>
+    <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
-    const STORAGE_KEY = "snowflakelab_custom_stocks_v1";
+    const STORAGE_KEY = "snowflakelab_custom_stocks_v2";
     const EUR_USD = 1.08;
     const DESC = {
-      VALORE: "Misura il prezzo corrente rispetto al target/valore intrinseco e ai multipli P/E e P/B.",
+      VALORE: "Misura il prezzo corrente rispetto al target/valore intrinseco e ai multipli EV/EBITDA, P/E e P/B.",
       FUTURO: "Valuta crescita attesa di ricavi/utili, Forward P/E e generazione di cassa futura.",
       PASSATO: "Analizza la redditività storica (ROE, ROA) e la tenuta dei margini operativi e netti.",
-      SALUTE: "Verifica liquidità a breve, solidità patrimoniale e livello di indebitamento.",
+      SALUTE: "Verifica liquidità a breve, solidità patrimoniale e rapporto Debito/Patrimonio.",
       DIVIDENDO: "Controlla rendimento cedolare, sostenibilità del payout e copertura tramite Free Cash Flow."
     };
 
@@ -394,11 +397,16 @@
     let realtimeTimer = null;
     let rotateCursor = 0;
     let newsCache = {};
+    let fundCache = {};
+    let chartCache = {};
+    let lastSyncTime = "";
 
     const cvs = document.getElementById("sfCanvas");
     const c = cvs.getContext("2d");
     const detCvs = document.getElementById("detCanvas");
     const dc = detCvs.getContext("2d");
+    const pxCvs = document.getElementById("priceCanvas");
+    const pc = pxCvs.getContext("2d");
 
     function setupHiDpi(canvas, ctx, w, h) {
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -411,6 +419,144 @@
 
     setupHiDpi(cvs, c, 290, 255);
     setupHiDpi(detCvs, dc, 270, 230);
+    setupHiDpi(pxCvs, pc, 460, 115);
+
+    function fmtBigNumber(val, cur = "USD") {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n === 0) return "N/D";
+      const sign = n < 0 ? "-" : "";
+      const abs = Math.abs(n);
+      const sym = cur === "EUR" ? "€" : "$";
+      if (abs >= 1e12) return `${sign}${sym}${(abs / 1e12).toFixed(2)}T`;
+      if (abs >= 1e9) return `${sign}${sym}${(abs / 1e9).toFixed(2)}B`;
+      if (abs >= 1e6) return `${sign}${sym}${(abs / 1e6).toFixed(1)}M`;
+      return `${sign}${sym}${abs.toFixed(0)}`;
+    }
+
+    function fmtPct(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return "N/D";
+      return `${(n * 100).toFixed(1)}%`;
+    }
+
+    function fmtRatio(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n <= 0) return "N/D";
+      return `${n.toFixed(1)}x`;
+    }
+
+    async function fetchStockFundamentals(tk) {
+      try {
+        const modules = "defaultKeyStatistics,financialData,summaryDetail";
+        const url = `https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(tk)}?modules=${modules}&_t=${Date.now()}`;
+        const r = await fetch(url);
+        if (!r.ok) return null;
+        const res = (await r.json())?.quoteSummary?.result?.[0];
+        if (!res) return null;
+
+        const ks = res.defaultKeyStatistics || {};
+        const fd = res.financialData || {};
+        const sd = res.summaryDetail || {};
+
+        const evEbitda = ks.enterpriseToEbitda?.raw ?? null;
+        const trailingPE = sd.trailingPE?.raw ?? ks.trailingPE?.raw ?? null;
+        const forwardPE = sd.forwardPE?.raw ?? ks.forwardPE?.raw ?? null;
+        const netIncome = ks.netIncomeToCommon?.raw ?? null;
+        const totalRevenue = fd.totalRevenue?.raw ?? null;
+        const profitMargin = fd.profitMargins?.raw ?? ks.profitMargins?.raw ?? null;
+        const operatingMargin = fd.operatingMargins?.raw ?? null;
+        const freeCashflow = fd.freeCashflow?.raw ?? null;
+        const roe = fd.returnOnEquity?.raw ?? null;
+        const debtToEquity = fd.debtToEquity?.raw ?? null;
+        const revenueGrowth = fd.revenueGrowth?.raw ?? null;
+        const targetMean = fd.targetMeanPrice?.raw ?? null;
+
+        return {
+          evEbitda,
+          trailingPE,
+          forwardPE,
+          netIncome,
+          totalRevenue,
+          profitMargin,
+          operatingMargin,
+          freeCashflow,
+          roe,
+          debtToEquity,
+          revenueGrowth,
+          targetMean
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function fetchChartSeries(tk) {
+      try {
+        const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=3mo&interval=1d&_t=${Date.now()}`);
+        if (!r.ok) return [];
+        const result = (await r.json())?.chart?.result?.[0];
+        const closes = result?.indicators?.quote?.[0]?.close || [];
+        const times = result?.timestamp || [];
+        const out = [];
+        for (let i = 0; i < closes.length; i++) {
+          const v = Number(closes[i]);
+          if (v > 0) out.push({ t: times[i] || 0, c: v });
+        }
+        return out;
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function drawPriceChart(series, cur = "USD", baseTarget = 0) {
+      const w = 460, h = 115;
+      pc.clearRect(0, 0, w, h);
+      if (!Array.isArray(series) || series.length < 2) {
+        pc.fillStyle = "#64748b";
+        pc.font = "600 12px -apple-system, sans-serif";
+        pc.textAlign = "center";
+        pc.fillText("Caricamento grafico storico 3 mesi...", w / 2, h / 2 + 4);
+        return;
+      }
+
+      const vals = series.map(x => x.c);
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const span = Math.max(0.01, maxV - minV);
+      const padL = 12, padR = 12, padT = 18, padB = 18;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const first = vals[0];
+      const last = vals[vals.length - 1];
+      const chg = ((last - first) / first) * 100;
+      const isUp = chg >= 0;
+      const lineCol = isUp ? "#34d399" : "#f87171";
+
+      pc.beginPath();
+      series.forEach((pt, idx) => {
+        const x = padL + (idx / (series.length - 1)) * plotW;
+        const y = padT + (1 - (pt.c - minV) / span) * plotH;
+        idx === 0 ? pc.moveTo(x, y) : pc.lineTo(x, y);
+      });
+      pc.strokeStyle = lineCol;
+      pc.lineWidth = 2.2;
+      pc.stroke();
+
+      pc.lineTo(padL + plotW, padT + plotH);
+      pc.lineTo(padL, padT + plotH);
+      pc.closePath();
+      const grad = pc.createLinearGradient(0, padT, 0, padT + plotH);
+      grad.addColorStop(0, isUp ? "rgba(52, 211, 153, 0.28)" : "rgba(248, 113, 113, 0.28)");
+      grad.addColorStop(1, "rgba(15, 23, 42, 0.0)");
+      pc.fillStyle = grad;
+      pc.fill();
+
+      pc.fillStyle = "#94a3b8";
+      pc.font = "700 10.5px -apple-system, sans-serif";
+      pc.textAlign = "left";
+      pc.fillText(`Grafico 3M: ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% · Min ${minV.toFixed(2)} / Max ${maxV.toFixed(2)} ${cur}`, padL, 12);
+    }
 
     function evaluateNewsTone(articles) {
       if (!Array.isArray(articles) || !articles.length) {
@@ -419,12 +565,11 @@
       const posWords = ["beat", "beats", "surge", "surges", "growth", "profit", "contract", "deal", "upgrade", "strong", "record", "expansion", "approval", "buyback"];
       const negWords = ["miss", "misses", "drop", "drops", "fall", "falls", "lawsuit", "probe", "delay", "cut", "downgrade", "loss", "dilution", "warning", "weak"];
       let pos = 0, neg = 0;
-      for (const a of articles.slice(0, 5)) {
+      for (const a of articles.slice(0, 8)) {
         const txt = String(a.title || "").toLowerCase();
         if (posWords.some(w => txt.includes(w))) pos++;
         if (negWords.some(w => txt.includes(w))) neg++;
       }
-      // Aggiustamento contenuto e realistico: mai esagerato
       if (neg > pos) {
         return { adjFactor: 0.95, label: "Cauto su notizie recenti (-5%)", count: articles.length };
       }
@@ -452,35 +597,60 @@
       const px = Number(st.p) || 0;
       const isEur = (st.cur || "").toUpperCase() === "EUR";
       const pxUsd = isEur ? px * EUR_USD : px;
-      const pxEur = isEur ? px : px / EUR_USD;
 
       const newsList = newsCache[st.t] || [];
       const newsEval = evaluateNewsTone(newsList);
+      const fd = fundCache[st.t] || {};
 
-      const moatScore = Math.max(1, Math.min(10, Math.round((pasS * 0.45 + salS * 0.35 + futS * 0.2) * 1.65)));
-      const scorecard = Math.max(1, Math.min(10, Math.round((st._tot / 30) * 10)));
+      // Moat Score (0-10) basato su margini reali + solidità storica + salute
+      const opM = Number(fd.operatingMargin);
+      const roeV = Number(fd.roe);
+      let moatRaw = (pasS * 0.45 + salS * 0.35 + futS * 0.2) * 1.6;
+      if (Number.isFinite(opM) && opM > 0.22) moatRaw += 0.8;
+      if (Number.isFinite(roeV) && roeV > 0.18) moatRaw += 0.7;
+      const moatScore = Math.max(1, Math.min(10, Math.round(moatRaw)));
 
-      // Stima sobria e realistica su orizzonte 3-4 anni (DCF + Lynch + EVA) moderata dalle news
-      const growthFactor = 1 + (futS / 6) * 0.35 + (pasS / 6) * 0.15;
-      const rawBaseUsd = st.dcf > 0
-        ? (isEur ? st.dcf * EUR_USD : st.dcf) * (0.94 + (futS / 6) * 0.12)
-        : pxUsd * (0.90 + (valS / 6) * 0.25) * growthFactor;
-      const baseTargetUsd = rawBaseUsd * newsEval.adjFactor;
+      // Quality Scorecard (0-10)
+      let qualRaw = (st._tot / 30) * 9.5;
+      if (Number(fd.freeCashflow) > 0) qualRaw += 0.6;
+      if (Number(fd.netIncome) > 0) qualRaw += 0.5;
+      const scorecard = Math.max(1, Math.min(10, Math.round(qualRaw)));
+
+      // Modello prudente e realistico a 3-4 anni (senza esagerazioni)
+      const growthCagr = 0.05 + (futS / 6) * 0.11 + (pasS / 6) * 0.03; // tra 5% e 19% annuo max
+      const compound35 = Math.pow(1 + growthCagr, 3.2);
+      const valAdj = 0.88 + (valS / 6) * 0.22;
+
+      let anchorUsd = st.dcf > 0
+        ? (isEur ? st.dcf * EUR_USD : st.dcf) * (0.95 + (futS / 6) * 0.12)
+        : pxUsd * valAdj * (0.65 + 0.35 * compound35);
+
+      if (Number(fd.targetMean) > 0) {
+        const consensusUsd = isEur ? Number(fd.targetMean) * EUR_USD : Number(fd.targetMean);
+        anchorUsd = anchorUsd * 0.6 + consensusUsd * 0.4;
+      }
+
+      const baseTargetUsd = anchorUsd * newsEval.adjFactor;
       const bearTargetUsd = baseTargetUsd * 0.78;
-      const bullTargetUsd = baseTargetUsd * 1.20;
+      const bullTargetUsd = baseTargetUsd * 1.22;
 
       const baseTargetEur = baseTargetUsd / EUR_USD;
       const upsidePct = pxUsd > 0 ? Number((((baseTargetUsd - pxUsd) / pxUsd) * 100).toFixed(1)) : 0;
 
+      // Analisi Value Trap reale
+      const netIncNeg = fd.netIncome !== null && fd.netIncome !== undefined && Number(fd.netIncome) < 0;
+      const fcfNeg = fd.freeCashflow !== null && fd.freeCashflow !== undefined && Number(fd.freeCashflow) < 0;
+      const revFalling = fd.revenueGrowth !== null && fd.revenueGrowth !== undefined && Number(fd.revenueGrowth) < -0.03;
+      const isValueTrap = (valS >= 4 && (futS <= 2 || salS <= 2)) || (netIncNeg && fcfNeg && revFalling);
+
       const smax = Number(st.smax ?? 0);
       const dmin = Number(st.dmin ?? 0);
-      const isValueTrap = valS >= 4 && (futS <= 2 || salS <= 2);
       const isOverextended = smax < 6 && dmin > 55;
 
       let verdict = "Equilibrata · Monitorare";
       let verdictClass = "";
       if (isValueTrap) {
-        verdict = "Attenzione Value Trap";
+        verdict = "Allerta Value Trap";
         verdictClass = "trap";
       } else if (isOverextended) {
         verdict = "Filtro Anti-Rally (No FOMO)";
@@ -488,23 +658,27 @@
       } else if (newsEval.adjFactor < 1 && upsidePct < 15) {
         verdict = "Prudenza per News Recenti";
         verdictClass = "warn";
-      } else if (upsidePct >= 20 && moatScore >= 6) {
-        verdict = "Sottovalutata · Potenziale Realistico";
+      } else if (upsidePct >= 22 && moatScore >= 6) {
+        verdict = "Sottovalutata · Buona Qualità";
         verdictClass = "";
-      } else if (upsidePct >= 8) {
-        verdict = "Moderatamente Sottostimata";
+      } else if (upsidePct >= 10) {
+        verdict = "Potenziale Moderato (3–4a)";
         verdictClass = "";
       } else {
         verdict = "Prezzo Vicino al Fair Value";
         verdictClass = "warn";
       }
 
-      const limitUsd = Math.min(pxUsd * 0.95, baseTargetUsd * 0.80);
-      const limitEur = limitUsd / EUR_USD;
       const peers = PEERS_BY_SECTOR[st.secClean] || "Rivali principali del comparto";
       const moatText = moatScore >= 7
-        ? "Moat solido: vantaggio competitivo difendibile e margini protetti."
-        : "Moat moderato: valutare con attenzione pressione competitiva e ciclicità.";
+        ? "Moat solido: vantaggio competitivo difendibile, margini e ritorni sul capitale sopra la media."
+        : (moatScore >= 5
+          ? "Moat moderato: posizionamento buono ma esposto a concorrenza o ciclicità."
+          : "Moat debole: scarso potere di prezzo, serve margine di sicurezza elevato.");
+
+      const trapText = isValueTrap
+        ? "Rischio Value Trap: prezzo apparentemente basso ma crescita debole o utili/flussi di cassa sotto pressione."
+        : "Nessun segnale critico di Value Trap: fondamentali e prospettive restano coerenti col prezzo.";
 
       return {
         moatScore,
@@ -518,13 +692,18 @@
         baseUsd: baseTargetUsd.toFixed(2),
         bullUsd: bullTargetUsd.toFixed(2),
         baseEur: baseTargetEur.toFixed(2),
-        limitUsd: limitUsd.toFixed(2),
-        limitEur: limitEur.toFixed(2),
+        evEbitda: fmtRatio(fd.evEbitda),
+        peRatio: fmtRatio(fd.forwardPE || fd.trailingPE),
+        netIncome: fmtBigNumber(fd.netIncome, st.cur || "USD"),
+        freeCashflow: fmtBigNumber(fd.freeCashflow, st.cur || "USD"),
+        profitMargin: fmtPct(fd.profitMargin),
+        roe: fmtPct(fd.roe),
         moatText,
+        trapText,
         peers,
         buybackNote: divS === 0 && salS >= 4
-          ? "Nessuna cedola · focus su crescita interna/cassa."
-          : (divS >= 4 ? "Presenza dividendo / ritorno agli azionisti." : "Ritorno agli azionisti limitato.")
+          ? "Nessun dividendo · focus su reinvestimento/buyback."
+          : (divS >= 4 ? "Presenza dividendo / ritorno agli azionisti." : "Ritorno agli azionisti contenuto.")
       };
     }
 
@@ -534,7 +713,7 @@
       if (!el) return;
 
       const newsHtml = fc.newsList.length
-        ? `<div class="news-list">${fc.newsList.slice(0, 3).map(n => {
+        ? `<div class="news-list">${fc.newsList.slice(0, 6).map(n => {
             const dt = n.time ? new Date(n.time * 1000).toLocaleDateString("it-IT") : "";
             const pub = [n.publisher, dt].filter(Boolean).join(" · ");
             return `<a class="news-item" href="${n.link || "#"}" target="_blank" rel="noopener noreferrer">
@@ -546,34 +725,48 @@
 
       el.innerHTML = `
         <div class="fc-top">
-          <div class="fc-title">Stima Veritiera · 3–4 Anni</div>
+          <div class="fc-title">Forecast Realistico · 3–4 Anni</div>
           <div class="fc-verdict ${fc.verdictClass}">${fc.verdict}</div>
         </div>
         <div class="fc-grid">
           <div class="fc-cell">
-            <div class="fc-k">Moat / Scorecard</div>
+            <div class="fc-k">Moat / Quality Scorecard</div>
             <div class="fc-v">${fc.moatScore}/10 · ${fc.scorecard}/10</div>
+            <div class="fc-s">Vantaggio &amp; Qualità</div>
           </div>
           <div class="fc-cell">
-            <div class="fc-k">Fair Value Base (3-4a)</div>
+            <div class="fc-k">Fair Value Base (3–4a)</div>
             <div class="fc-v">$${fc.baseUsd} (${fc.upsidePct >= 0 ? "+" : ""}${fc.upsidePct}%)</div>
+            <div class="fc-s">Equivalente ~€${fc.baseEur}</div>
           </div>
           <div class="fc-cell">
-            <div class="fc-k">Bear / Bull ($ USD)</div>
+            <div class="fc-k">Scenario Bear / Bull</div>
             <div class="fc-v">$${fc.bearUsd} / $${fc.bullUsd}</div>
+            <div class="fc-s">Forchetta prudenziale</div>
           </div>
           <div class="fc-cell">
-            <div class="fc-k">Ordine Limite Stima</div>
-            <div class="fc-v">€${fc.limitEur} ($${fc.limitUsd})</div>
+            <div class="fc-k">EV/EBITDA · P/E</div>
+            <div class="fc-v">${fc.evEbitda} · ${fc.peRatio}</div>
+            <div class="fc-s">Multipli fondamentali</div>
+          </div>
+          <div class="fc-cell">
+            <div class="fc-k">Utile Netto · FCF</div>
+            <div class="fc-v">${fc.netIncome} · ${fc.freeCashflow}</div>
+            <div class="fc-s">Redditività e cassa</div>
+          </div>
+          <div class="fc-cell">
+            <div class="fc-k">Margine Netto · ROE</div>
+            <div class="fc-v">${fc.profitMargin} · ${fc.roe}</div>
+            <div class="fc-s">Efficienza operativa</div>
           </div>
         </div>
         <div class="fc-note">
-          <b>Impatto Notizie:</b> ${fc.newsLabel}.<br/>
-          <b>Moat &amp; Cassa:</b> ${fc.moatText} ${fc.buybackNote}<br/>
-          <b>Concorrenti:</b> ${fc.peers}<br/>
-          <b>Operatività EUR:</b> su borse europee in euro valuta ordini limite dopo le 15:30 italiane all'apertura USA.
+          <b>Analisi Moat:</b> ${fc.moatText}<br/>
+          <b>Check Value Trap:</b> ${fc.trapText}<br/>
+          <b>Impatto Notizie:</b> ${fc.newsLabel}. ${fc.buybackNote}<br/>
+          <b>Concorrenti diretti:</b> ${fc.peers}
         </div>
-        <div class="fc-title">Notizie Recenti Live</div>
+        <div class="fc-title">Notizie Recenti Multi-Fonte${lastSyncTime ? ` · Agg. ${lastSyncTime}` : ""}</div>
         ${newsHtml}
       `;
     }
@@ -838,7 +1031,7 @@
       renderList();
     }
 
-    function drawRadar(ctx, w, h, rMax, scores, showMinPrefix) {
+    function drawRadar(ctx, w, h, rMax, scores) {
       if (!ctx) return;
       const cx = w / 2, cy = h / 2 + 4;
       ctx.clearRect(0, 0, w, h);
@@ -1083,13 +1276,17 @@
     async function refreshSelectedLive() {
       if (!selectedStock) return;
       const tk = selectedStock.t;
-      const [item, articles] = await Promise.all([
+      const [item, articles, fundData, chartData] = await Promise.all([
         tryFetchYahooTicker(tk, selectedStock.n, selectedStock.secClean),
-        fetchStockNews(tk, selectedStock.n)
+        fetchStockNews(tk, selectedStock.n),
+        fetchStockFundamentals(tk),
+        fetchChartSeries(tk)
       ]);
-      if (Array.isArray(articles)) {
-        newsCache[tk] = articles;
-      }
+
+      if (Array.isArray(articles)) newsCache[tk] = articles;
+      if (fundData) fundCache[tk] = fundData;
+      if (Array.isArray(chartData) && chartData.length) chartCache[tk] = chartData;
+
       if (item && selectedStock && selectedStock.t === tk) {
         const prevDcf = selectedStock.dcf || 0;
         const up = prevDcf > 0 && item.p > 0 ? Number((((prevDcf - item.p) / item.p) * 100).toFixed(1)) : 0;
@@ -1097,6 +1294,7 @@
         selectedStock = allStocks.find(x => x.t === tk) || selectedStock;
       }
       if (selectedStock && selectedStock.t === tk) {
+        lastSyncTime = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
         updateBanner(selectedStock);
         renderDetail();
         renderList();
@@ -1143,8 +1341,14 @@
       );
 
       if (selectedStock) {
-        const latestNews = await fetchStockNews(selectedStock.t, selectedStock.n);
+        const [latestNews, latestFund, latestChart] = await Promise.all([
+          fetchStockNews(selectedStock.t, selectedStock.n),
+          fetchStockFundamentals(selectedStock.t),
+          fetchChartSeries(selectedStock.t)
+        ]);
         if (Array.isArray(latestNews)) newsCache[selectedStock.t] = latestNews;
+        if (latestFund) fundCache[selectedStock.t] = latestFund;
+        if (Array.isArray(latestChart) && latestChart.length) chartCache[selectedStock.t] = latestChart;
       }
 
       const valid = updates.filter(Boolean);
@@ -1156,6 +1360,7 @@
         }
         renderList();
       }
+      lastSyncTime = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
       if (selectedStock) renderDetail();
 
       await syncJsonCatalog();
@@ -1182,7 +1387,8 @@
       document.getElementById("detTitle").textContent = `${selectedStock.t} · ${selectedStock.n}`;
       document.getElementById("detSub").textContent = `${selectedStock.secClean} (${selectedStock.m || ""}) · Prezzo: ${selectedStock.p} ${selectedStock.cur || ""}${selectedStock.dcf > 0 ? " · Forecast: " + selectedStock.dcf + (selectedStock.up ? " (" + (selectedStock.up > 0 ? "+" : "") + selectedStock.up + "%)" : "") : ""} · Min52w: +${selectedStock.dmin ?? 0}% · Max52w: -${selectedStock.smax ?? 0}%`;
       document.getElementById("detScore").innerHTML = `${selectedStock._tot}<span>/30</span>`;
-      drawRadar(dc, 270, 230, 64, s, false);
+      drawRadar(dc, 270, 230, 64, s);
+      drawPriceChart(chartCache[selectedStock.t] || [], selectedStock.cur || "USD");
 
       document.getElementById("detDesc").textContent = DESC[detailAxis];
       const idxMap = { VALORE: 0, FUTURO: 1, PASSATO: 2, SALUTE: 3, DIVIDENDO: 4 };
@@ -1296,7 +1502,7 @@
       populateSectors();
       update52Labels();
       renderSliders();
-      drawRadar(c, 290, 255, 74, minScores, true);
+      drawRadar(c, 290, 255, 74, minScores);
       renderList();
       document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
 
