@@ -303,9 +303,9 @@
       <div class="sf-head">
         <div>
           <div class="sf-h1">Filtro<br/>Snowflake</div>
-          <div class="sf-sub">Tocca e trascina i 5 vertici o i cursori<br/>senza far scorrere la pagina</div>
+          <div class="sf-sub">Tocca direttamente sull'asse o sul vertice<br/>che vuoi muovere · Pagina ferma mentre trascini</div>
         </div>
-        <div class="drag-badge">Trascina i<br/>vertici</div>
+        <div class="drag-badge">Punta sull'asse<br/>e trascina</div>
         <div class="score-box">
           <div class="score-lbl">PROFILO<br/>IMPOSTATO</div>
           <div class="score-num" id="totalScore">0<span>/30</span></div>
@@ -368,7 +368,7 @@
       <div class="sec-head">
         <div class="sec-title">Azioni trovate</div>
         <div class="sec-actions">
-          <button class="btn-mini" type="button" onclick="discoverMoreStocks()">+ Altri titoli</button>
+          <button class="btn-mini" type="button" onclick="discoverMoreStocks()">+ Scopri altri</button>
           <div class="sec-cnt" id="resCount">0 titoli</div>
         </div>
       </div>
@@ -377,7 +377,7 @@
   </div>
   <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
-    const STORAGE_KEY = "snowflakelab_custom_stocks_v3";
+    const STORAGE_KEY = "snowflakelab_custom_stocks_v5";
     const EUR_USD = 1.08;
 
     const RADAR_W = 320;
@@ -389,7 +389,10 @@
     const DISCOVERY_SEEDS = [
       "semiconductor", "software", "biotech", "fintech", "energy",
       "industrial", "banking", "consumer", "cloud", "defense",
-      "telecom", "insurance", "aerospace", "mining", "medtech"
+      "telecom", "insurance", "aerospace", "mining", "medtech",
+      "cybersecurity", "utilities", "retail", "payments", "robotics",
+      "lithium", "solar", "railways", "pharma", "media",
+      "luxury", "automation", "grid", "chips", "europe"
     ];
 
     const DESC = {
@@ -421,12 +424,22 @@
       { t: "NOW", n: "ServiceNow Inc", sec: "Technology", m: "USA", p: 960.0, cur: "USD", dcf: 1080.0, dmin: 35.0, smax: 8.5, s: [3, 6, 5, 5, 0], chk: {} },
       { t: "DECK", n: "Deckers Outdoor Corp", sec: "Consumer Cyclical", m: "USA", p: 175.0, cur: "USD", dcf: 198.0, dmin: 45.0, smax: 12.0, s: [4, 5, 6, 6, 0], chk: {} },
       { t: "CAMT", n: "Camtek Ltd", sec: "Semiconductors", m: "USA", p: 82.0, cur: "USD", dcf: 98.0, dmin: 25.0, smax: 24.0, s: [4, 5, 5, 5, 0], chk: {} },
+      { t: "AAPL", n: "Apple Inc", sec: "Technology", m: "USA", p: 235.0, cur: "USD", dcf: 255.0, dmin: 36.0, smax: 6.0, s: [3, 4, 6, 5, 2], chk: {} },
+      { t: "AMZN", n: "Amazon.com Inc", sec: "Consumer Cyclical", m: "USA", p: 215.0, cur: "USD", dcf: 245.0, dmin: 34.0, smax: 7.0, s: [4, 5, 5, 5, 0], chk: {} },
+      { t: "AVGO", n: "Broadcom Inc", sec: "Semiconductors", m: "USA", p: 185.0, cur: "USD", dcf: 210.0, dmin: 44.0, smax: 8.0, s: [4, 6, 5, 5, 2], chk: {} },
+      { t: "JPM", n: "JPMorgan Chase & Co", sec: "Financial Services", m: "USA", p: 238.0, cur: "USD", dcf: 262.0, dmin: 32.0, smax: 5.5, s: [4, 4, 5, 5, 3], chk: {} },
+      { t: "V", n: "Visa Inc", sec: "Financial Services", m: "USA", p: 312.0, cur: "USD", dcf: 345.0, dmin: 24.0, smax: 6.0, s: [4, 5, 6, 6, 2], chk: {} },
       { t: "ASML.AS", n: "ASML Holding NV", sec: "Technology", m: "Europa", p: 740.0, cur: "EUR", dcf: 860.0, dmin: 24.0, smax: 18.0, s: [4, 5, 6, 5, 2], chk: {} },
       { t: "SAP.DE", n: "SAP SE", sec: "Technology", m: "Europa", p: 235.0, cur: "EUR", dcf: 265.0, dmin: 35.0, smax: 7.0, s: [4, 5, 5, 5, 2], chk: {} },
+      { t: "MC.PA", n: "LVMH Moet Hennessy", sec: "Consumer Cyclical", m: "Europa", p: 640.0, cur: "EUR", dcf: 720.0, dmin: 18.0, smax: 19.0, s: [4, 4, 6, 5, 3], chk: {} },
+      { t: "SIE.DE", n: "Siemens AG", sec: "Industrials", m: "Europa", p: 192.0, cur: "EUR", dcf: 215.0, dmin: 29.0, smax: 6.0, s: [4, 4, 5, 5, 3], chk: {} },
+      { t: "ALV.DE", n: "Allianz SE", sec: "Financial Services", m: "Europa", p: 295.0, cur: "EUR", dcf: 325.0, dmin: 26.0, smax: 5.0, s: [5, 4, 5, 5, 4], chk: {} },
+      { t: "TTE.PA", n: "TotalEnergies SE", sec: "Energy", m: "Europa", p: 58.0, cur: "EUR", dcf: 66.0, dmin: 14.0, smax: 13.0, s: [5, 3, 5, 5, 5], chk: {} },
       { t: "ENEL.MI", n: "Enel SpA", sec: "Utilities", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, dmin: 19.0, smax: 6.5, s: [5, 3, 4, 3, 5], chk: {} },
       { t: "ISP.MI", n: "Intesa Sanpaolo SpA", sec: "Financial Services", m: "Europa", p: 3.8, cur: "EUR", dcf: 4.3, dmin: 33.0, smax: 5.0, s: [5, 3, 5, 4, 5], chk: {} },
       { t: "UCG.MI", n: "UniCredit SpA", sec: "Financial Services", m: "Europa", p: 39.5, cur: "EUR", dcf: 45.0, dmin: 48.0, smax: 4.5, s: [5, 4, 5, 4, 4], chk: {} },
-      { t: "RACE.MI", n: "Ferrari NV", sec: "Consumer Cyclical", m: "Europa", p: 425.0, cur: "EUR", dcf: 465.0, dmin: 26.0, smax: 8.0, s: [3, 5, 6, 5, 2], chk: {} }
+      { t: "RACE.MI", n: "Ferrari NV", sec: "Consumer Cyclical", m: "Europa", p: 425.0, cur: "EUR", dcf: 465.0, dmin: 26.0, smax: 8.0, s: [3, 5, 6, 5, 2], chk: {} },
+      { t: "LDO.MI", n: "Leonardo SpA", sec: "Industrials", m: "Europa", p: 26.5, cur: "EUR", dcf: 30.0, dmin: 42.0, smax: 7.0, s: [4, 5, 5, 4, 3], chk: {} }
     ];
 
     let allStocks = [];
@@ -436,7 +449,7 @@
     let detailAxis = "VALORE";
     let dragging = -1;
     let activePointerId = null;
-    let visibleLimit = 80;
+    let visibleLimit = 100;
     let rafPending = false;
     let listTimer = null;
     let liveSearchTimer = null;
@@ -448,7 +461,6 @@
     let chartCache = {};
     let lastSyncTime = "";
 
-    const radarStage = document.getElementById("radarStage");
     const cvs = document.getElementById("sfCanvas");
     const c = cvs.getContext("2d");
     const detCvs = document.getElementById("detCanvas");
@@ -801,7 +813,6 @@
         ${newsHtml}
       `;
     }
-
     function hasActiveProfile() {
       return minScores.some(v => v > 0);
     }
@@ -864,7 +875,7 @@
         const baseSet = new Set(BASE_STOCKS.map(x => x.t));
         const custom = list
           .filter(st => st && st.t && !baseSet.has(st.t))
-          .slice(0, 400)
+          .slice(0, 2000)
           .map(st => ({
             t: st.t,
             n: st.n,
@@ -973,7 +984,7 @@
       rafPending = true;
       requestAnimationFrame(() => {
         rafPending = false;
-        drawRadar(c, RADAR_W, RADAR_H, RADAR_CX, RADAR_CY, RADAR_RMAX, minScores);
+        drawRadar(c, RADAR_W, RADAR_H, RADAR_CX, RADAR_CY, RADAR_RMAX, minScores, true);
       });
     }
 
@@ -1043,7 +1054,7 @@
       minScores = [0, 0, 0, 0, 0];
       exactMatch = false;
       selectedStock = null;
-      visibleLimit = 80;
+      visibleLimit = 100;
       updateBanner(null);
       document.getElementById("qSearch").value = "";
       document.getElementById("searchStatus").textContent = "";
@@ -1062,7 +1073,7 @@
       renderList();
     }
 
-    function drawRadar(ctx, w, h, cx, cy, rMax, scores) {
+    function drawRadar(ctx, w, h, cx, cy, rMax, scores, interactiveHandles = false) {
       if (!ctx) return;
       ctx.clearRect(0, 0, w, h);
 
@@ -1086,13 +1097,13 @@
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(cx + rMax * Math.cos(a), cy + rMax * Math.sin(a));
-        ctx.strokeStyle = "rgba(148,163,184,0.28)";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = dragging === i ? "rgba(56,189,248,0.85)" : "rgba(148,163,184,0.32)";
+        ctx.lineWidth = dragging === i ? 2.2 : 1.1;
         ctx.stroke();
 
         const lx = cx + (rMax + 34) * Math.cos(a);
         const ly = cy + (rMax + 20) * Math.sin(a);
-        ctx.fillStyle = "#f1f5f9";
+        ctx.fillStyle = dragging === i ? "#38bdf8" : "#f1f5f9";
         ctx.font = "800 10.5px -apple-system, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(AXES[i], lx, ly);
@@ -1100,8 +1111,8 @@
         ctx.font = "700 10.5px -apple-system, sans-serif";
         ctx.fillText(`${scores[i]}/6`, lx, ly + 13);
 
-        const vr = (rMax / 6) * scores[i];
-        pts.push({ x: cx + vr * Math.cos(a), y: cy + vr * Math.sin(a) });
+        const effectiveRadius = scores[i] === 0 && interactiveHandles ? 13 : (rMax / 6) * scores[i];
+        pts.push({ x: cx + effectiveRadius * Math.cos(a), y: cy + effectiveRadius * Math.sin(a) });
       }
 
       ctx.beginPath();
@@ -1126,13 +1137,49 @@
 
       pts.forEach((p, idx) => {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, dragging === idx ? 9.5 : 7.5, 0, Math.PI * 2);
-        ctx.fillStyle = dragging === idx ? "#bae6fd" : "#ffffff";
+        ctx.arc(p.x, p.y, dragging === idx ? 9.5 : 7, 0, Math.PI * 2);
+        ctx.fillStyle = dragging === idx ? "#bae6fd" : (scores[idx] === 0 ? "#0f172a" : "#ffffff");
         ctx.fill();
-        ctx.strokeStyle = "#10b981";
-        ctx.lineWidth = 2.8;
+        ctx.strokeStyle = dragging === idx ? "#38bdf8" : "#10b981";
+        ctx.lineWidth = 2.6;
         ctx.stroke();
       });
+    }
+
+    function pickAxisAtPoint(x, y) {
+      let bestVertex = -1;
+      let minVertexDist = 22;
+      for (let i = 0; i < 5; i++) {
+        if (minScores[i] === 0) continue;
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        const vr = (RADAR_RMAX / 6) * minScores[i];
+        const vx = RADAR_CX + vr * Math.cos(a);
+        const vy = RADAR_CY + vr * Math.sin(a);
+        const d = Math.hypot(x - vx, y - vy);
+        if (d < minVertexDist) {
+          minVertexDist = d;
+          bestVertex = i;
+        }
+      }
+      if (bestVertex >= 0) return bestVertex;
+
+      const dx = x - RADAR_CX;
+      const dy = y - RADAR_CY;
+      const dist = Math.hypot(dx, dy);
+      if (dist > RADAR_RMAX + 24) return -1;
+
+      const ang = Math.atan2(dy, dx);
+      let bestAxis = 0;
+      let minAngDiff = Infinity;
+      for (let i = 0; i < 5; i++) {
+        const axAng = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        const diff = Math.abs(Math.atan2(Math.sin(ang - axAng), Math.cos(ang - axAng)));
+        if (diff < minAngDiff) {
+          minAngDiff = diff;
+          bestAxis = i;
+        }
+      }
+      return bestAxis;
     }
 
     function onDown(e) {
@@ -1141,33 +1188,7 @@
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
 
-      let best = -1;
-      let minD = 42;
-      for (let i = 0; i < 5; i++) {
-        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-        const vr = (RADAR_RMAX / 6) * minScores[i];
-        const vx = RADAR_CX + vr * Math.cos(a);
-        const vy = RADAR_CY + vr * Math.sin(a);
-        const d = Math.hypot(x - vx, y - vy);
-        if (d < minD) { minD = d; best = i; }
-      }
-
-      if (best < 0) {
-        // Permette di toccare direttamente su uno dei 5 assi per muoverlo subito
-        const ang = Math.atan2(y - RADAR_CY, x - RADAR_CX);
-        let bestAxis = 0;
-        let minAngDiff = Infinity;
-        for (let i = 0; i < 5; i++) {
-          const axAng = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-          let diff = Math.abs(Math.atan2(Math.sin(ang - axAng), Math.cos(ang - axAng)));
-          if (diff < minAngDiff) { minAngDiff = diff; bestAxis = i; }
-        }
-        const distFromCenter = Math.hypot(x - RADAR_CX, y - RADAR_CY);
-        if (distFromCenter <= RADAR_RMAX + 14 && minAngDiff < 0.42) {
-          best = bestAxis;
-        }
-      }
-
+      const best = pickAxisAtPoint(x, y);
       if (best >= 0) {
         dragging = best;
         activePointerId = e.pointerId;
@@ -1192,7 +1213,7 @@
       setAxis(dragging, val, true);
     }
 
-    function onUp(e) {
+    function onUp() {
       if (dragging >= 0) {
         if (cvs.releasePointerCapture && activePointerId !== null) {
           try { cvs.releasePointerCapture(activePointerId); } catch (_) {}
@@ -1210,7 +1231,7 @@
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
 
-    async function searchYahooSymbols(queryText, limit = 16) {
+    async function searchYahooSymbols(queryText, limit = 20) {
       try {
         const r = await fetch(`https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(queryText)}&quotesCount=${limit}&newsCount=0`);
         if (!r.ok) return [];
@@ -1268,13 +1289,18 @@
 
     async function discoverMoreStocks() {
       pulseLive(true);
-      const seed = DISCOVERY_SEEDS[seedCursor % DISCOVERY_SEEDS.length];
-      seedCursor = (seedCursor + 1) % DISCOVERY_SEEDS.length;
-      document.getElementById("searchStatus").textContent = `Espansione catalogo su "${seed}"...`;
+      const s1 = DISCOVERY_SEEDS[seedCursor % DISCOVERY_SEEDS.length];
+      const s2 = DISCOVERY_SEEDS[(seedCursor + 1) % DISCOVERY_SEEDS.length];
+      seedCursor = (seedCursor + 2) % DISCOVERY_SEEDS.length;
+      document.getElementById("searchStatus").textContent = `Espansione catalogo su "${s1}" e "${s2}"...`;
 
-      const hits = await searchYahooSymbols(seed, 16);
+      const [h1, h2] = await Promise.all([
+        searchYahooSymbols(s1, 20),
+        searchYahooSymbols(s2, 20)
+      ]);
+      const combined = [...h1, ...h2];
       const existing = new Set(allStocks.map(x => x.t));
-      const freshHits = hits.filter(h => !existing.has(h.symbol)).slice(0, 8);
+      const freshHits = combined.filter(h => !existing.has(h.symbol)).slice(0, 14);
 
       const fetched = await Promise.all(
         freshHits.map(h => tryFetchYahooTicker(h.symbol, h.name, h.sector))
@@ -1320,12 +1346,12 @@
             : [baseTk, `${baseTk}.MI`, `${baseTk}.DE`, `${baseTk}.PA`, `${baseTk}.AS`, `${baseTk}.MC`, `${baseTk}.L`];
           for (const sym of directList) candidates.push({ symbol: sym, name: "", sector: "" });
         }
-        const yahooHits = await searchYahooSymbols(raw, 16);
+        const yahooHits = await searchYahooSymbols(raw, 20);
         for (const h of yahooHits) {
           if (!candidates.some(c0 => c0.symbol === h.symbol)) candidates.push(h);
         }
         const fetchedItems = await Promise.all(
-          candidates.slice(0, 10).map(c0 => tryFetchYahooTicker(c0.symbol, c0.name, c0.sector))
+          candidates.slice(0, 12).map(c0 => tryFetchYahooTicker(c0.symbol, c0.name, c0.sector))
         );
         validNew = fetchedItems.filter(Boolean);
       }
@@ -1474,7 +1500,7 @@
       document.getElementById("detTitle").textContent = `${selectedStock.t} · ${selectedStock.n}`;
       document.getElementById("detSub").textContent = `${selectedStock.secClean} (${selectedStock.m || ""}) · Prezzo: ${selectedStock.p} ${selectedStock.cur || ""}${selectedStock.dcf > 0 ? " · Forecast: " + selectedStock.dcf + (selectedStock.up ? " (" + (selectedStock.up > 0 ? "+" : "") + selectedStock.up + "%)" : "") : ""} · Min52w: +${selectedStock.dmin ?? 0}% · Max52w: -${selectedStock.smax ?? 0}%`;
       document.getElementById("detScore").innerHTML = `${selectedStock._tot}<span>/30</span>`;
-      drawRadar(dc, 270, 230, 135, 118, 64, s);
+      drawRadar(dc, 270, 230, 135, 118, 64, s, false);
       drawPriceChart(chartCache[selectedStock.t] || [], selectedStock.cur || "USD");
 
       document.getElementById("detDesc").textContent = DESC[detailAxis];
@@ -1507,7 +1533,7 @@
     }
 
     function showMore() {
-      visibleLimit += 100;
+      visibleLimit += 150;
       renderList();
     }
 
@@ -1586,7 +1612,7 @@
       if (matches.length > visibleLimit) {
         const rem = matches.length - visibleLimit;
         html += `<div style="display:grid;gap:6px;margin-top:6px">
-          <button class="load-more" onclick="showMore()">Mostra altri 100 (${rem} rimasti)</button>
+          <button class="load-more" onclick="showMore()">Mostra altri 150 (${rem} rimasti)</button>
           <button class="btn-mini" style="width:100%;padding:9px" onclick="showAllMatches()">Mostra tutti i ${matches.length} titoli trovati</button>
         </div>`;
       }
@@ -1598,7 +1624,7 @@
       populateSectors();
       update52Labels();
       renderSliders();
-      drawRadar(c, RADAR_W, RADAR_H, RADAR_CX, RADAR_CY, RADAR_RMAX, minScores);
+      drawRadar(c, RADAR_W, RADAR_H, RADAR_CX, RADAR_CY, RADAR_RMAX, minScores, true);
       renderList();
       document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
 
@@ -1616,3 +1642,5 @@
   </script>
 </body>
 </html>
+
+    
