@@ -9,19 +9,19 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #070d19; color: #e2e8f0; padding: 14px 12px 75px; max-width: 520px; margin: 0 auto; }
     .shell { background: #0b1324; border: 1px solid #1e293b; border-radius: 22px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
-    .top-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .brand-left { display: flex; align-items: center; gap: 10px; }
-    .star-box { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #06b6d4, #10b981); display: grid; place-items: center; color: #042f2e; font-size: 1.15rem; font-weight: 900; }
-    .brand-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
+    .top-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .brand-left { display: flex; align-items: center; gap: 9px; }
+    .star-box { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #06b6d4, #10b981); display: grid; place-items: center; color: #042f2e; font-size: 1.1rem; font-weight: 900; }
+    .brand-title { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
     .brand-title span { color: #22d3ee; }
-    .pill-inter { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; padding: 4px 8px; border-radius: 7px; background: rgba(14,165,233,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.28); }
+    .pill-inter { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.07em; padding: 4px 7px; border-radius: 7px; background: rgba(14,165,233,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.28); }
     .db-pill { font-size: 0.72rem; font-weight: 700; color: #94a3b8; background: #111c33; border: 1px solid #1e293b; padding: 5px 10px; border-radius: 999px; }
     .search-wrap { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .search-dot { position: absolute; left: 13px; width: 9px; height: 9px; border-radius: 50%; background: #475569; transition: all 0.15s; pointer-events: none; }
     .search-dot.searching { background: #10b981; box-shadow: 0 0 10px #10b981, 0 0 18px rgba(16,185,129,0.65); transform: scale(1.25); }
-    .search-bar { flex: 1; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 11px 14px 11px 32px; color: #f8fafc; font-size: 0.9rem; outline: none; }
+    .search-bar { flex: 1; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 11px 12px 11px 30px; color: #f8fafc; font-size: 0.88rem; outline: none; }
     .search-bar:focus { border-color: #38bdf8; }
-    .btn-cerca { background: linear-gradient(135deg, #06b6d4, #10b981); border: none; color: #042f2e; font-weight: 800; font-size: 0.82rem; padding: 11px 14px; border-radius: 12px; cursor: pointer; white-space: nowrap; }
+    .btn-search { background: #10b981; border: none; color: #042f2e; font-weight: 800; font-size: 0.82rem; padding: 11px 13px; border-radius: 12px; cursor: pointer; white-space: nowrap; }
     .sec-select { width: 100%; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 10px 12px; color: #f8fafc; font-size: 0.86rem; font-weight: 700; margin-bottom: 14px; outline: none; }
     .sec-select:focus { border-color: #10b981; }
     .panel { background: #0d172a; border: 1px solid #1b2842; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
@@ -33,7 +33,7 @@
     .score-lbl { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; color: #64748b; }
     .score-num { font-size: 1.95rem; font-weight: 900; color: #10b981; line-height: 1.05; }
     .score-num span { font-size: 1rem; color: #64748b; font-weight: 700; }
-    canvas { display: block; margin: 4px auto 10px; touch-action: none; will-change: transform; }
+    canvas { display: block; margin: 6px auto 10px; touch-action: none; }
     .slider-list { display: grid; gap: 11px; margin-top: 6px; }
     .sl-item { display: grid; grid-template-columns: 82px 1fr 44px; align-items: center; gap: 10px; }
     .sl-name { font-size: 0.88rem; font-weight: 600; color: #cbd5e1; }
@@ -50,7 +50,7 @@
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .sec-title { font-size: 1rem; font-weight: 800; color: #f8fafc; }
     .sec-cnt { font-size: 0.8rem; font-weight: 800; color: #10b981; background: rgba(16,185,129,0.14); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(16,185,129,0.3); }
-    .stock-card { background: #0a1220; border: 1px solid #1b2a46; border-radius: 15px; padding: 13px; margin-bottom: 9px; cursor: pointer; content-visibility: auto; contain-intrinsic-size: 88px; }
+    .stock-card { background: #0a1220; border: 1px solid #1b2a46; border-radius: 15px; padding: 13px; margin-bottom: 9px; cursor: pointer; }
     .stock-card.active { border-color: #38bdf8; }
     .sc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .sc-tk { font-size: 1rem; font-weight: 900; color: #38bdf8; }
@@ -85,15 +85,15 @@
       <div class="brand-left">
         <div class="star-box">★</div>
         <div class="brand-title">Snowflake<span>Lab</span></div>
-        <div class="pill-inter">NASDAQ</div>
+        <div class="pill-inter">USA + EU</div>
       </div>
-      <div class="db-pill" id="dbBadge">Caricamento...</div>
+      <div class="db-pill" id="dbBadge">Pronto</div>
     </div>
 
     <div class="search-wrap">
       <div class="search-dot" id="searchDot"></div>
-      <input type="text" id="qSearch" class="search-bar" placeholder="Scrivi nome o ticker (es. Legend Biotech, LEGN)..." oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}" />
-      <button type="button" class="btn-cerca" onclick="submitSearch()">Cerca</button>
+      <input type="text" id="qSearch" class="search-bar" placeholder="Cerca NASDAQ o EU (es. LEGN, ASML.AS, ENEL.MI)..." oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}" />
+      <button class="btn-search" type="button" onclick="submitSearch()">Cerca</button>
     </div>
 
     <select id="fSector" class="sec-select" onchange="scheduleList()">
@@ -163,14 +163,13 @@
 
     <div class="panel">
       <div class="sec-head">
-        <div class="sec-title">Azioni NASDAQ trovate</div>
+        <div class="sec-title">Azioni trovate</div>
         <div class="sec-cnt" id="resCount">0 titoli</div>
       </div>
       <div id="resultsWrap"></div>
     </div>
   </div>
-
-  <script>
+    <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
     const DESC = {
       VALORE: "Misura il prezzo corrente rispetto al target/valore intrinseco e ai multipli P/E e P/B.",
@@ -181,6 +180,492 @@
     };
 
     const BASE_STOCKS = [
-      { t: "LEGN", n: "Legend Biotech Corp", sec: "Healthcare", m: "NASDAQ", p: 42.0, cur: "USD", dcf: 68.0, dmin: 22.0, smax: 28.0, s: [4, 5, 2, 4, 0], chk: {} },
-      { t: "NVDA", n: "NVIDIA Corp", sec: "Technology", m: "NASDAQ", p: 135.0, cur: "USD", dcf: 155.0, dmin: 48.0, smax: 11.2, s: [4, 6, 6, 6, 1], chk: {} },
-      { t: "GOOGL", n:
+      { t: "LEGN", n: "Legend Biotech Corp", sec: "Healthcare", m: "USA", p: 42.5, cur: "USD", dcf: 68.0, dmin: 34.0, smax: 28.0, s: [4, 6, 3, 5, 0], chk: {} },
+      { t: "NVDA", n: "NVIDIA Corp", sec: "Technology", m: "USA", p: 135.0, cur: "USD", dcf: 155.0, dmin: 48.0, smax: 11.2, s: [4, 6, 6, 6, 1], chk: {} },
+      { t: "GOOGL", n: "Alphabet Inc", sec: "Communication Services", m: "USA", p: 175.0, cur: "USD", dcf: 210.0, dmin: 31.0, smax: 9.5, s: [5, 5, 5, 6, 1], chk: {} },
+      { t: "NU", n: "Nu Holdings", sec: "Financial Services", m: "USA", p: 13.4, cur: "USD", dcf: 17.5, dmin: 42.0, smax: 16.0, s: [5, 6, 4, 5, 0], chk: {} },
+      { t: "DECK", n: "Deckers Outdoor", sec: "Consumer Cyclical", m: "USA", p: 168.0, cur: "USD", dcf: 195.0, dmin: 38.0, smax: 14.0, s: [4, 5, 6, 6, 0], chk: {} },
+      { t: "ASML.AS", n: "ASML Holding NV", sec: "Technology", m: "Europa", p: 740.0, cur: "EUR", dcf: 860.0, dmin: 24.0, smax: 18.0, s: [4, 5, 6, 5, 2], chk: {} },
+      { t: "ENEL.MI", n: "Enel SpA", sec: "Utilities", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, dmin: 19.0, smax: 6.5, s: [5, 3, 4, 3, 5], chk: {} }
+    ];
+
+    let allStocks = [];
+    let minScores = [0, 0, 0, 0, 0];
+    let exactMatch = false;
+    let selectedStock = null;
+    let detailAxis = "VALORE";
+    let dragging = -1;
+    let visibleLimit = 60;
+    let rafPending = false;
+    let listTimer = null;
+
+    const cvs = document.getElementById("sfCanvas");
+    const c = cvs.getContext("2d");
+    const detCvs = document.getElementById("detCanvas");
+    const dc = detCvs.getContext("2d");
+
+    function indexStocks(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr
+        .filter(st => st && st.t)
+        .map(st => {
+          const rawS = Array.isArray(st.s) ? st.s : [0, 0, 0, 0, 0];
+          const s = [0, 1, 2, 3, 4].map(i => Math.max(0, Math.min(6, Number(rawS[i]) || 0)));
+          const secClean = String(st.sec || "Altro").trim() || "Altro";
+          const nameClean = String(st.n || st.t).trim();
+          return {
+            ...st,
+            n: nameClean,
+            secClean,
+            s,
+            _tot: s[0] + s[1] + s[2] + s[3] + s[4],
+            _hay: `${st.t} ${nameClean} ${secClean} ${st.m || ""}`.toLowerCase()
+          };
+        })
+        .sort((a, b) => b._tot - a._tot);
+    }
+
+    function populateSectors() {
+      const sel = document.getElementById("fSector");
+      const prev = sel.value || "ALL";
+      const counts = {};
+      for (let i = 0; i < allStocks.length; i++) {
+        const k = allStocks[i].secClean;
+        counts[k] = (counts[k] || 0) + 1;
+      }
+      const sorted = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      sel.innerHTML = `<option value="ALL">Tutti i settori (${allStocks.length})</option>` +
+        sorted.map(sc => `<option value="${sc.replace(/"/g, "&quot;")}">${sc} (${counts[sc]})</option>`).join("");
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
+
+    function update52Labels() {
+      const maxMin = parseInt(document.getElementById("rMaxMin").value, 10);
+      const minMax = parseInt(document.getElementById("rMinMax").value, 10);
+      document.getElementById("vMaxMin").textContent = maxMin >= 300 ? "Tutte" : `≤+${maxMin}%`;
+      document.getElementById("vMinMax").textContent = minMax === 0 ? "0%+" : `-${minMax}%+`;
+    }
+
+    function renderSliders() {
+      document.getElementById("slidersWrap").innerHTML = AXES.map((ax, i) => {
+        const lbl = ax.charAt(0) + ax.slice(1).toLowerCase();
+        return `
+          <div class="sl-item">
+            <span class="sl-name" id="sn_${i}">${lbl}</span>
+            <div class="sl-track">
+              <input type="range" min="0" max="6" value="${minScores[i]}" oninput="setAxis(${i}, this.value)" />
+            </div>
+            <span class="sl-score" id="sv_${i}">${minScores[i]}/6</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function scheduleRadar() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        drawRadar(c, cvs.width, cvs.height, 74, minScores, true);
+      });
+    }
+
+    function onSearchInput() {
+      const dot = document.getElementById("searchDot");
+      dot.classList.add("searching");
+      scheduleList(() => dot.classList.remove("searching"));
+    }
+
+    function scheduleList(onDone) {
+      clearTimeout(listTimer);
+      listTimer = setTimeout(() => {
+        visibleLimit = 60;
+        renderList();
+        if (typeof onDone === "function") onDone();
+      }, 45);
+    }
+
+    function setAxis(i, val) {
+      const next = Math.max(0, Math.min(6, parseInt(val, 10) || 0));
+      if (minScores[i] === next) return;
+      minScores[i] = next;
+
+      const lbl = document.getElementById(`sv_${i}`);
+      if (lbl) lbl.textContent = `${next}/6`;
+      const nm = document.getElementById(`sn_${i}`);
+      if (nm) nm.classList.toggle("bold", next >= 4);
+      const inp = document.querySelectorAll("#slidersWrap input")[i];
+      if (inp && parseInt(inp.value, 10) !== next) inp.value = next;
+
+      const tot = minScores[0] + minScores[1] + minScores[2] + minScores[3] + minScores[4];
+      document.getElementById("totalScore").innerHTML = `${tot}<span>/30</span>`;
+
+      scheduleRadar();
+      scheduleList();
+    }
+
+    function toggleMode() {
+      exactMatch = !exactMatch;
+      const b = document.getElementById("btnExact");
+      b.classList.toggle("on", exactMatch);
+      b.textContent = exactMatch ? "Match esatto: ON" : "Match esatto";
+      document.getElementById("filterHint").textContent = exactMatch
+        ? "Mostra azioni con punteggio identico"
+        : "Mostra azioni ≥ soglia impostata";
+      visibleLimit = 60;
+      renderList();
+    }
+
+    function resetAll() {
+      minScores = [0, 0, 0, 0, 0];
+      exactMatch = false;
+      selectedStock = null;
+      visibleLimit = 60;
+      document.getElementById("qSearch").value = "";
+      document.getElementById("fSector").value = "ALL";
+      document.getElementById("rMaxMin").value = 300;
+      document.getElementById("rMinMax").value = 0;
+      document.getElementById("detailBox").style.display = "none";
+      const b = document.getElementById("btnExact");
+      b.classList.remove("on");
+      b.textContent = "Match esatto";
+      document.getElementById("filterHint").textContent = "Mostra azioni ≥ soglia impostata";
+      update52Labels();
+      renderSliders();
+      document.getElementById("totalScore").innerHTML = `0<span>/30</span>`;
+      scheduleRadar();
+      renderList();
+    }
+
+    function drawRadar(ctx, w, h, rMax, scores, showMinPrefix) {
+      if (!ctx) return;
+      const cx = w / 2, cy = h / 2 + 4;
+      ctx.clearRect(0, 0, w, h);
+
+      for (let ring = 1; ring <= 5; ring++) {
+        const rr = (rMax / 5) * ring;
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+          const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(148,163,184,0.18)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      const pts = [];
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + rMax * Math.cos(a), cy + rMax * Math.sin(a));
+        ctx.strokeStyle = "rgba(148,163,184,0.25)";
+        ctx.stroke();
+
+        const lx = cx + (rMax + 34) * Math.cos(a);
+        const ly = cy + (rMax + 22) * Math.sin(a);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "800 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(AXES[i], lx, ly);
+        ctx.fillStyle = "#10b981";
+        ctx.font = "700 10px sans-serif";
+        ctx.fillText(showMinPrefix ? `≥ ${scores[i]}/6` : `${scores[i]}/6`, lx, ly + 13);
+
+        const vr = (rMax / 6) * scores[i];
+        pts.push({ x: cx + vr * Math.cos(a), y: cy + vr * Math.sin(a) });
+      }
+
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const p0 = pts[(i + 4) % 5];
+        const p1 = pts[i];
+        const p2 = pts[(i + 1) % 5];
+        const mx1 = (p0.x + p1.x) / 2, my1 = (p0.y + p1.y) / 2;
+        const mx2 = (p1.x + p2.x) / 2, my2 = (p1.y + p2.y) / 2;
+        if (i === 0) ctx.moveTo(mx1, my1);
+        ctx.quadraticCurveTo(p1.x, p1.y, mx2, my2);
+      }
+      ctx.closePath();
+      const grad = ctx.createRadialGradient(cx, cy, 6, cx, cy, rMax);
+      grad.addColorStop(0, "rgba(16, 185, 129, 0.58)");
+      grad.addColorStop(1, "rgba(16, 185, 129, 0.18)");
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      pts.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+      });
+    }
+
+    function onDown(e) {
+      const r = cvs.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 74;
+      let best = -1, minD = 36;
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        const vr = (rMax / 6) * minScores[i];
+        const d = Math.hypot(x - (cx + vr * Math.cos(a)), y - (cy + vr * Math.sin(a)));
+        if (d < minD) { minD = d; best = i; }
+      }
+      dragging = best;
+    }
+
+    function onMove(e) {
+      if (dragging < 0) return;
+      const r = cvs.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 74;
+      const a = -Math.PI / 2 + (dragging * 2 * Math.PI) / 5;
+      const proj = (x - cx) * Math.cos(a) + (y - cy) * Math.sin(a);
+      const val = Math.max(0, Math.min(6, Math.round((proj / rMax) * 6)));
+      setAxis(dragging, val);
+    }
+
+    cvs.addEventListener("pointerdown", onDown);
+    cvs.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", () => dragging = -1);
+
+    async function tryFetchYahooTicker(tk) {
+      const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1d&interval=5m`);
+      if (!res.ok) return null;
+      const meta = (await res.json())?.chart?.result?.[0]?.meta;
+      const px = Number(meta?.regularMarketPrice || meta?.chartPreviousClose || 0);
+      if (!(px > 0)) return null;
+
+      const isEu = /\.(MI|AS|PA|DE|MC|SW|L)$/i.test(tk);
+      const l52 = Number(meta?.fiftyTwoWeekLow || px);
+      const h52 = Number(meta?.fiftyTwoWeekHigh || px);
+      const dmin = l52 > 0 ? Number((((px - Math.min(l52, px)) / Math.min(l52, px)) * 100).toFixed(1)) : 0;
+      const smax = h52 > 0 ? Number((((Math.max(h52, px) - px) / Math.max(h52, px)) * 100).toFixed(1)) : 0;
+
+      return {
+        t: tk,
+        n: meta?.shortName || meta?.longName || tk,
+        sec: "Mercato",
+        m: isEu ? "Europa" : "USA",
+        p: Number(px.toFixed(2)),
+        cur: meta?.currency || (isEu ? "EUR" : "USD"),
+        dcf: 0,
+        up: 0,
+        dmin,
+        smax,
+        s: [3, 4, 2, 4, 0],
+        chk: {}
+      };
+    }
+
+    async function submitSearch() {
+      const raw = document.getElementById("qSearch").value.trim();
+      if (!raw) return;
+      const dot = document.getElementById("searchDot");
+      dot.classList.add("searching");
+      visibleLimit = 60;
+      renderList();
+
+      const qLow = raw.toLowerCase();
+      const foundLocal = allStocks.some(st => st._hay.includes(qLow));
+      if (!foundLocal && /^[A-Za-z0-9.\-]{1,12}$/.test(raw)) {
+        const baseTk = raw.toUpperCase().replace(/\s+/g, "");
+        const candidates = baseTk.includes(".")
+          ? [baseTk]
+          : [baseTk, `${baseTk}.MI`, `${baseTk}.DE`, `${baseTk}.PA`, `${baseTk}.AS`, `${baseTk}.MC`, `${baseTk}.L`, `${baseTk}.SW`];
+
+        for (const cand of candidates) {
+          try {
+            const item = await tryFetchYahooTicker(cand);
+            if (item) {
+              allStocks = indexStocks([item, ...allStocks.filter(x => x.t !== item.t)]);
+              populateSectors();
+              renderList();
+              break;
+            }
+          } catch (_) {}
+        }
+      }
+
+      dot.classList.remove("searching");
+      document.getElementById("resultsWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function openStock(tk) {
+      const st = allStocks.find(x => x.t === tk);
+      if (!st) return;
+      selectedStock = st;
+      detailAxis = "VALORE";
+      renderDetail();
+      renderList();
+      document.getElementById("detailBox").scrollIntoView({ behavior: "smooth", block: "start" });
+      refreshSelectedLive();
+    }
+
+    async function refreshSelectedLive() {
+      if (!selectedStock) return;
+      const tk = selectedStock.t;
+      try {
+        const item = await tryFetchYahooTicker(tk);
+        if (item && selectedStock && selectedStock.t === tk) {
+          selectedStock.p = item.p;
+          selectedStock.dmin = item.dmin;
+          selectedStock.smax = item.smax;
+          if (selectedStock.dcf > 0 && item.p > 0) {
+            selectedStock.up = Number((((selectedStock.dcf - item.p) / item.p) * 100).toFixed(1));
+          }
+          renderDetail();
+        }
+      } catch (_) {}
+    }
+
+    function pickDetailAxis(ax) {
+      detailAxis = ax;
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const box = document.getElementById("detailBox");
+      if (!selectedStock) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      const s = selectedStock.s;
+      document.getElementById("detTitle").textContent = `${selectedStock.t} · ${selectedStock.n}`;
+      document.getElementById("detSub").textContent = `${selectedStock.secClean} (${selectedStock.m || ""}) · Prezzo: ${selectedStock.p} ${selectedStock.cur || ""}${selectedStock.dcf > 0 ? " · Forecast: " + selectedStock.dcf + (selectedStock.up ? " (" + (selectedStock.up > 0 ? "+" : "") + selectedStock.up + "%)" : "") : ""} · Min52w: +${selectedStock.dmin ?? 0}% · Max52w: -${selectedStock.smax ?? 0}%`;
+      document.getElementById("detScore").innerHTML = `${selectedStock._tot}<span>/30</span>`;
+      drawRadar(dc, detCvs.width, detCvs.height, 64, s, false);
+
+      document.getElementById("detDesc").textContent = DESC[detailAxis];
+      const idxMap = { VALORE: 0, FUTURO: 1, PASSATO: 2, SALUTE: 3, DIVIDENDO: 4 };
+      const capKey = detailAxis.charAt(0) + detailAxis.slice(1).toLowerCase();
+
+      document.getElementById("detTabs").innerHTML = AXES.map((ax, i) => `
+        <div class="c-tab ${ax === detailAxis ? "active" : ""}" onclick="pickDetailAxis('${ax}')">${ax} (${s[i]}/6)</div>
+      `).join("");
+
+      const axScore = s[idxMap[detailAxis]] || 0;
+      const custom = (selectedStock.chk && selectedStock.chk[capKey]) || [];
+      const rows = custom.length ? custom : Array.from({ length: 6 }, (_, k) => [
+        `${capKey} — criterio ${k + 1}`,
+        `Indicatore di analisi su ${selectedStock.n} (${selectedStock.t}) per ${capKey.toLowerCase()}.`,
+        k < axScore
+      ]);
+
+      document.getElementById("detChecks").innerHTML = rows.map(([t, sub, ok]) => `
+        <div class="check-card">
+          <div class="chk-circle ${ok ? "yes" : "no"}">${ok ? "✓" : "·"}</div>
+          <div>
+            <div class="chk-title">${t}</div>
+            <div class="chk-sub">${sub}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function showMore() {
+      visibleLimit += 60;
+      renderList();
+    }
+
+    function renderList() {
+      const q = document.getElementById("qSearch").value.trim().toLowerCase();
+      const sec = document.getElementById("fSector").value;
+      const maxMin = parseInt(document.getElementById("rMaxMin").value, 10);
+      const minMax = parseInt(document.getElementById("rMinMax").value, 10);
+      const matches = [];
+
+      for (let i = 0; i < allStocks.length; i++) {
+        const st = allStocks[i];
+        const s = st.s;
+        if (exactMatch) {
+          if (s[0] !== minScores[0] || s[1] !== minScores[1] || s[2] !== minScores[2] || s[3] !== minScores[3] || s[4] !== minScores[4]) continue;
+        } else {
+          if (s[0] < minScores[0] || s[1] < minScores[1] || s[2] < minScores[2] || s[3] < minScores[3] || s[4] < minScores[4]) continue;
+        }
+        if (sec !== "ALL" && st.secClean !== sec) continue;
+        if (maxMin < 300 && (st.dmin ?? 0) > maxMin) continue;
+        if (minMax > 0 && (st.smax ?? 0) < minMax) continue;
+        if (q && !st._hay.includes(q)) continue;
+        matches.push(st);
+      }
+
+      document.getElementById("resCount").textContent = `${matches.length} titoli`;
+      const wrap = document.getElementById("resultsWrap");
+
+      if (!matches.length) {
+        wrap.innerHTML = `<div class="empty-msg">Nessuna azione corrisponde ai filtri impostati.<br/>Regola i cursori, il settore o la distanza 52 settimane oppure premi <b>Azzera</b>.</div>`;
+        return;
+      }
+
+      const slice = matches.slice(0, visibleLimit);
+      let html = slice.map(st => {
+        const s = st.s;
+        const isSel = selectedStock && selectedStock.t === st.t;
+        return `
+          <div class="stock-card ${isSel ? "active" : ""}" onclick="openStock('${st.t}')">
+            <div class="sc-top">
+              <div>
+                <div><span class="sc-tk">${st.t}</span> · <span class="sc-name">${st.n}</span></div>
+                <div class="sc-badges">
+                  <span class="b-tag hi">Snowflake ${st._tot}/30</span>
+                  <span class="b-tag">${st.secClean}</span>
+                  <span class="b-tag">V:${s[0]} F:${s[1]} P:${s[2]} S:${s[3]} D:${s[4]}</span>
+                  <span class="b-tag">Min 52w: +${st.dmin ?? 0}%</span>
+                  <span class="b-tag">Max 52w: -${st.smax ?? 0}%</span>
+                </div>
+              </div>
+              <div>
+                <div class="sc-price">${st.p} ${st.cur || ""}</div>
+                <div class="sc-tot">${st.dcf > 0 ? "Target " + st.dcf : (st.m || "")}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (matches.length > visibleLimit) {
+        html += `<button class="load-more" onclick="showMore()">Mostra altri (${matches.length - visibleLimit} rimasti)</button>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    async function init() {
+      allStocks = indexStocks(BASE_STOCKS);
+      populateSectors();
+      update52Labels();
+      renderSliders();
+      drawRadar(c, cvs.width, cvs.height, 74, minScores, true);
+      renderList();
+      document.getElementById("dbBadge").textContent = `${allStocks.length} base`;
+
+      try {
+        const r = await fetch("/azioni.json?v=" + Date.now());
+        if (!r.ok) return;
+        const d = await r.json();
+        if (d && Array.isArray(d.azioni) && d.azioni.length > 0) {
+          allStocks = indexStocks(d.azioni);
+          populateSectors();
+          document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
+          renderList();
+        }
+      } catch (_) {}
+    }
+
+    init();
+  </script>
+</body>
+</html>
