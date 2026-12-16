@@ -24,68 +24,62 @@ def is_china(ticker, name="", country="", sector=""):
     return any(w in blob for w in CHINA_TERMS)
 
 
-def scrape_finviz():
-    tickers = []
-    # Finviz screener: USA & Europa, Market Cap > Small ($300M+), Prezzo > $2
-    queries = [
-        "v=111&f=cap_smallover,geo_usa,sh_price_o2&o=-marketcap",
-        "v=111&f=cap_smallover,geo_europe,sh_price_o2&o=-marketcap",
-        "v=111&f=cap_midover,geo_usa,fa_pe_profitable&o=-marketcap",
+def discover_tickers():
+    found = []
+
+    # 1. Finviz multi-filtro USA & Europa (cap smallover/midover, vari settori e mercati)
+    finviz_queries = [
+        "v=111&f=cap_smallover,geo_usa,sh_price_o1&o=-marketcap",
+        "v=111&f=cap_smallover,geo_europe,sh_price_o1&o=-marketcap",
+        "v=111&f=sec_technology,geo_usa&o=-marketcap",
+        "v=111&f=sec_healthcare,geo_usa&o=-marketcap",
+        "v=111&f=sec_financial,geo_usa&o=-marketcap",
+        "v=111&f=sec_industrials,geo_usa&o=-marketcap",
+        "v=111&f=sec_consumercyclical,geo_usa&o=-marketcap",
     ]
-    for q in queries:
-        for start in range(1, 801, 20):
+    for q in finviz_queries:
+        for start in range(1, 1001, 20):
             try:
-                url = f"https://finviz.com/screener.ashx?{q}&r={start}"
-                r = requests.get(url, headers=HEADERS, timeout=12)
+                r = requests.get(f"https://finviz.com/screener.ashx?{q}&r={start}", headers=HEADERS, timeout=12)
                 if r.status_code != 200:
                     break
-                found = re.findall(r'quote\.ashx\?t=([A-Z0-9\.\-]{1,7})', r.text)
-                if not found:
+                syms = re.findall(r'quote\.ashx\?t=([A-Z0-9\.\-]{1,7})', r.text)
+                if not syms:
                     break
-                for sym in found:
-                    tk = sym.strip().upper().replace(".", "-")
+                for s in syms:
+                    tk = s.strip().upper().replace(".", "-")
                     if not is_china(tk):
-                        tickers.append(tk)
-                time.sleep(0.35)
+                        found.append(tk)
+                time.sleep(0.25)
             except Exception:
                 break
-    return tickers
 
-
-def scrape_nasdaq_nyse():
-    tickers = []
-    for exchange in ("NASDAQ", "NYSE", "AMEX"):
+    # 2. NASDAQ / NYSE / AMEX screener API
+    for ex in ("NASDAQ", "NYSE", "AMEX"):
         try:
-            url = f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=6000&exchange={exchange}"
-            r = requests.get(url, headers=HEADERS, timeout=18)
-            rows = r.json().get("data", {}).get("table", {}).get("rows", [])
+            url = f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=8000&exchange={ex}"
+            rows = requests.get(url, headers=HEADERS, timeout=20).json().get("data", {}).get("table", {}).get("rows", [])
             for row in rows:
                 sym = (row.get("symbol") or "").strip().upper()
                 name = row.get("name") or ""
                 country = row.get("country") or ""
-                last_sale = str(row.get("lastsale") or "0").replace("$", "").replace(",", "")
-                mcap_raw = str(row.get("marketCap") or "0").replace(",", "")
                 try:
-                    px = float(last_sale)
-                    mc = float(mcap_raw)
+                    px = float(str(row.get("lastsale") or "0").replace("$", "").replace(",", ""))
+                    mc = float(str(row.get("marketCap") or "0").replace(",", ""))
                 except Exception:
                     px, mc = 0.0, 0.0
-
                 if not sym or "^" in sym or "/" in sym or len(sym) > 6:
                     continue
                 if is_china(sym, name, country):
                     continue
-                if px < 2.0 or mc < 150_000_000:
+                if px < 1.5 or mc < 80_000_000:
                     continue
-                tickers.append(sym.replace(".", "-"))
+                found.append(sym.replace(".", "-"))
         except Exception:
             pass
-    return tickers
 
-
-def scrape_indices_and_europe():
-    tickers = []
-    sources = [
+    # 3. Indici USA ed Europei (inclusi mid/small cap e borse UE)
+    wiki_sources = [
         ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", ""),
         ("https://en.wikipedia.org/wiki/Nasdaq-100", ""),
         ("https://en.wikipedia.org/wiki/List_of_S%26P_400_companies", ""),
@@ -101,7 +95,7 @@ def scrape_indices_and_europe():
         ("https://en.wikipedia.org/wiki/FTSE_100_Index", ".L"),
         ("https://en.wikipedia.org/wiki/Swiss_Market_Index", ".SW"),
     ]
-    for url, suffix in sources:
+    for url, suffix in wiki_sources:
         try:
             html = requests.get(url, headers=HEADERS, timeout=12).text
             for raw in re.findall(r"<td>\s*([A-Za-z0-9\.\-]{1,10})\s*</td>", html):
@@ -111,10 +105,11 @@ def scrape_indices_and_europe():
                 if suffix and not tk.endswith(suffix):
                     tk = f"{tk}{suffix}"
                 if not is_china(tk):
-                    tickers.append(tk)
+                    found.append(tk)
         except Exception:
             pass
-    return tickers
+
+    return list(dict.fromkeys(found))
 
 
 def load_existing_map():
@@ -132,37 +127,44 @@ def load_existing_map():
         return {}
 
 
-def clamp_score(val):
-    return max(0, min(6, int(round(val))))
+def clamp6(v):
+    return max(0, min(6, int(round(v))))
 
 
-def safe_float(v, default=0.0):
+def sf(v, default=0.0):
     try:
         if v is None:
             return default
-        f = float(v)
-        return default if (f != f or abs(f) == float("inf")) else f
+        x = float(v)
+        return default if (x != x or abs(x) == float("inf")) else x
     except Exception:
         return default
 
 
 def calcola_snowflake(info, price):
-    pe = safe_float(info.get("trailingPE") or info.get("forwardPE"), 0.0)
-    pb = safe_float(info.get("priceToBook"), 0.0)
-    peg = safe_float(info.get("pegRatio"), 0.0)
-    rev_g = safe_float(info.get("revenueGrowth"), 0.0) * 100.0
-    earn_g = safe_float(info.get("earningsGrowth"), 0.0) * 100.0
-    roe = safe_float(info.get("returnOnEquity"), 0.0) * 100.0
-    roa = safe_float(info.get("returnOnAssets"), 0.0) * 100.0
-    pm = safe_float(info.get("profitMargins"), 0.0) * 100.0
-    de = safe_float(info.get("debtToEquity"), 100.0)
-    cr = safe_float(info.get("currentRatio"), 1.0)
-    div_y = safe_float(info.get("dividendYield"), 0.0) * 100.0
-    payout = safe_float(info.get("payoutRatio"), 0.0) * 100.0
+    pe = sf(info.get("trailingPE") or info.get("forwardPE"), 0.0)
+    fpe = sf(info.get("forwardPE"), pe)
+    pb = sf(info.get("priceToBook"), 0.0)
+    peg = sf(info.get("pegRatio"), 0.0)
+    rev_g = sf(info.get("revenueGrowth"), 0.0) * 100.0
+    earn_g = sf(info.get("earningsGrowth"), 0.0) * 100.0
+    roe = sf(info.get("returnOnEquity"), 0.0) * 100.0
+    roa = sf(info.get("returnOnAssets"), 0.0) * 100.0
+    pm = sf(info.get("profitMargins"), 0.0) * 100.0
+    de = sf(info.get("debtToEquity"), 100.0)
+    cr = sf(info.get("currentRatio"), 1.0)
+    div_y = sf(info.get("dividendYield"), 0.0) * 100.0
+    payout = sf(info.get("payoutRatio"), 0.0) * 100.0
+    fcf = sf(info.get("freeCashflow"), 0.0)
+    target_mean = sf(info.get("targetMeanPrice"), 0.0)
 
-    fcf = safe_float(info.get("freeCashflow"), 0.0)
-    shares = safe_float(info.get("sharesOutstanding"), 0.0)
-    dcf = round(price * 1.15, 2) if (fcf > 0 and shares > 0 and price > 0) else 0.0
+    # Stima forecast (target analisti se presente, altrimenti crescita/multipli)
+    if target_mean > 0:
+        forecast_px = round(target_mean, 2)
+    elif fcf > 0 and price > 0:
+        forecast_px = round(price * 1.18, 2)
+    else:
+        forecast_px = 0.0
 
     v = 2
     if 0 < pe < 18:
@@ -173,9 +175,9 @@ def calcola_snowflake(info, price):
         v += 1
     if 0 < peg < 1.5:
         v += 1
-    if dcf > price > 0:
+    if forecast_px > price > 0:
         v += 1
-    valore = clamp_score(v)
+    valore = clamp6(v)
 
     f = 2
     if rev_g > 15:
@@ -186,9 +188,9 @@ def calcola_snowflake(info, price):
         f += 2
     elif earn_g > 5:
         f += 1
-    if fcf > 0:
+    if fcf > 0 or (0 < fpe < pe and pe > 0):
         f += 1
-    futuro = clamp_score(f)
+    futuro = clamp6(f)
 
     p = 2
     if roe > 15:
@@ -201,7 +203,7 @@ def calcola_snowflake(info, price):
         p += 1
     if earn_g > 0:
         p += 1
-    passato = clamp_score(p)
+    passato = clamp6(p)
 
     s = 2
     if de < 50:
@@ -212,7 +214,7 @@ def calcola_snowflake(info, price):
         s += 1
     if fcf > 0:
         s += 1
-    salute = clamp_score(s)
+    salute = clamp6(s)
 
     d = 0
     if div_y > 0.3:
@@ -225,25 +227,25 @@ def calcola_snowflake(info, price):
         d += 1
     if div_y > 0 and fcf > 0:
         d += 1
-    dividendo = clamp_score(d)
+    dividendo = clamp6(d)
 
     scores = [valore, futuro, passato, salute, dividendo]
     chk = {
         "Valore": [
-            ["Sotto il Fair Value (>15%)", "Stima DCF superiore al prezzo attuale con margine.", dcf > price * 1.15],
-            ["Sotto il Fair Value (Modesto)", "Prezzo inferiore alla stima DCF.", dcf > price],
+            ["Target / Fair Value > +15%", "Stima target/fair value sopra il prezzo attuale con margine.", forecast_px > price * 1.15],
+            ["Sotto stima / target", "Prezzo inferiore alla stima target/fair value.", forecast_px > price],
             ["Rapporto P/E contenuto (< 22x)", "Multiplo utili/prezzo sotto soglia 22x.", 0 < pe < 22],
             ["PEG Ratio attrattivo (< 1.5x)", "Crescita ben prezzata rispetto ai multipli.", 0 < peg < 1.5],
             ["Price / Book equilibrato (< 3x)", "Rapporto prezzo/patrimonio netto contenuto.", 0 < pb < 3],
-            ["Multiplo competitivo", "Valutazione generale allineata al mercato.", valore >= 4],
+            ["Valutazione solida", "Multiplo competitivo sull'asse Valore.", valore >= 4],
         ],
         "Futuro": [
             ["Crescita ricavi > 15%", "Espansione forte del fatturato.", rev_g > 15],
             ["Crescita ricavi positiva (> 5%)", "Trend di crescita sano dei ricavi.", rev_g > 5],
             ["Crescita utili > 15%", "Accelerazione degli utili netti.", earn_g > 15],
-            ["Crescita utili positiva", "Utili in espansione.", earn_g > 0],
+            ["Forward P/E in miglioramento", "Multiplo prospettico in calo rispetto al passato.", 0 < fpe < pe and pe > 0],
             ["Free Cash Flow positivo", "Generazione di cassa libera attiva.", fcf > 0],
-            ["Prospettive solide", "Profilo di crescita sopra la media.", futuro >= 4],
+            ["Forecast positivo", "Profilo di crescita sopra la media.", futuro >= 4],
         ],
         "Passato": [
             ["ROE elevato (> 15%)", "Elevata redditività del capitale proprio.", roe > 15],
@@ -270,24 +272,20 @@ def calcola_snowflake(info, price):
             ["Profilo cedolare solido", "Affidabilità complessiva sul dividendo.", dividendo >= 4],
         ],
     }
-    return scores, dcf, pe, roe, de, chk
+    return scores, forecast_px, pe, fpe, roe, de, chk
 
 
 def fetch_one(ticker):
     try:
         t = yf.Ticker(ticker)
         info = t.info or {}
-        price = safe_float(
+        price = sf(
             info.get("preMarketPrice")
             or info.get("currentPrice")
             or info.get("regularMarketPrice")
             or info.get("previousClose"),
             0.0,
         )
-        if price <= 0:
-            hist = t.history(period="5d")
-            if hist is not None and not hist.empty:
-                price = safe_float(hist["Close"].iloc[-1], 0.0)
         if price < 1.5:
             return None
 
@@ -297,16 +295,16 @@ def fetch_one(ticker):
         if not name or not sector or is_china(ticker, name, country, sector):
             return None
 
-        mcap = safe_float(info.get("marketCap"), 0.0)
-        if mcap < 100_000_000:
+        mcap = sf(info.get("marketCap"), 0.0)
+        if mcap < 80_000_000:
             return None
 
         cur = info.get("currency") or ("EUR" if ticker.endswith((".MI", ".AS", ".PA", ".DE", ".MC")) else "USD")
         mercato = "Europa" if cur == "EUR" or ticker.endswith((".MI", ".AS", ".PA", ".DE", ".MC", ".SW", ".L")) else "USA"
         cap = "Large" if mcap >= 10_000_000_000 else ("Mid" if mcap >= 2_000_000_000 else "Small")
 
-        low52 = safe_float(info.get("fiftyTwoWeekLow"), price)
-        high52 = safe_float(info.get("fiftyTwoWeekHigh"), price)
+        low52 = sf(info.get("fiftyTwoWeekLow"), price)
+        high52 = sf(info.get("fiftyTwoWeekHigh"), price)
         if low52 > 0 and price < low52:
             low52 = price
         if high52 > 0 and price > high52:
@@ -315,12 +313,12 @@ def fetch_one(ticker):
         dmin = round(((price - low52) / low52) * 100, 1) if low52 > 0 else 0.0
         smax = round(((high52 - price) / high52) * 100, 1) if high52 > 0 else 0.0
 
-        scores, dcf, pe, roe, de, chk = calcola_snowflake(info, price)
+        scores, forecast_px, pe, fpe, roe, de, chk = calcola_snowflake(info, price)
         tot = sum(scores)
         if tot < 5:
             return None
 
-        up = round(((dcf - price) / price) * 100, 1) if (dcf > 0 and price > 0) else 0.0
+        up = round(((forecast_px - price) / price) * 100, 1) if (forecast_px > 0 and price > 0) else 0.0
 
         return {
             "t": ticker,
@@ -330,11 +328,12 @@ def fetch_one(ticker):
             "c": cap,
             "p": round(price, 2),
             "cur": cur,
-            "dcf": dcf,
+            "dcf": forecast_px,
             "up": up,
             "dmin": dmin,
             "smax": smax,
             "pe": round(pe, 1) if pe > 0 else None,
+            "fpe": round(fpe, 1) if fpe > 0 else None,
             "roe": round(roe, 1),
             "de": round(de, 1),
             "s": scores,
@@ -359,30 +358,24 @@ def save_map(items_map):
 
 def main():
     existing_map = load_existing_map()
-    all_candidates = list(dict.fromkeys(
-        scrape_finviz() + scrape_nasdaq_nyse() + scrape_indices_and_europe() + list(existing_map.keys())
-    ))
+    discovered = discover_tickers()
+    new_first = [t for t in discovered if t not in existing_map]
+    to_scan = (new_first + list(existing_map.keys()))[:3500]
 
-    new_first = [t for t in all_candidates if t not in existing_map]
-    to_scan = (new_first + list(existing_map.keys()))[:3000]
-
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         futures = {pool.submit(fetch_one, tk): tk for tk in to_scan}
         for idx, fut in enumerate(as_completed(futures), start=1):
             tk = futures[fut]
             item = fut.result()
             if item:
                 existing_map[tk] = item
-            if idx % 150 == 0 and existing_map:
+            if idx % 200 == 0 and existing_map:
                 save_map(existing_map)
-            if idx % 40 == 0:
-                time.sleep(0.25)
 
     if existing_map:
         save_map(existing_map)
-    print(f"Salvati {len(existing_map)} titoli USA/Europa (Finviz + Nasdaq/NYSE + Indici UE)")
+    print(f"Aggiornati {len(existing_map)} titoli USA/Europa")
 
 
 if __name__ == "__main__":
     main()
-    
