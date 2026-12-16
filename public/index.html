@@ -7,7 +7,7 @@
   <title>SnowflakeLab — Analisi Snowflake</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #070d19; color: #e2e8f0; padding: 14px 12px 75px; max-width: 520px; margin: 0 auto; }
+    body { background: #070d19; color: #e2e8f0; padding: 14px 12px 75px; max-width: 520px; margin: 0 auto; -webkit-overflow-scrolling: touch; }
     .shell { background: #0b1324; border: 1px solid #1e293b; border-radius: 22px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
     .top-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .brand-left { display: flex; align-items: center; gap: 9px; }
@@ -17,11 +17,12 @@
     .pill-inter { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.07em; padding: 4px 7px; border-radius: 7px; background: rgba(14,165,233,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.28); }
     .db-pill { font-size: 0.72rem; font-weight: 700; color: #94a3b8; background: #111c33; border: 1px solid #1e293b; padding: 5px 10px; border-radius: 999px; }
     .search-wrap { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .search-dot { position: absolute; left: 13px; width: 9px; height: 9px; border-radius: 50%; background: #475569; transition: all 0.15s; pointer-events: none; }
+    .search-dot { position: absolute; left: 13px; width: 9px; height: 9px; border-radius: 50%; background: #475569; transition: transform 0.12s, background 0.12s; pointer-events: none; }
     .search-dot.searching { background: #10b981; box-shadow: 0 0 10px #10b981, 0 0 18px rgba(16,185,129,0.65); transform: scale(1.25); }
     .search-bar { flex: 1; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 11px 12px 11px 30px; color: #f8fafc; font-size: 0.88rem; outline: none; }
     .search-bar:focus { border-color: #38bdf8; }
     .btn-search { background: #10b981; border: none; color: #042f2e; font-weight: 800; font-size: 0.82rem; padding: 11px 13px; border-radius: 12px; cursor: pointer; white-space: nowrap; }
+    .search-status { font-size: 0.75rem; color: #38bdf8; margin-bottom: 10px; min-height: 16px; }
     .sec-select { width: 100%; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 10px 12px; color: #f8fafc; font-size: 0.86rem; font-weight: 700; margin-bottom: 14px; outline: none; }
     .sec-select:focus { border-color: #10b981; }
     .panel { background: #0d172a; border: 1px solid #1b2842; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
@@ -33,13 +34,14 @@
     .score-lbl { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; color: #64748b; }
     .score-num { font-size: 1.95rem; font-weight: 900; color: #10b981; line-height: 1.05; }
     .score-num span { font-size: 1rem; color: #64748b; font-weight: 700; }
-    canvas { display: block; margin: 6px auto 10px; touch-action: none; }
+    canvas { display: block; margin: 6px auto 10px; touch-action: pan-y; }
+    canvas.grabbing { touch-action: none; }
     .slider-list { display: grid; gap: 11px; margin-top: 6px; }
     .sl-item { display: grid; grid-template-columns: 82px 1fr 44px; align-items: center; gap: 10px; }
     .sl-name { font-size: 0.88rem; font-weight: 600; color: #cbd5e1; }
     .sl-name.bold { font-weight: 800; color: #f8fafc; }
     .sl-track { position: relative; height: 24px; display: flex; align-items: center; }
-    .sl-track input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #1e293b; outline: none; }
+    .sl-track input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #1e293b; outline: none; touch-action: pan-y; }
     .sl-track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; border: 3px solid #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.6); cursor: pointer; }
     .sl-score { text-align: right; font-size: 0.86rem; font-weight: 800; color: #10b981; }
     .w52-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid #18253c; display: grid; gap: 10px; }
@@ -92,9 +94,10 @@
 
     <div class="search-wrap">
       <div class="search-dot" id="searchDot"></div>
-      <input type="text" id="qSearch" class="search-bar" placeholder="Cerca NASDAQ o EU (es. LEGN, ASML.AS, ENEL.MI)..." oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}" />
+      <input type="text" id="qSearch" class="search-bar" placeholder="Nome o ticker (es. Legend Biotech, LEGN, ENEL)..." oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}" />
       <button class="btn-search" type="button" onclick="submitSearch()">Cerca</button>
     </div>
+    <div class="search-status" id="searchStatus"></div>
 
     <select id="fSector" class="sec-select" onchange="scheduleList()">
       <option value="ALL">Tutti i settori</option>
@@ -169,7 +172,7 @@
       <div id="resultsWrap"></div>
     </div>
   </div>
-    <script>
+  <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
     const DESC = {
       VALORE: "Misura il prezzo corrente rispetto al target/valore intrinseco e ai multipli P/E e P/B.",
@@ -195,7 +198,7 @@
     let selectedStock = null;
     let detailAxis = "VALORE";
     let dragging = -1;
-    let visibleLimit = 60;
+    let visibleLimit = 50;
     let rafPending = false;
     let listTimer = null;
 
@@ -271,6 +274,7 @@
     }
 
     function onSearchInput() {
+      document.getElementById("searchStatus").textContent = "";
       const dot = document.getElementById("searchDot");
       dot.classList.add("searching");
       scheduleList(() => dot.classList.remove("searching"));
@@ -279,7 +283,7 @@
     function scheduleList(onDone) {
       clearTimeout(listTimer);
       listTimer = setTimeout(() => {
-        visibleLimit = 60;
+        visibleLimit = 50;
         renderList();
         if (typeof onDone === "function") onDone();
       }, 45);
@@ -312,7 +316,7 @@
       document.getElementById("filterHint").textContent = exactMatch
         ? "Mostra azioni con punteggio identico"
         : "Mostra azioni ≥ soglia impostata";
-      visibleLimit = 60;
+      visibleLimit = 50;
       renderList();
     }
 
@@ -320,8 +324,9 @@
       minScores = [0, 0, 0, 0, 0];
       exactMatch = false;
       selectedStock = null;
-      visibleLimit = 60;
+      visibleLimit = 50;
       document.getElementById("qSearch").value = "";
+      document.getElementById("searchStatus").textContent = "";
       document.getElementById("fSector").value = "ALL";
       document.getElementById("rMaxMin").value = 300;
       document.getElementById("rMinMax").value = 0;
@@ -412,10 +417,10 @@
 
     function onDown(e) {
       const r = cvs.getBoundingClientRect();
-      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-      const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
       const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 74;
-      let best = -1, minD = 36;
+      let best = -1, minD = 30;
       for (let i = 0; i < 5; i++) {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
         const vr = (rMax / 6) * minScores[i];
@@ -423,13 +428,14 @@
         if (d < minD) { minD = d; best = i; }
       }
       dragging = best;
+      cvs.classList.toggle("grabbing", dragging >= 0);
     }
 
     function onMove(e) {
       if (dragging < 0) return;
       const r = cvs.getBoundingClientRect();
-      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-      const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
       const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 74;
       const a = -Math.PI / 2 + (dragging * 2 * Math.PI) / 5;
       const proj = (x - cx) * Math.cos(a) + (y - cy) * Math.sin(a);
@@ -437,70 +443,118 @@
       setAxis(dragging, val);
     }
 
+    function onUp() {
+      dragging = -1;
+      cvs.classList.remove("grabbing");
+    }
+
     cvs.addEventListener("pointerdown", onDown);
     cvs.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", () => dragging = -1);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
 
-    async function tryFetchYahooTicker(tk) {
-      const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1d&interval=5m`);
-      if (!res.ok) return null;
-      const meta = (await res.json())?.chart?.result?.[0]?.meta;
-      const px = Number(meta?.regularMarketPrice || meta?.chartPreviousClose || 0);
-      if (!(px > 0)) return null;
+    async function searchYahooSymbol(queryText) {
+      try {
+        const r = await fetch(`https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(queryText)}&quotesCount=6&newsCount=0`);
+        if (!r.ok) return null;
+        const data = await r.json();
+        const quotes = Array.isArray(data?.quotes) ? data.quotes : [];
+        const match = quotes.find(q => {
+          const sym = String(q?.symbol || "").toUpperCase();
+          return sym && !sym.endsWith(".SS") && !sym.endsWith(".SZ") && !sym.endsWith(".HK") && (q.quoteType === "EQUITY" || !q.quoteType);
+        });
+        if (!match) return null;
+        return {
+          symbol: String(match.symbol).toUpperCase(),
+          name: match.shortname || match.longname || match.symbol,
+          sector: match.sector || match.industry || "Mercato"
+        };
+      } catch (_) {
+        return null;
+      }
+    }
 
-      const isEu = /\.(MI|AS|PA|DE|MC|SW|L)$/i.test(tk);
-      const l52 = Number(meta?.fiftyTwoWeekLow || px);
-      const h52 = Number(meta?.fiftyTwoWeekHigh || px);
-      const dmin = l52 > 0 ? Number((((px - Math.min(l52, px)) / Math.min(l52, px)) * 100).toFixed(1)) : 0;
-      const smax = h52 > 0 ? Number((((Math.max(h52, px) - px) / Math.max(h52, px)) * 100).toFixed(1)) : 0;
+    async function tryFetchYahooTicker(tk, fallbackName, fallbackSec) {
+      try {
+        const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=1d&interval=5m`);
+        if (!res.ok) return null;
+        const meta = (await res.json())?.chart?.result?.[0]?.meta;
+        const px = Number(meta?.regularMarketPrice || meta?.chartPreviousClose || 0);
+        if (!(px > 0)) return null;
 
-      return {
-        t: tk,
-        n: meta?.shortName || meta?.longName || tk,
-        sec: "Mercato",
-        m: isEu ? "Europa" : "USA",
-        p: Number(px.toFixed(2)),
-        cur: meta?.currency || (isEu ? "EUR" : "USD"),
-        dcf: 0,
-        up: 0,
-        dmin,
-        smax,
-        s: [3, 4, 2, 4, 0],
-        chk: {}
-      };
+        const isEu = /\.(MI|AS|PA|DE|MC|SW|L)$/i.test(tk);
+        const l52 = Number(meta?.fiftyTwoWeekLow || px);
+        const h52 = Number(meta?.fiftyTwoWeekHigh || px);
+        const dmin = l52 > 0 ? Number((((px - Math.min(l52, px)) / Math.min(l52, px)) * 100).toFixed(1)) : 0;
+        const smax = h52 > 0 ? Number((((Math.max(h52, px) - px) / Math.max(h52, px)) * 100).toFixed(1)) : 0;
+
+        return {
+          t: tk,
+          n: fallbackName || meta?.shortName || meta?.longName || tk,
+          sec: fallbackSec || "Mercato",
+          m: isEu ? "Europa" : "USA",
+          p: Number(px.toFixed(2)),
+          cur: meta?.currency || (isEu ? "EUR" : "USD"),
+          dcf: 0,
+          up: 0,
+          dmin,
+          smax,
+          s: [3, 4, 3, 4, 0],
+          chk: {}
+        };
+      } catch (_) {
+        return null;
+      }
     }
 
     async function submitSearch() {
       const raw = document.getElementById("qSearch").value.trim();
       if (!raw) return;
       const dot = document.getElementById("searchDot");
+      const status = document.getElementById("searchStatus");
       dot.classList.add("searching");
-      visibleLimit = 60;
+      status.textContent = `Ricerca "${raw}"...`;
+      visibleLimit = 50;
       renderList();
 
       const qLow = raw.toLowerCase();
-      const foundLocal = allStocks.some(st => st._hay.includes(qLow));
-      if (!foundLocal && /^[A-Za-z0-9.\-]{1,12}$/.test(raw)) {
-        const baseTk = raw.toUpperCase().replace(/\s+/g, "");
-        const candidates = baseTk.includes(".")
-          ? [baseTk]
-          : [baseTk, `${baseTk}.MI`, `${baseTk}.DE`, `${baseTk}.PA`, `${baseTk}.AS`, `${baseTk}.MC`, `${baseTk}.L`, `${baseTk}.SW`];
+      let found = allStocks.find(st => st._hay.includes(qLow));
+
+      if (!found) {
+        const hit = await searchYahooSymbol(raw);
+        const candidates = [];
+        if (hit && hit.symbol) candidates.push(hit);
+        if (/^[A-Za-z0-9.\-]{1,12}$/.test(raw)) {
+          const baseTk = raw.toUpperCase().replace(/\s+/g, "");
+          const extra = baseTk.includes(".")
+            ? [baseTk]
+            : [baseTk, `${baseTk}.MI`, `${baseTk}.DE`, `${baseTk}.PA`, `${baseTk}.AS`, `${baseTk}.MC`, `${baseTk}.L`, `${baseTk}.SW`];
+          for (const sym of extra) {
+            if (!candidates.some(c0 => c0.symbol === sym)) candidates.push({ symbol: sym, name: "", sector: "" });
+          }
+        }
 
         for (const cand of candidates) {
-          try {
-            const item = await tryFetchYahooTicker(cand);
-            if (item) {
-              allStocks = indexStocks([item, ...allStocks.filter(x => x.t !== item.t)]);
-              populateSectors();
-              renderList();
-              break;
-            }
-          } catch (_) {}
+          const item = await tryFetchYahooTicker(cand.symbol, cand.name, cand.sector);
+          if (item) {
+            allStocks = indexStocks([item, ...allStocks.filter(x => x.t !== item.t)]);
+            populateSectors();
+            found = allStocks.find(x => x.t === item.t) || null;
+            break;
+          }
         }
       }
 
       dot.classList.remove("searching");
-      document.getElementById("resultsWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (found) {
+        status.textContent = `Trovata: ${found.t} · ${found.n}`;
+        selectedStock = found;
+        detailAxis = "VALORE";
+        renderDetail();
+      } else {
+        status.textContent = `Nessun risultato live per "${raw}"`;
+      }
+      renderList();
     }
 
     function openStock(tk) {
@@ -510,25 +564,22 @@
       detailAxis = "VALORE";
       renderDetail();
       renderList();
-      document.getElementById("detailBox").scrollIntoView({ behavior: "smooth", block: "start" });
       refreshSelectedLive();
     }
 
     async function refreshSelectedLive() {
       if (!selectedStock) return;
       const tk = selectedStock.t;
-      try {
-        const item = await tryFetchYahooTicker(tk);
-        if (item && selectedStock && selectedStock.t === tk) {
-          selectedStock.p = item.p;
-          selectedStock.dmin = item.dmin;
-          selectedStock.smax = item.smax;
-          if (selectedStock.dcf > 0 && item.p > 0) {
-            selectedStock.up = Number((((selectedStock.dcf - item.p) / item.p) * 100).toFixed(1));
-          }
-          renderDetail();
+      const item = await tryFetchYahooTicker(tk, selectedStock.n, selectedStock.secClean);
+      if (item && selectedStock && selectedStock.t === tk) {
+        selectedStock.p = item.p;
+        selectedStock.dmin = item.dmin;
+        selectedStock.smax = item.smax;
+        if (selectedStock.dcf > 0 && item.p > 0) {
+          selectedStock.up = Number((((selectedStock.dcf - item.p) / item.p) * 100).toFixed(1));
         }
-      } catch (_) {}
+        renderDetail();
+      }
     }
 
     function pickDetailAxis(ax) {
@@ -577,7 +628,7 @@
     }
 
     function showMore() {
-      visibleLimit += 60;
+      visibleLimit += 50;
       renderList();
     }
 
