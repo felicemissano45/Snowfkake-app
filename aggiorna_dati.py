@@ -9,7 +9,8 @@ import yfinance as yf
 
 OUT_FILE = Path("public/azioni.json")
 MAX_TOTAL_STOCKS = 6500
-FUNDAMENTALS_PER_RUN = 220
+# Quanti ticker aggiornare in profondità (trimestrali, P/E, EBITDA, Utile Netto) a ogni esecuzione
+DEEP_ENRICH_PER_RUN = 350
 
 SEC_HEADERS = {"User-Agent": "SnowflakeLabApp/1.0 (contact@snowflakelab.app)"}
 
@@ -36,7 +37,7 @@ CORE_TICKERS = [
     ("BESI.AS", "BE Semiconductor Industries", "Semiconductors", "Europa", 138.0, [4, 5, 5, 5, 2]),
     ("ASMI.AS", "ASM International NV", "Semiconductors", "Europa", 620.0, [4, 5, 6, 5, 2]),
 
-    # USA (Wall Street)
+    # USA
     ("VRTX", "Vertex Pharmaceuticals", "Healthcare", "USA", 510.0, [4, 5, 6, 6, 0]),
     ("LEGN", "Legend Biotech Corp", "Healthcare", "USA", 68.0, [4, 6, 3, 5, 0]),
     ("PLTR", "Palantir Technologies", "Technology", "USA", 72.0, [3, 6, 4, 6, 0]),
@@ -101,7 +102,6 @@ EXTRA_EUROPE = [
 
 
 def load_sec_cik_map():
-    """Scarica la mappa ufficiale Ticker -> CIK dalla SEC (USA)."""
     url = "https://www.sec.gov/files/company_tickers.json"
     out = {}
     try:
@@ -118,19 +118,19 @@ def load_sec_cik_map():
     return out
 
 
-def latest_sec_fact(us_gaap: dict, tags: list[str], unit: str = "USD"):
+def latest_sec_quarterly(us_gaap: dict, tags: list[str], unit: str = "USD"):
     for tag in tags:
         node = us_gaap.get(tag, {})
         entries = node.get("units", {}).get(unit, [])
-        annuals = [e for e in entries if e.get("form") in ("10-K", "20-F", "40-F") and e.get("val") is not None]
-        if annuals:
-            annuals.sort(key=lambda x: x.get("end", ""))
-            return float(annuals[-1]["val"])
-    return None
+        q_entries = [e for e in entries if e.get("form") == "10-Q" and e.get("val") is not None]
+        if q_entries:
+            q_entries.sort(key=lambda x: x.get("end", ""))
+            last = q_entries[-1]
+            return float(last["val"]), str(last.get("end") or "")[:10]
+    return None, None
 
 
-def fetch_sec_fundamentals(cik: str):
-    """Legge i bilanci ufficiali direttamente dalle API SEC EDGAR."""
+def fetch_sec_quarterly(cik: str):
     if not cik:
         return {}
     url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
@@ -142,30 +142,165 @@ def fetch_sec_fundamentals(cik: str):
         if not gaap:
             return {}
 
-        net_inc = latest_sec_fact(gaap, ["NetIncomeLoss", "ProfitLoss"])
-        rev = latest_sec_fact(gaap, ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"])
-        op_inc = latest_sec_fact(gaap, ["OperatingIncomeLoss"])
-        ocf = latest_sec_fact(gaap, ["NetCashProvidedByUsedInOperatingActivities"])
-        capex = latest_sec_fact(gaap, ["PaymentsToAcquirePropertyPlantAndEquipment"])
-        equity = latest_sec_fact(gaap, ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"])
-        shares = latest_sec_fact(gaap, ["CommonStockSharesOutstanding", "WeightedAverageNumberOfDilutedSharesOutstanding"], unit="shares")
+        q_ni, q_date_ni = latest_sec_quarterly(gaap, ["NetIncomeLoss", "ProfitLoss"])
+        q_rev, q_date_rev = latest_sec_quarterly(
+            gaap, ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"]
+        )
+        q_op, _ = latest_sec_quarterly(gaap, ["OperatingIncomeLoss"])
+        q_da, _ = latest_sec_quarterly(gaap, ["DepreciationDepletionAndAmortization"])
+        q_ocf, _ = latest_sec_quarterly(gaap, ["NetCashProvidedByUsedInOperatingActivities"])
+        q_capex, _ = latest_sec_quarterly(gaap, ["PaymentsToAcquirePropertyPlantAndEquipment"])
+        q_eq, _ = latest_sec_quarterly(
+            gaap, ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"]
+        )
+        q_sh, _ = latest_sec_quarterly(
+            gaap, ["CommonStockSharesOutstanding", "WeightedAverageNumberOfDilutedSharesOutstanding"], unit="shares"
+        )
 
-        fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else ocf
-        margin = (net_inc / rev) if (net_inc is not None and rev and rev > 0) else None
-        op_margin = (op_inc / rev) if (op_inc is not None and rev and rev > 0) else None
-        roe = (net_inc / equity) if (net_inc is not None and equity and equity > 0) else None
+        q_ebitda = None
+        if q_op is not None:
+            q_ebitda = q_op + (abs(q_da) if q_da is not None else 0.0)
+
+        q_fcf = (q_ocf - abs(q_capex)) if (q_ocf is not None and q_capex is not None) else q_ocf
+        q_margin = (q_ni / q_rev) if (q_ni is not None and q_rev and q_rev != 0) else None
+        q_roe = (q_ni / q_eq) if (q_ni is not None and q_eq and q_eq > 0) else None
 
         return {
-            "netIncome": net_inc,
-            "totalRevenue": rev,
-            "freeCashflow": fcf,
-            "profitMargin": margin,
-            "operatingMargin": op_margin,
-            "roe": roe,
-            "_shares": shares,
+            "quarter": q_date_ni or q_date_rev,
+            "netIncome": q_ni,
+            "ebitda": q_ebitda,
+            "totalRevenue": q_rev,
+            "freeCashflow": q_fcf,
+            "profitMargin": q_margin,
+            "roe": q_roe,
+            "_shares": q_sh,
         }
     except Exception:
         return {}
+
+
+def _latest_q_series(df, row_names):
+    """Restituisce (valore_piu_recente, data_trimestre, lista_ultimi_4_trimestri)."""
+    if df is None or getattr(df, "empty", True):
+        return None, None, []
+    cols = list(df.columns)
+    for r_name in row_names:
+        if r_name in df.index:
+            series = df.loc[r_name]
+            vals = []
+            for col in cols:
+                v = series.get(col)
+                if v is not None and v == v:
+                    try:
+                        vals.append((str(col)[:10], float(v)))
+                    except Exception:
+                        pass
+            if vals:
+                return vals[0][1], vals[0][0], vals[:4]
+    return None, None, []
+
+
+def fetch_latest_quarterly_data(ticker: str, px: float, cik_map: dict):
+    """Recupera ultime trimestrali + P/E + EBITDA + Utile Netto, aggiornando anche titoli nuovi."""
+    q_date = None
+    q_ni = None
+    q_rev = None
+    q_ebitda = None
+    q_fcf = None
+    q_margin = None
+    q_roe = None
+    pe_val = None
+    ev_ebitda_val = None
+    q_history = []
+
+    try:
+        t = yf.Ticker(ticker)
+        info = t.info or {}
+        if info:
+            pe_val = info.get("trailingPE") or info.get("forwardPE")
+            ev_ebitda_val = info.get("enterpriseToEbitda")
+            q_roe = info.get("returnOnEquity")
+
+        q_inc = getattr(t, "quarterly_income_stmt", None)
+        q_cf = getattr(t, "quarterly_cashflow", None)
+        q_bs = getattr(t, "quarterly_balance_sheet", None)
+
+        q_ni, d_ni, ni_list = _latest_q_series(
+            q_inc, ["Net Income", "Net Income Common Stockholders", "Diluted NI Availto Com Stockholders"]
+        )
+        q_rev, d_rev, _ = _latest_q_series(q_inc, ["Total Revenue", "Operating Revenue"])
+        q_ebitda, d_eb, _ = _latest_q_series(q_inc, ["EBITDA", "Normalized EBITDA"])
+
+        if q_ebitda is None:
+            q_op, d_op, _ = _latest_q_series(q_inc, ["Operating Income", "EBIT"])
+            q_da, _, _ = _latest_q_series(q_inc, ["Reconciled Depreciation", "Depreciation And Amortization"])
+            if q_op is not None:
+                q_ebitda = q_op + (abs(q_da) if q_da is not None else 0.0)
+                d_eb = d_eb or d_op
+
+        q_ocf, _, _ = _latest_q_series(
+            q_cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"]
+        )
+        q_capex, _, _ = _latest_q_series(q_cf, ["Capital Expenditure", "Cap Ex"])
+        if q_ocf is not None:
+            q_fcf = (q_ocf - abs(q_capex)) if q_capex is not None else q_ocf
+
+        q_eq, _, _ = _latest_q_series(
+            q_bs, ["Stockholders Equity", "Total Equity Gross Minority Interest", "Common Stock Equity"]
+        )
+        if q_ni is not None and q_eq and q_eq > 0:
+            q_roe = round(q_ni / q_eq, 4)
+
+        if q_ni is not None and q_rev and q_rev != 0:
+            q_margin = round(q_ni / q_rev, 4)
+
+        q_date = d_ni or d_rev or d_eb
+        q_history = [{"quarter": dt, "netIncome": val} for dt, val in ni_list]
+
+        # Se manca P/E ma abbiamo utili trimestrali e azioni in circolazione, stima P/E annualizzato (4 trimestri)
+        if pe_val is None and ni_list and px and px > 0:
+            shares = info.get("sharesOutstanding") or info.get("impliedSharesOutstanding")
+            ttm_ni = sum(x[1] for x in ni_list[:4])
+            if shares and shares > 0 and ttm_ni > 0:
+                pe_val = round((px * float(shares)) / float(ttm_ni), 2)
+    except Exception:
+        pass
+
+    # Fallback / completamento con SEC EDGAR (10-Q trimestrali ufficiali USA)
+    if "." not in ticker and ticker in cik_map:
+        sec = fetch_sec_quarterly(cik_map[ticker])
+        if sec:
+            if not q_date:
+                q_date = sec.get("quarter")
+            if q_ni is None:
+                q_ni = sec.get("netIncome")
+            if q_ebitda is None:
+                q_ebitda = sec.get("ebitda")
+            if q_rev is None:
+                q_rev = sec.get("totalRevenue")
+            if q_fcf is None:
+                q_fcf = sec.get("freeCashflow")
+            if q_margin is None:
+                q_margin = sec.get("profitMargin")
+            if q_roe is None:
+                q_roe = sec.get("roe")
+            if pe_val is None and q_ni and q_ni > 0 and sec.get("_shares") and px and px > 0:
+                pe_val = round((px * float(sec["_shares"])) / (float(q_ni) * 4.0), 2)
+
+    out = {
+        "quarter": q_date,
+        "pe": pe_val,
+        "trailingPE": pe_val,
+        "ebitda": q_ebitda,
+        "evEbitda": ev_ebitda_val,
+        "netIncome": q_ni,
+        "totalRevenue": q_rev,
+        "freeCashflow": q_fcf,
+        "profitMargin": q_margin,
+        "roe": q_roe,
+        "quarterlyHistory": q_history,
+    }
+    return out if any(v is not None and v != [] for v in out.values()) else None
 
 
 def fetch_nasdaq_listed_universe():
@@ -229,52 +364,6 @@ def build_universe():
     return list(merged.values())[:MAX_TOTAL_STOCKS]
 
 
-def fetch_multi_source_fundamentals(ticker: str, px: float, cik_map: dict):
-    """Combina Yahoo Finance + SEC EDGAR + calcolo matematico P/E di fallback."""
-    yf_data = {}
-    try:
-        t = yf.Ticker(ticker)
-        info = t.info or {}
-        if info:
-            yf_data = {
-                "evEbitda": info.get("enterpriseToEbitda"),
-                "trailingPE": info.get("trailingPE"),
-                "forwardPE": info.get("forwardPE"),
-                "netIncome": info.get("netIncomeToCommon"),
-                "totalRevenue": info.get("totalRevenue"),
-                "profitMargin": info.get("profitMargins"),
-                "operatingMargin": info.get("operatingMargins"),
-                "freeCashflow": info.get("freeCashflow"),
-                "roe": info.get("returnOnEquity"),
-                "debtToEquity": info.get("debtToEquity"),
-                "revenueGrowth": info.get("revenueGrowth"),
-                "targetMean": info.get("targetMeanPrice"),
-            }
-    except Exception:
-        yf_data = {}
-
-    sec_data = {}
-    if "." not in ticker and ticker in cik_map:
-        sec_data = fetch_sec_fundamentals(cik_map[ticker])
-
-    merged = {}
-    keys = ["evEbitda", "trailingPE", "forwardPE", "netIncome", "totalRevenue", "profitMargin", "operatingMargin", "freeCashflow", "roe", "debtToEquity", "revenueGrowth", "targetMean"]
-    for k in keys:
-        val = yf_data.get(k)
-        if val is None:
-            val = sec_data.get(k)
-        merged[k] = val
-
-    # Calcolo matematico P/E se manca ma abbiamo Utile Netto e azioni SEC
-    if merged.get("trailingPE") is None and merged.get("forwardPE") is None:
-        ni = merged.get("netIncome")
-        sh = sec_data.get("_shares")
-        if ni and ni > 0 and sh and sh > 0 and px > 0:
-            merged["trailingPE"] = round((px * sh) / ni, 2)
-
-    return merged if any(v is not None for v in merged.values()) else None
-
-
 def main():
     prev_map = {}
     if OUT_FILE.exists():
@@ -290,6 +379,7 @@ def main():
     universe = build_universe()
     symbols = [x[0] for x in universe]
 
+    # Aggiorna prezzi e range 52w per tutti i titoli (inclusi i nuovi)
     quotes_map = {}
     batch_size = 250
     for i in range(0, len(symbols), batch_size):
@@ -329,15 +419,26 @@ def main():
         except Exception:
             continue
 
-    core_syms = [x[0] for x in CORE_TICKERS]
-    incomplete_fund = [
+    # Priorità assoluta: 1) Titoli nuovi mai visti o senza trimestrale/EBITDA/PE, 2) CORE_TICKERS, 3) rotazione sugli altri
+    new_or_incomplete = [
         s for s in symbols
-        if not prev_map.get(s, {}).get("fund") or prev_map.get(s, {}).get("fund", {}).get("netIncome") is None
+        if s not in prev_map
+        or not prev_map[s].get("fund")
+        or prev_map[s]["fund"].get("netIncome") is None
+        or prev_map[s]["fund"].get("ebitda") is None
+        or prev_map[s]["fund"].get("pe") is None
     ]
+    core_syms = [x[0] for x in CORE_TICKERS]
+
+    # Rotazione deterministica in base all'ora/giorno così anche i titoli già popolati si aggiornano sulle nuove trimestrali
+    day_seed = int(datetime.now(timezone.utc).timestamp() // 3600)
+    offset = (day_seed * DEEP_ENRICH_PER_RUN) % max(1, len(symbols))
+    rotated = symbols[offset:] + symbols[:offset]
+
     to_enrich = []
     seen_enrich = set()
-    for s in core_syms + incomplete_fund:
-        if s not in seen_enrich and len(to_enrich) < FUNDAMENTALS_PER_RUN:
+    for s in new_or_incomplete + core_syms + rotated:
+        if s not in seen_enrich and len(to_enrich) < DEEP_ENRICH_PER_RUN:
             seen_enrich.add(s)
             to_enrich.append(s)
 
@@ -346,12 +447,17 @@ def main():
         futs = {}
         for sym in to_enrich:
             px_val = quotes_map.get(sym, {}).get("p") or float(prev_map.get(sym, {}).get("p") or 0.0)
-            futs[ex.submit(fetch_multi_source_fundamentals, sym, px_val, cik_map)] = sym
+            futs[ex.submit(fetch_latest_quarterly_data, sym, px_val, cik_map)] = sym
         for fut in as_completed(futs):
             sym = futs[fut]
             fd = fut.result()
             if fd:
-                enriched_fund[sym] = fd
+                prev_fd = prev_map.get(sym, {}).get("fund") or {}
+                merged_fd = dict(prev_fd)
+                for k, v in fd.items():
+                    if v is not None and v != []:
+                        merged_fd[k] = v
+                enriched_fund[sym] = merged_fd
 
     results = []
     for tk, name, sec, market, dcf, scores in universe:
@@ -378,8 +484,8 @@ def main():
 
         results.append({
             "t": tk,
-            "n": prev.get("n") or name,
-            "sec": prev.get("sec") if prev.get("sec") not in (None, "", "Mercato") else sec,
+            "n": name or prev.get("n") or tk,
+            "sec": sec if sec not in (None, "", "Mercato") else (prev.get("sec") or "Mercato"),
             "m": market,
             "p": px,
             "cur": cur,
@@ -387,7 +493,7 @@ def main():
             "up": up,
             "dmin": dmin,
             "smax": smax,
-            "s": prev.get("s") or scores,
+            "s": scores or prev.get("s") or [3, 4, 3, 4, 0],
             "chk": prev.get("chk") or {},
             "fund": fund_val,
         })
@@ -398,7 +504,7 @@ def main():
         "azioni": results,
     }
     OUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Salvati {len(results)} titoli in {OUT_FILE} (multi-fonte SEC+Yahoo su {len(enriched_fund)} titoli)")
+    print(f"Salvati {len(results)} titoli in {OUT_FILE} (trimestrali/P/EBITDA/Utile aggiornati su {len(enriched_fund)} titoli)")
 
 
 if __name__ == "__main__":
