@@ -2,7 +2,7 @@ name: Aggiorna Dati Azioni Giornalieri
 
 on:
   schedule:
-    - cron: '0 6 * * 1-5'
+    - cron: '0 7,12,16,21 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -27,5 +27,5 @@ jobs:
           git config user.name "SnowflakeBot"
           git config user.email "bot@users.noreply.github.com"
           git add public/azioni.json
-          git commit -m "Aggiornamento giornaliero fondamentali" || exit 0
+          git commit -m "Aggiornamento automatico fondamentali" || exit 0
           git push
