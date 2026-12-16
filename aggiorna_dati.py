@@ -1,190 +1,217 @@
 import json
-import time
 import os
 import requests
 import pandas as pd
 import yfinance as yf
-from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
 def get_tickers():
     tickers = set()
-    headers = {'User-Agent': 'Mozilla/5.0'}
-
     try:
-        r = requests.get('https://en.wikipedia.org/wiki/List_of_S%26P_500_companies', headers=headers)
+        r = requests.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=HEADERS, timeout=15)
         df = pd.read_html(r.text)[0]
         tickers.update(df['Symbol'].str.replace('.', '-', regex=False).tolist())
-    except Exception as e:
-        print("Errore S&P 500:", e)
+    except Exception:
+        pass
 
     try:
-        r = requests.get('https://en.wikipedia.org/wiki/Nasdaq-100', headers=headers)
-        for table in pd.read_html(r.text):
-            if 'Ticker' in table.columns:
-                tickers.update(table['Ticker'].str.replace('.', '-', regex=False).tolist())
-            elif 'Symbol' in table.columns:
-                tickers.update(table['Symbol'].str.replace('.', '-', regex=False).tolist())
-    except Exception as e:
-        print("Errore Nasdaq 100:", e)
+        r = requests.get("https://en.wikipedia.org/wiki/Nasdaq-100", headers=HEADERS, timeout=15)
+        tables = pd.read_html(r.text)
+        for t in tables:
+            if 'Ticker' in t.columns:
+                tickers.update(t['Ticker'].str.replace('.', '-', regex=False).tolist())
+                break
+    except Exception:
+        pass
 
-    extra_usa_eu = [
-        "AXSM", "CRNX", "CYTK", "INSM", "MDGL", "PCVX", "RVMD", "VKTX", "EXEL", "HALO",
-        "IONS", "NBIX", "UTHR", "LEGN", "PLTR", "SMCI", "CELH", "DUOL", "TOST", "ELF",
-        "FOUR", "DLO", "NU", "SOFI", "AFRM", "UPST", "GLBE", "CAVA", "SHAK", "WING",
-        "CROX", "DECK", "ONON", "BOOT", "IESC", "STRL", "PLAB", "CAMT", "ACLS", "ONTO",
-        "RMBS", "LSCC", "AEHR", "IREN", "CLSK", "MARA", "HIMS", "TMDX", "SWAV", "GKOS",
-        "ASML.AS", "ADYEN.AS", "ARGX.BR", "UCB.BR", "GLPG.AS", "GEN.CO", "NOVO-B.CO",
-        "ZEAL.CO", "BAVA.CO", "SAP.DE", "SIE.DE", "MUV2.DE", "ALV.DE", "DHL.DE",
-        "IFX.DE", "SRT3.DE", "QIA.DE", "EVK.DE", "MC.PA", "OR.PA", "RMS.PA", "AIR.PA",
-        "SU.PA", "SAN.PA", "IPN.PA", "VIRP.PA", "DBV.PA", "GNFT.PA", "UCG.MI", "ISP.MI",
-        "RACE.MI", "PRY.MI", "AMP.MI", "REC.MI", "DIA.MI", "LDO.MI", "NOVN.SW", "ROG.SW",
-        "LONN.SW", "TEMN.SW", "AZN.L", "GSK.L"
+    extra = [
+        "ENI.MI", "ENEL.MI", "ISP.MI", "UCG.MI", "STLAM.MI", "RACE.MI", "PRY.MI", "G.MI",
+        "LDO.MI", "AMP.MI", "MONC.MI", "BAMI.MI", "BPE.MI", "INW.MI", "REC.MI", "PST.MI",
+        "ASML.AS", "ADYEN.AS", "MC.PA", "OR.PA", "SAN.PA", "AIR.PA", "SU.PA", "RMS.PA",
+        "SAP.DE", "SIE.DE", "ALV.DE", "DTE.DE", "MUV2.DE", "IFX.DE", "RHM.DE", "NVO",
+        "DECK", "AXSM", "CAMT", "PLAB", "IESC", "DLO", "NU", "FICO", "NOW", "IREN",
+        "UPST", "CRWD", "PANW", "FTNT", "ZS", "NET", "DDOG", "MDB", "SNOW", "PLTR",
+        "MELI", "SE", "GRAB", "CPNG", "SOFI", "AFRM", "HOOD", "COIN", "SQ", "PYPL",
+        "CELH", "ELF", "ONON", "CROX", "LULU", "ULTA", "NKE", "ANF", "TPR", "RL",
+        "SMCI", "ARM", "AVGO", "MRVL", "MU", "QCOM", "AMD", "NVDA", "TSM", "AMAT",
+        "LRCX", "KLAC", "ON", "MPWR", "ENTG", "ACLS", "UCTT", "COHR", "LITE", "VRT",
+        "PWR", "EME", "FIX", "STRL", "URI", "CAT", "DE", "GE", "ETN", "TT",
+        "VRTX", "REGN", "AMGN", "GILD", "BIIB", "EXEL", "HALO", "NBIX", "INCY", "ALNY"
     ]
-    tickers.update(extra_usa_eu)
-    return sorted(list(tickers))
+    tickers.update(extra)
+    return sorted([t.strip() for t in tickers if isinstance(t, str) and len(t.strip()) > 0])
 
-def analyze_stock(ticker):
+def safe_num(val, default=0.0):
     try:
-        tk = yf.Ticker(ticker)
-        info = tk.info
-        price = info.get("currentPrice") or info.get("regularMarketPrice")
-        if not price or price <= 0:
+        if val is None or pd.isna(val):
+            return default
+        return float(val)
+    except Exception:
+        return default
+
+def analizza_titolo(ticker):
+    try:
+        t = yf.Ticker(ticker)
+        info = t.info
+        if not info or not isinstance(info, dict):
             return None
 
-        mcap = info.get("marketCap", 0)
-        if mcap < 300_000_000:
+        prezzo = safe_num(info.get("currentPrice") or info.get("regularMarketPrice"))
+        if prezzo <= 0:
             return None
 
-        if mcap >= 10_000_000_000:
-            cap_tier = "Large Cap"
-        elif mcap >= 2_000_000_000:
-            cap_tier = "Mid Cap"
+        nome = info.get("shortName") or info.get("longName") or ticker
+        valuta = info.get("currency", "USD")
+        mcap = safe_num(info.get("marketCap"))
+        if mcap <= 0:
+            return None
+
+        if mcap >= 10e9:
+            cap_cat = "Large"
+        elif mcap >= 2e9:
+            cap_cat = "Mid"
         else:
-            cap_tier = "Small Cap"
+            cap_cat = "Small"
 
-        is_eu = any(ticker.endswith(ext) for ext in [".AS", ".BR", ".CO", ".DE", ".PA", ".MI", ".SW", ".L"])
-        region = "Europa" if is_eu else "USA"
+        mercato = "Europa" if any(ticker.endswith(ext) for ext in [".MI", ".PA", ".DE", ".AS", ".MC", ".L"]) else "USA"
 
-        low52 = info.get("fiftyTwoWeekLow") or price
-        high52 = info.get("fiftyTwoWeekHigh") or price
-        dist_from_low = round(((price - low52) / low52) * 100, 1) if low52 > 0 else 0
-        dist_from_high = round(((price - high52) / high52) * 100, 1) if high52 > 0 else 0
-        pos_52w = round(((price - low52) / (high52 - low52)) * 100, 1) if high52 > low52 else 50
+        min52 = safe_num(info.get("fiftyTwoWeekLow"), prezzo)
+        max52 = safe_num(info.get("fiftyTwoWeekHigh"), prezzo)
+        dist_min = round(((prezzo - min52) / min52 * 100), 1) if min52 > 0 else 0.0
+        sconto_max = round(((max52 - prezzo) / max52 * 100), 1) if max52 > 0 else 0.0
 
-        pe = info.get("trailingPE") or info.get("forwardPE") or 0
-        fpe = info.get("forwardPE") or pe
-        peg = info.get("pegRatio") or 0
-        rev_growth = (info.get("revenueGrowth") or 0) * 100
-        earn_growth = (info.get("earningsGrowth") or info.get("earningsQuarterlyGrowth") or 0) * 100
-        roe = (info.get("returnOnEquity") or 0) * 100
-        roa = (info.get("returnOnAssets") or 0) * 100
-        debt_to_eq = info.get("debtToEquity") or 0
-        current_ratio = info.get("currentRatio") or 0
-        fcf = info.get("freeCashflow") or 0
-        div_yield = (info.get("dividendYield") or 0) * 100
-        payout = (info.get("payoutRatio") or 0) * 100
+        pe = safe_num(info.get("trailingPE") or info.get("forwardPE"))
+        fpe = safe_num(info.get("forwardPE"), pe)
+        pb = safe_num(info.get("priceToBook"))
+        peg = safe_num(info.get("pegRatio"))
+        roe = safe_num(info.get("returnOnEquity")) * 100
+        roa = safe_num(info.get("returnOnAssets")) * 100
+        margine = safe_num(info.get("profitMargins")) * 100
+        rev_growth = safe_num(info.get("revenueGrowth")) * 100
+        earn_growth = safe_num(info.get("earningsGrowth")) * 100
+        debt_eq = safe_num(info.get("debtToEquity"))
+        curr_ratio = safe_num(info.get("currentRatio"))
+        fcf = safe_num(info.get("freeCashflow"))
+        shares = safe_num(info.get("sharesOutstanding"))
+        div_yield = safe_num(info.get("dividendYield")) * 100
+        payout = safe_num(info.get("payoutRatio")) * 100
 
-        shares = info.get("sharesOutstanding") or 1
-        growth_est = min(max(earn_growth / 100, 0.04), 0.22)
-        discount_rate = 0.095
-        intrinsic_value = price
+        dcf_val = 0.0
         if fcf > 0 and shares > 0:
-            fcf_per_share = fcf / shares
-            pv = sum((fcf_per_share * ((1 + growth_est) ** t)) / ((1 + discount_rate) ** t) for t in range(1, 11))
-            terminal = (fcf_per_share * ((1 + growth_est) ** 10) * 12) / ((1 + discount_rate) ** 10)
-            intrinsic_value = round(pv + terminal, 2)
-        elif info.get("trailingEps") and info.get("trailingEps") > 0:
-            eps = info.get("trailingEps")
-            intrinsic_value = round(eps * (8.5 + 2 * (growth_est * 100)), 2)
+            fcf_ps = fcf / shares
+            g = min(max(rev_growth / 100.0, 0.03), 0.16)
+            r = 0.095
+            pv = sum((fcf_ps * ((1 + g) ** yr)) / ((1 + r) ** yr) for yr in range(1, 11))
+            tv = (fcf_ps * ((1 + g) ** 10) * 1.025) / (r - 0.025)
+            pv_tv = tv / ((1 + r) ** 10)
+            dcf_val = round(pv + pv_tv, 2)
+        elif fpe > 0 and prezzo > 0:
+            dcf_val = round(prezzo * (18.0 / max(fpe, 8.0)), 2)
 
-        upside_dcf = round(((intrinsic_value - price) / price) * 100, 1) if price > 0 else 0
+        upside_dcf = round(((dcf_val - prezzo) / prezzo * 100), 1) if dcf_val > 0 else -99.0
 
-        val_score = 0
-        if upside_dcf > 20: val_score += 2
-        elif upside_dcf > 0: val_score += 1
-        if 0 < pe < 18: val_score += 2
-        elif 18 <= pe < 28: val_score += 1
-        if 0 < fpe < 16: val_score += 1
-        if 0 < peg < 1.3: val_score += 1
+        c_val = [
+            ("Sotto il Fair Value (>20%)", "Margine di sicurezza DCF significativo", upside_dcf >= 20),
+            ("Sotto il Fair Value (Modesto)", "Prezzo inferiore al valore intrinseco DCF", dcf_val > prezzo),
+            ("P/E inferiore al mercato (<22x)", "Multiplo prezzi/utili conveniente", 0 < pe < 22),
+            ("Forward P/E attrattivo (<18x)", "Multiplo sugli utili futuri contenuto", 0 < fpe < 18),
+            ("P/B contenuto (<4x)", "Prezzo equilibrato rispetto al patrimonio", 0 < pb < 4),
+            ("PEG Ratio attrattivo (<1.5x)", "Prezzo equilibrato rispetto alla crescita", 0 < peg < 1.5),
+        ]
+        s_val = sum(1 for _, _, ok in c_val if ok)
 
-        fut_score = 0
-        if earn_growth > 20: fut_score += 3
-        elif earn_growth > 10: fut_score += 2
-        elif earn_growth > 3: fut_score += 1
-        if rev_growth > 15: fut_score += 2
-        elif rev_growth > 6: fut_score += 1
-        if roe > 15: fut_score += 1
+        c_fut = [
+            ("Crescita ricavi > 10%", "Espansione top-line superiore alla media", rev_growth > 10),
+            ("Crescita ricavi > 20%", "Forte accelerazione del fatturato", rev_growth > 20),
+            ("Crescita utili positiva", "Utili in espansione anno su anno", earn_growth > 0),
+            ("Crescita utili > 15%", "Forte leva operativa sugli utili", earn_growth > 15),
+            ("Forward P/E in miglioramento", "Utili attesi in aumento rispetto agli attuali", 0 < fpe < pe if pe > 0 else fpe > 0),
+            ("Free Cash Flow positivo", "Generazione di cassa reale per finanziare la crescita", fcf > 0),
+        ]
+        s_fut = sum(1 for _, _, ok in c_fut if ok)
 
-        past_score = 0
-        if roe > 20: past_score += 2
-        elif roe > 12: past_score += 1
-        if roa > 8: past_score += 1
-        if fcf > 0: past_score += 2
-        if earn_growth > 0 and rev_growth > 0: past_score += 1
+        c_pas = [
+            ("ROE superiore al 12%", "Buona redditività del capitale proprio", roe > 12),
+            ("ROE eccellente (>20%)", "Alta efficienza nel generare profitti", roe > 20),
+            ("ROA superiore al 6%", "Ottimo rendimento sugli asset aziendali", roa > 6),
+            ("Margine netto > 10%", "Buona capacità di trattenere profitti", margine > 10),
+            ("Margine netto > 18%", "Vantaggio competitivo e pricing power", margine > 18),
+            ("Utili e flussi positivi", "Azienda già profittevole e generatrice di cassa", margine > 0 and fcf > 0),
+        ]
+        s_pas = sum(1 for _, _, ok in c_pas if ok)
 
-        health_score = 0
-        if debt_to_eq < 40: health_score += 2
-        elif debt_to_eq < 100: health_score += 1
-        if current_ratio > 1.5: health_score += 2
-        elif current_ratio > 1.0: health_score += 1
-        if fcf > 0: health_score += 2
+        c_sal = [
+            ("Liquidità corrente > 1.2x", "Attività a breve superiori ai debiti a breve", curr_ratio > 1.2),
+            ("Liquidità solida (>1.8x)", "Ampio cuscinetto di liquidità", curr_ratio > 1.8),
+            ("Debito/Patrimonio < 100%", "Leva finanziaria sotto controllo", 0 <= debt_eq < 100),
+            ("Debito basso (<40% Equity)", "Bilancio molto conservativo", 0 <= debt_eq < 40),
+            ("Free Cash Flow positivo", "Capacità di autofinanziamento senza nuovo debito", fcf > 0),
+            ("Solidità complessiva", "Assenza di tensioni finanziarie a breve", curr_ratio >= 1.0 and fcf > 0),
+        ]
+        s_sal = sum(1 for _, _, ok in c_sal if ok)
 
-        div_score = 0
-        if div_yield > 3.5: div_score += 3
-        elif div_yield > 1.5: div_score += 2
-        elif div_yield > 0.2: div_score += 1
-        if 0 < payout < 65: div_score += 2
-        if fcf > 0 and div_yield > 0: div_score += 1
-
-        tv_symbol = ticker.replace(".MI", "").replace(".DE", "").replace(".PA", "").replace(".AS", "")
+        c_div = [
+            ("Paga un dividendo", "Distribuzione attiva agli azionisti", div_yield > 0),
+            ("Rendimento > 1.5%", "Cedola superiore alla media growth", div_yield > 1.5),
+            ("Rendimento > 3.0%", "Buon flusso cedolare annuo", div_yield > 3.0),
+            ("Payout sostenibile (<65%)", "Dividendo ben coperto dagli utili", 0 < payout < 65),
+            ("Payout prudente (<45%)", "Ampio margine per aumentare la cedola", 0 < payout < 45),
+            ("Coperto dal Free Cash Flow", "Flussi di cassa positivi a supporto", div_yield > 0 and fcf > 0),
+        ]
+        s_div = sum(1 for _, _, ok in c_div if ok)
 
         return {
             "t": ticker,
-            "tv": tv_symbol,
-            "n": info.get("shortName") or ticker,
-            "s": info.get("sector") or "Altro",
-            "r": region,
-            "c": cap_tier,
-            "p": round(price, 2),
-            "cur": info.get("currency") or "USD",
-            "iv": intrinsic_value,
+            "n": nome[:32],
+            "m": mercato,
+            "c": cap_cat,
+            "p": round(prezzo, 2),
+            "cur": valuta,
+            "dcf": dcf_val,
             "up": upside_dcf,
-            "l52": round(low52, 2),
-            "h52": round(high52, 2),
-            "dLow": dist_from_low,
-            "dHigh": dist_from_high,
-            "pos52": pos_52w,
-            "pe": round(pe, 1),
-            "eg": round(earn_growth, 1),
-            "rg": round(rev_growth, 1),
+            "dmin": dist_min,
+            "smax": sconto_max,
+            "pe": round(pe, 1) if pe > 0 else None,
             "roe": round(roe, 1),
-            "de": round(debt_to_eq, 1),
-            "dy": round(div_yield, 2),
-            "sf": [
-                min(val_score, 6),
-                min(fut_score, 6),
-                min(past_score, 6),
-                min(health_score, 6),
-                min(div_score, 6)
-            ]
+            "de": round(debt_eq, 1),
+            "s": [s_val, s_fut, s_pas, s_sal, s_div],
+            "tot": s_val + s_fut + s_pas + s_sal + s_div,
+            "chk": {
+                "Valore": [[a, b, 1 if ok else 0] for a, b, ok in c_val],
+                "Futuro": [[a, b, 1 if ok else 0] for a, b, ok in c_fut],
+                "Passato": [[a, b, 1 if ok else 0] for a, b, ok in c_pas],
+                "Salute": [[a, b, 1 if ok else 0] for a, b, ok in c_sal],
+                "Dividendo": [[a, b, 1 if ok else 0] for a, b, ok in c_div],
+            }
         }
     except Exception:
         return None
 
-if __name__ == "__main__":
-    all_tickers = get_tickers()
-    results = []
-    with ThreadPoolExecutor(max_workers=6) as executor:
-        for res in executor.map(analyze_stock, all_tickers):
+def main():
+    tickers = get_tickers()
+    print(f"Analisi avviata su {len(tickers)} titoli...")
+    risultati = []
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        futures = {ex.submit(analizza_titolo, tk): tk for tk in tickers}
+        for fut in as_completed(futures):
+            res = fut.result()
             if res:
-                results.append(res)
+                risultati.append(res)
 
+    risultati.sort(key=lambda x: (-x["tot"], -x["up"]))
     os.makedirs("public", exist_ok=True)
-    payload = {
-        "updated_at": time.strftime("%d/%m/%Y %H:%M"),
-        "count": len(results),
-        "stocks": sorted(results, key=lambda x: sum(x["sf"]), reverse=True)
+    output = {
+        "aggiornato": datetime.now().strftime("%d/%m/%Y %H:%M"),
+        "totale": len(risultati),
+        "azioni": risultati
     }
-
     with open("public/azioni.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False)
+        json.dump(output, f, separators=(",", ":"), ensure_ascii=False)
+    print(f"Completato: salvati {len(risultati)} titoli.")
+
+if __name__ == "__main__":
+    main()
+        
