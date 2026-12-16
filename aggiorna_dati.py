@@ -10,7 +10,18 @@ import yfinance as yf
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "Accept-Language": "en-US,en;q=0.9",
+    "Accept": "application/json, text/plain, */*",
+    "Origin": "https://www.nasdaq.com",
+    "Referer": "https://www.nasdaq.com/",
 }
+
+PRIORITY_TICKERS = [
+    "LEGN", "NVDA", "GOOGL", "GOOG", "MSFT", "AAPL", "AMZN", "META", "TSLA",
+    "AVGO", "AMD", "INTC", "MU", "QCOM", "TXN", "AMAT", "LRCX", "KLAC", "MRVL",
+    "ARM", "SMCI", "PLTR", "CRWD", "PANW", "FTNT", "ZS", "DDOG", "SNOW", "MDB",
+    "NET", "COIN", "MSTR", "HOOD", "SOFI", "AFRM", "UPST", "PYPL", "ADBE", "CRM",
+    "NOW", "INTU", "DECK", "AXSM", "IREN", "NU", "ENEL.MI", "ISP.MI", "UCG.MI"
+]
 
 CHINA_SUFFIXES = (".SS", ".SZ", ".HK")
 CHINA_TERMS = ("china", "chinese", "hong kong", "beijing", "shanghai", "shenzhen", "cayman")
@@ -25,40 +36,14 @@ def is_china(ticker, name="", country="", sector=""):
 
 
 def discover_tickers():
-    found = []
+    found = list(PRIORITY_TICKERS)
 
-    # 1. Finviz multi-filtro USA & Europa (cap smallover/midover, vari settori e mercati)
-    finviz_queries = [
-        "v=111&f=cap_smallover,geo_usa,sh_price_o1&o=-marketcap",
-        "v=111&f=cap_smallover,geo_europe,sh_price_o1&o=-marketcap",
-        "v=111&f=sec_technology,geo_usa&o=-marketcap",
-        "v=111&f=sec_healthcare,geo_usa&o=-marketcap",
-        "v=111&f=sec_financial,geo_usa&o=-marketcap",
-        "v=111&f=sec_industrials,geo_usa&o=-marketcap",
-        "v=111&f=sec_consumercyclical,geo_usa&o=-marketcap",
-    ]
-    for q in finviz_queries:
-        for start in range(1, 1001, 20):
-            try:
-                r = requests.get(f"https://finviz.com/screener.ashx?{q}&r={start}", headers=HEADERS, timeout=12)
-                if r.status_code != 200:
-                    break
-                syms = re.findall(r'quote\.ashx\?t=([A-Z0-9\.\-]{1,7})', r.text)
-                if not syms:
-                    break
-                for s in syms:
-                    tk = s.strip().upper().replace(".", "-")
-                    if not is_china(tk):
-                        found.append(tk)
-                time.sleep(0.25)
-            except Exception:
-                break
-
-    # 2. NASDAQ / NYSE / AMEX screener API
+    # 1. Elenco completo NASDAQ (e NYSE/AMEX) tramite API ufficiale Nasdaq
     for ex in ("NASDAQ", "NYSE", "AMEX"):
         try:
-            url = f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=8000&exchange={ex}"
-            rows = requests.get(url, headers=HEADERS, timeout=20).json().get("data", {}).get("table", {}).get("rows", [])
+            url = f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&exchange={ex}"
+            r = requests.get(url, headers=HEADERS, timeout=25)
+            rows = r.json().get("data", {}).get("table", {}).get("rows", [])
             for row in rows:
                 sym = (row.get("symbol") or "").strip().upper()
                 name = row.get("name") or ""
@@ -72,24 +57,41 @@ def discover_tickers():
                     continue
                 if is_china(sym, name, country):
                     continue
-                if px < 1.5 or mc < 80_000_000:
+                if px < 1.0 or mc < 50_000_000:
                     continue
                 found.append(sym.replace(".", "-"))
         except Exception:
             pass
 
-    # 3. Indici USA ed Europei (inclusi mid/small cap e borse UE)
+    # 2. Backup Nasdaq Trader (nasdaqlisted.txt) se l'API JSON filtra o rallenta
+    try:
+        txt = requests.get("https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt", headers=HEADERS, timeout=20).text
+        for line in txt.splitlines()[1:]:
+            if line.startswith("File Creation Time"):
+                break
+            cols = line.split("|")
+            if len(cols) >= 7:
+                sym = cols[0].strip().upper()
+                etf = cols[5].strip().upper()
+                test_issue = cols[3].strip().upper()
+                if test_issue == "Y" or etf == "Y" or not sym or len(sym) > 5:
+                    continue
+                if not re.match(r"^[A-Z]+$", sym):
+                    continue
+                if not is_china(sym):
+                    found.append(sym)
+    except Exception:
+        pass
+
+    # 3. Indici USA ed Europei
     wiki_sources = [
         ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", ""),
         ("https://en.wikipedia.org/wiki/Nasdaq-100", ""),
         ("https://en.wikipedia.org/wiki/List_of_S%26P_400_companies", ""),
         ("https://en.wikipedia.org/wiki/List_of_S%26P_600_companies", ""),
         ("https://en.wikipedia.org/wiki/FTSE_MIB", ".MI"),
-        ("https://en.wikipedia.org/wiki/FTSE_Italia_Mid_Cap", ".MI"),
         ("https://en.wikipedia.org/wiki/DAX", ".DE"),
-        ("https://en.wikipedia.org/wiki/MDAX", ".DE"),
         ("https://en.wikipedia.org/wiki/CAC_40", ".PA"),
-        ("https://en.wikipedia.org/wiki/SBF_120", ".PA"),
         ("https://en.wikipedia.org/wiki/IBEX_35", ".MC"),
         ("https://en.wikipedia.org/wiki/AEX_index", ".AS"),
         ("https://en.wikipedia.org/wiki/FTSE_100_Index", ".L"),
@@ -158,7 +160,6 @@ def calcola_snowflake(info, price):
     fcf = sf(info.get("freeCashflow"), 0.0)
     target_mean = sf(info.get("targetMeanPrice"), 0.0)
 
-    # Stima forecast (target analisti se presente, altrimenti crescita/multipli)
     if target_mean > 0:
         forecast_px = round(target_mean, 2)
     elif fcf > 0 and price > 0:
@@ -286,7 +287,7 @@ def fetch_one(ticker):
             or info.get("previousClose"),
             0.0,
         )
-        if price < 1.5:
+        if price < 1.0:
             return None
 
         name = (info.get("shortName") or info.get("longName") or "").strip()
@@ -296,7 +297,7 @@ def fetch_one(ticker):
             return None
 
         mcap = sf(info.get("marketCap"), 0.0)
-        if mcap < 80_000_000:
+        if mcap < 50_000_000:
             return None
 
         cur = info.get("currency") or ("EUR" if ticker.endswith((".MI", ".AS", ".PA", ".DE", ".MC")) else "USD")
@@ -315,7 +316,7 @@ def fetch_one(ticker):
 
         scores, forecast_px, pe, fpe, roe, de, chk = calcola_snowflake(info, price)
         tot = sum(scores)
-        if tot < 5:
+        if tot < 4:
             return None
 
         up = round(((forecast_px - price) / price) * 100, 1) if (forecast_px > 0 and price > 0) else 0.0
@@ -360,7 +361,7 @@ def main():
     existing_map = load_existing_map()
     discovered = discover_tickers()
     new_first = [t for t in discovered if t not in existing_map]
-    to_scan = (new_first + list(existing_map.keys()))[:3500]
+    to_scan = list(dict.fromkeys(PRIORITY_TICKERS + new_first + list(existing_map.keys())))[:4000]
 
     with ThreadPoolExecutor(max_workers=12) as pool:
         futures = {pool.submit(fetch_one, tk): tk for tk in to_scan}
@@ -374,7 +375,7 @@ def main():
 
     if existing_map:
         save_map(existing_map)
-    print(f"Aggiornati {len(existing_map)} titoli USA/Europa")
+    print(f"Aggiornati {len(existing_map)} titoli")
 
 
 if __name__ == "__main__":
