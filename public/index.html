@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Snowflake Screener Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1120" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0b1120; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; touch-action: manipulation; }
+    svg { touch-action: none; }
+    input[type="range"] { accent-color: #38bdf8; }
+  </style>
+</head>
+<body class="pb-16">
+
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800 px-4 py-3 flex justify-between items-center">
+    <div>
+      <h1 class="text-base font-bold tracking-tight text-white flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Snowflake Screener
+      </h1>
+      <p id="lastUpdate" class="text-[11px] text-slate-400">Caricamento database...</p>
+    </div>
+    <div class="text-right">
+      <span id="matchCount" class="text-sm font-bold text-sky-400">0</span>
+      <span class="text-xs text-slate-400 block">azioni trovate</span>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Trascina i vertici (Soglia Minima)</span>
+        <button onclick="resetFilters()" class="text-xs text-sky-400 hover:underline">Reset</button>
+      </div>
+
+      <div class="relative flex justify-center items-center my-1">
+        <svg id="snowflakeSvg" viewBox="0 0 320 300" class="w-full max-w-[300px] h-auto select-none">
+          <g id="gridRings" stroke="#1e293b" stroke-width="1" fill="none"></g>
+          <g id="axesLines" stroke="#334155" stroke-width="1"></g>
+          <polygon id="filterPoly" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"></polygon>
+          <g id="axisLabels" class="text-[11px] font-bold fill-slate-200"></g>
+          <g id="handlesGroup"></g>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-5 gap-1 text-center pt-2 border-t border-slate-800/80 text-[11px]">
+        <div><span class="text-slate-400 block">Valore</span><strong id="v0" class="text-sky-400 text-sm">2</strong>/6</div>
+        <div><span class="text-slate-400 block">Futuro</span><strong id="v1" class="text-sky-400 text-sm">2</strong>/6</div>
+        <div><span class="text-slate-400 block">Passato</span><strong id="v2" class="text-sky-400 text-sm">2</strong>/6</div>
+        <div><span class="text-slate-400 block">Salute</span><strong id="v3" class="text-sky-400 text-sm">2</strong>/6</div>
+        <div><span class="text-slate-400 block">Divid.</span><strong id="v4" class="text-sky-400 text-sm">0</strong>/6</div>
+      </div>
+    </section>
+
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-[11px] text-slate-400 block mb-1">Mercato</label>
+          <select id="regionFilter" onchange="applyFilters()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
+            <option value="ALL">Tutti (USA + Europa)</option>
+            <option value="USA">Solo USA (Wall Street)</option>
+            <option value="Europa">Solo Europa / Biotech EU</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[11px] text-slate-400 block mb-1">Capitalizzazione</label>
+          <select id="capFilter" onchange="applyFilters()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
+            <option value="ALL">Tutte (Small / Mid / Large)</option>
+            <option value="Small Cap">Small Cap (300M - 2B)</option>
+            <option value="Mid Cap">Mid Cap (2B - 10B)</option>
+            <option value="Large Cap">Large Cap (&gt; 10B)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-slate-300">Max distanza dal Minimo 52 sett.:</span>
+          <strong id="low52Val" class="text-emerald-400">+200%</strong>
+        </div>
+        <input type="range" id="low52Slider" min="5" max="200" step="5" value="200" oninput="applyFilters()" class="w-full" />
+        <div class="flex justify-between text-[10px] text-slate-500">
+          <span>Vicino ai minimi (+5%)</span>
+          <span>Qualsiasi (+200%)</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-slate-300">Sconto minimo dal Massimo 52 sett.:</span>
+          <strong id="high52Val" class="text-amber-400">0%</strong>
+        </div>
+        <input type="range" id="high52Slider" min="0" max="70" step="5" value="0" oninput="applyFilters()" class="w-full" />
+        <div class="flex justify-between text-[10px] text-slate-500">
+          <span>Anche sui massimi (0%)</span>
+          <span>Crollate almeno -70%</span>
+        </div>
+      </div>
+
+      <label class="flex items-center gap-2 pt-1 text-xs text-slate-300 cursor-pointer">
+        <input type="checkbox" id="onlyUndervalued" onchange="applyFilters()" class="rounded bg-slate-950 border-slate-700 text-sky-400" />
+        Mostra solo azioni sotto il Valore Intrinseco (DCF &gt; Prezzo)
+      </label>
+    </section>
+
+    <section id="resultsList" class="space-y-3"></section>
+
+  </main>
+
+  <script>
+    let allStocks = [];
+    let minScores = [2, 2, 2, 2, 0];
+    const labels = ["Valore", "Futuro", "Passato", "Salute", "Dividendo"];
+    const cx = 160, cy = 150, maxR = 105;
+    let draggingIdx = null;
+
+    async function loadDatabase() {
+      try {
+        const res = await fetch('azioni.json?v=' + Date.now());
+        const data = await res.json();
+        allStocks = data.stocks || [];
+        document.getElementById('lastUpdate').textContent = `Aggiornato: ${data.updated_at} (${data.count} titoli)`;
+        applyFilters();
+      } catch (e) {
+        document.getElementById('lastUpdate').textContent = "In attesa del primo aggiornamento azioni.json";
+      }
+    }
+
+    function getPoint(idx, val) {
+      const angle = (Math.PI * 2 * idx) / 5 - Math.PI / 2;
+      const r = (val / 6) * maxR;
+      return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+    }
+
+    function initSnowflake() {
+      const grid = document.getElementById('gridRings');
+      const axes = document.getElementById('axesLines');
+      const lbls = document.getElementById('axisLabels');
+
+      for (let ring = 1; ring <= 6; ring++) {
+        let pts = [];
+        for (let i = 0; i < 5; i++) {
+          const p = getPoint(i, ring);
+          pts.push(`${p.x},${p.y}`);
+        }
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        poly.setAttribute("points", pts.join(" "));
+        grid.appendChild(poly);
+      }
+
+      for (let i = 0; i < 5; i++) {
+        const p = getPoint(i, 6);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", cx); line.setAttribute("y1", cy);
+        line.setAttribute("x2", p.x); line.setAttribute("y2", p.y);
+        axes.appendChild(line);
+
+        const lp = getPoint(i, 7.1);
+        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        txt.setAttribute("x", lp.x);
+        txt.setAttribute("y", lp.y + 4);
+        txt.setAttribute("text-anchor", "middle");
+        txt.textContent = labels[i];
+        lbls.appendChild(txt);
+      }
+      renderSnowflake();
+    }
+
+    function renderSnowflake() {
+      const poly = document.getElementById('filterPoly');
+      const handles = document.getElementById('handlesGroup');
+      handles.innerHTML = "";
+      let pts = [];
+
+      minScores.forEach((val, i) => {
+        const p = getPoint(i, val);
+        pts.push(`${p.x},${p.y}`);
+        document.getElementById(`v${i}`).textContent = val;
+
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", p.x);
+        c.setAttribute("cy", p.y);
+        c.setAttribute("r", 11);
+        c.setAttribute("fill", "#38bdf8");
+        c.setAttribute("stroke", "#0f172a");
+        c.setAttribute("stroke-width", "2.5");
+        c.style.cursor = "grab";
+        c.addEventListener("pointerdown", (e) => { draggingIdx = i; e.target.setPointerCapture(e.pointerId); });
+        handles.appendChild(c);
+      });
+
+      poly.setAttribute("points", pts.join(" "));
+    }
+
+    document.getElementById('snowflakeSvg').addEventListener("pointermove", (e) => {
+      if (draggingIdx === null) return;
+      const svg = e.currentTarget;
+      const rect = svg.getBoundingClientRect();
+      const scaleX = 320 / rect.width;
+      const scaleY = 300 / rect.height;
+      const mx = (e.clientX - rect.left) * scaleX - cx;
+      const my = (e.clientY - rect.top) * scaleY - cy;
+
+      const angle = (Math.PI * 2 * draggingIdx) / 5 - Math.PI / 2;
+      const proj = mx * Math.cos(angle) + my * Math.sin(angle);
+      const val = Math.max(0, Math.min(6, Math.round((proj / maxR) * 6)));
+
+      if (minScores[draggingIdx] !== val) {
+        minScores[draggingIdx] = val;
+        renderSnowflake();
+        applyFilters();
+      }
+    });
+
+    window.addEventListener("pointerup", () => { draggingIdx = null; });
+
+    function resetFilters() {
+      minScores = [2, 2, 2, 2, 0];
+      document.getElementById('regionFilter').value = "ALL";
+      document.getElementById('capFilter').value = "ALL";
+      document.getElementById('low52Slider').value = 200;
+      document.getElementById('high52Slider').value = 0;
+      document.getElementById('onlyUndervalued').checked = false;
+      renderSnowflake();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const region = document.getElementById('regionFilter').value;
+      const cap = document.getElementById('capFilter').value;
+      const maxDistLow = Number(document.getElementById('low52Slider').value);
+      const minDropHigh = Number(document.getElementById('high52Slider').value);
+      const onlyDcf = document.getElementById('onlyUndervalued').checked;
+
+      document.getElementById('low52Val').textContent = maxDistLow >= 200 ? "Qualsiasi" : `+${maxDistLow}%`;
+      document.getElementById('high52Val').textContent = minDropHigh === 0 ? "0% (Tutti)" : `-${minDropHigh}% o più`;
+
+      const filtered = allStocks.filter(st => {
+        for (let i = 0; i < 5; i++) {
+          if (st.sf[i] < minScores[i]) return false;
+        }
+        if (region !== "ALL" && st.r !== region) return false;
+        if (cap !== "ALL" && st.c !== cap) return false;
+        if (maxDistLow < 200 && st.dLow > maxDistLow) return false;
+        if (minDropHigh > 0 && Math.abs(st.dHigh) < minDropHigh) return false;
+        if (onlyDcf && st.up <= 0) return false;
+        return true;
+      });
+
+      document.getElementById('matchCount').textContent = filtered.length;
+      renderList(filtered.slice(0, 60));
+    }
+
+    function miniSnowflakeSVG(sf) {
+      const total = sf.reduce((a, b) => a + b, 0);
+      const color = total >= 20 ? "#10b981" : total >= 14 ? "#f59e0b" : "#ef4444";
+      let pts = sf.map((v, i) => {
+        const a = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+        const r = (v / 6) * 24;
+        return `${28 + r * Math.cos(a)},${28 + r * Math.sin(a)}`;
+      }).join(" ");
+      return `<svg width="56" height="56" viewBox="0 0 56 56">
+        <circle cx="28" cy="28" r="24" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+        <polygon points="${pts}" fill="${color}44" stroke="${color}" stroke-width="1.8"/>
+      </svg>`;
+    }
+
+    function renderList(stocks) {
+      const container = document.getElementById('resultsList');
+      if (stocks.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Nessuna azione corrisponde a questa forma del fiocco di neve. Prova ad abbassare un vertice.</div>`;
+        return;
+      }
+
+      container.innerHTML = stocks.map(s => {
+        const dcfBadge = s.up > 0
+          ? `<span class="text-emerald-400 font-bold">+${s.up}% sottovalutata</span>`
+          : `<span class="text-rose-400 font-semibold">${s.up}% sopra DCF</span>`;
+
+        return `
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              ${miniSnowflakeSVG(s.sf)}
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-white text-sm">${s.t}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${s.c}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">${s.r}</span>
+                </div>
+                <p class="text-xs text-slate-400 line-clamp-1">${s.n}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-bold text-white">${s.p} ${s.cur}</div>
+              <div class="text-[11px]">DCF: <strong class="text-slate-200">${s.iv}</strong></div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/70 rounded-xl p-2 text-[11px] space-y-1">
+            <div class="flex justify-between text-slate-400">
+              <span>Min 52w: ${s.l52} (<strong class="text-emerald-400">+${s.dLow}%</strong>)</span>
+              <span>Max 52w: ${s.h52} (<strong class="text-amber-400">${s.dHigh}%</strong>)</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-sky-400" style="width: ${Math.min(100, Math.max(4, s.pos52))}%"></div>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center text-[11px] text-slate-300 pt-1">
+            <div>P/E: <strong>${s.pe || '-'}</strong> · Crescita: <strong>${s.eg}%</strong> · ${dcfBadge}</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <a href="https://it.tradingview.com/chart/?symbol=${s.tv}" target="_blank" class="text-center py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-400">Apri su TradingView</a>
+            <a href="https://finviz.com/quote.ashx?t=${s.t}" target="_blank" class="text-center py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">Scheda Finviz</a>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    initSnowflake();
+    loadDatabase();
+  </script>
+</body>
+</html>
