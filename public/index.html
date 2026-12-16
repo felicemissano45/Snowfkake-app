@@ -36,11 +36,13 @@
     .sl-track input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #1e293b; outline: none; }
     .sl-track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 3px solid #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.6); cursor: pointer; }
     .sl-score { text-align: right; font-size: 0.92rem; font-weight: 800; color: #10b981; }
-    .mode-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .mode-btn { background: #111c33; border: 1px solid #243656; color: #cbd5e1; font-size: 0.76rem; font-weight: 700; padding: 7px 11px; border-radius: 10px; cursor: pointer; }
-    .mode-btn.on { background: rgba(16,185,129,0.15); border-color: #10b981; color: #34d399; }
-    .search-mini { flex: 1; min-width: 140px; background: #09101d; border: 1px solid #1e293b; border-radius: 10px; padding: 7px 10px; color: #f8fafc; font-size: 0.8rem; outline: none; }
-    .crit-desc { background: #0a1220; border: 1px solid #18253c; border-radius: 14px; padding: 12px 14px; font-size: 0.86rem; color: #94a3b8; line-height: 1.45; margin-bottom: 12px; }
+    .match-box { background: #0a1220; border: 1px solid #18253c; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+    .match-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.8rem; font-weight: 700; color: #94a3b8; }
+    .match-top b { color: #38bdf8; }
+    .match-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .m-chip { background: #111c33; border: 1px solid #243656; color: #f1f5f9; padding: 6px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .m-chip.sel { background: rgba(16,185,129,0.18); border-color: #10b981; color: #34d399; }
+    .crit-desc { background: #0a1220; border: 1px solid #18253c; border-radius: 14px; padding: 13px 14px; font-size: 0.88rem; color: #94a3b8; line-height: 1.45; margin-bottom: 12px; }
     .crit-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .crit-tabs::-webkit-scrollbar { display: none; }
     .c-tab { padding: 6px 11px; border-radius: 9px; background: #111c33; border: 1px solid #1e293b; color: #94a3b8; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -51,7 +53,6 @@
     .chk-circle.no { background: rgba(100,116,139,0.14); color: #64748b; border: 1px solid #334155; }
     .chk-title { font-size: 0.92rem; font-weight: 800; color: #f1f5f9; }
     .chk-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 3px; line-height: 1.35; }
-    .foot-info { text-align: center; font-size: 0.74rem; color: #64748b; margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -68,7 +69,7 @@
       <div class="sf-head">
         <div>
           <div class="sf-h1">Analisi<br/>Snowflake</div>
-          <div class="sf-sub">Clicca o trascina i 5 vertici per<br/>modellare il titolo</div>
+          <div class="sf-sub">Clicca o trascina i 5 vertici per<br/>modellare il punteggio</div>
         </div>
         <div class="drag-badge">Trascina i<br/>punti</div>
         <div class="score-box">
@@ -83,21 +84,22 @@
     </div>
 
     <div class="panel">
-      <div class="mode-bar">
-        <button class="mode-btn on" id="btnFilterMode" onclick="toggleMode()">Filtra per Snowflake</button>
-        <input type="text" id="qSearch" class="search-mini" placeholder="Cerca ticker (es. NVDA, ENEL)..." oninput="renderList()" />
+      <div class="match-box">
+        <div class="match-top">
+          <span>Titoli con punteggio simile</span>
+          <b id="matchCount">0 titoli</b>
+        </div>
+        <div class="match-pills" id="matchedStocks"></div>
       </div>
 
       <div class="crit-desc" id="critDesc">
         Misura il prezzo corrente rispetto al valore intrinseco (DCF) e ai multipli P/E e P/B del settore.
       </div>
-
       <div class="crit-tabs" id="critTabs"></div>
       <div id="checksWrap"></div>
-      <div class="foot-info" id="dbInfo">Caricamento dati...</div>
     </div>
   </div>
-  <script>
+    <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
     const DESC = {
       VALORE: "Misura il prezzo corrente rispetto al valore intrinseco (DCF) e ai multipli P/E e P/B del settore.",
@@ -107,92 +109,83 @@
       DIVIDENDO: "Controlla rendimento cedolare, sostenibilità del payout e copertura tramite Free Cash Flow."
     };
 
-    const DEMO_STOCKS = [
-      {
-        t: "NVDA", n: "NVIDIA Corp", p: 135.0, cur: "USD", dcf: 148.0,
-        s: [4, 5, 5, 6, 1],
-        chk: {
-          Valore: [
-            ["Sotto il Fair Value (>20%)", "Il prezzo attuale offre un margine di sicurezza significativo.", false],
-            ["Sotto il Fair Value (Modesto)", "Prezzo inferiore al valore intrinseco calcolato via DCF.", true],
-            ["Rapporto P/E inferiore al mercato", "Multiplo prezzi/utili più conveniente rispetto alla media.", true],
-            ["Rapporto P/E inferiore ai peer", "Valutazione relativa migliore dei concorrenti diretti.", true],
-            ["PEG Ratio attrattivo (< 1.5x)", "Prezzo equilibrato rispetto alla crescita attesa degli utili.", true],
-            ["Multiplo P/B contenuto", "Rapporto prezzo/patrimonio netto sotto la soglia.", false]
-          ]
-        }
-      },
-      {
-        t: "LVMH", n: "LVMH Moet Hennessy", p: 615.0, cur: "EUR", dcf: 670.0,
-        s: [4, 4, 5, 5, 3],
-        chk: {}
-      },
-      {
-        t: "ENEL.MI", n: "Enel SpA", p: 6.9, cur: "EUR", dcf: 7.5,
-        s: [5, 3, 4, 3, 5],
-        chk: {}
-      }
+    const FALLBACK_STOCKS = [
+      { t: "NVDA", n: "NVIDIA Corp", p: 135.0, cur: "USD", s: [4, 5, 5, 6, 1], chk: {} },
+      { t: "AAPL", n: "Apple Inc", p: 225.0, cur: "USD", s: [3, 4, 5, 5, 2], chk: {} },
+      { t: "MSFT", n: "Microsoft Corp", p: 420.0, cur: "USD", s: [3, 5, 5, 6, 2], chk: {} },
+      { t: "NU", n: "Nu Holdings", p: 13.5, cur: "USD", s: [5, 5, 4, 5, 0], chk: {} },
+      { t: "DECK", n: "Deckers Outdoor", p: 165.0, cur: "USD", s: [4, 5, 6, 6, 0], chk: {} },
+      { t: "AXSM", n: "Axsome Therapeutics", p: 95.0, cur: "USD", s: [4, 6, 2, 4, 0], chk: {} },
+      { t: "ENEL.MI", n: "Enel SpA", p: 6.9, cur: "EUR", s: [5, 3, 4, 3, 5], chk: {} },
+      { t: "ISP.MI", n: "Intesa Sanpaolo", p: 3.9, cur: "EUR", s: [5, 3, 5, 4, 6], chk: {} },
+      { t: "ASML.AS", n: "ASML Holding", p: 690.0, cur: "EUR", s: [3, 5, 5, 5, 2], chk: {} }
     ];
 
-    let stocks = DEMO_STOCKS;
-    let currentIdx = 0;
-    let activeAxis = "VALORE";
-    let filterMode = false;
+    let stocks = FALLBACK_STOCKS;
+    let targetScores = [4, 5, 5, 6, 1];
+    let activeTicker = "NVDA";
+    let curAxis = "VALORE";
     let dragging = -1;
 
     const cvs = document.getElementById("sfCanvas");
     const c = cvs.getContext("2d");
 
-    function getActiveScores() {
-      return stocks[currentIdx] ? stocks[currentIdx].s : [3, 3, 3, 3, 3];
+    function getCurrentStock() {
+      return stocks.find(s => s.t === activeTicker) || stocks[0];
     }
 
-    function buildTabs() {
-      document.getElementById("critTabs").innerHTML = AXES.map(ax => `
-        <div class="c-tab ${activeAxis === ax ? 'active' : ''}" onclick="selectAxis('${ax}')">${ax}</div>
+    function renderTopPills() {
+      const top = stocks.slice(0, 12);
+      document.getElementById("pillsRow").innerHTML = top.map(s => `
+        <div class="s-pill ${s.t === activeTicker ? 'active' : ''}" onclick="selectStock('${s.t}')">${s.t}</div>
       `).join("");
     }
 
-    function selectAxis(ax) {
-      activeAxis = ax;
-      document.getElementById("critDesc").textContent = DESC[ax];
-      buildTabs();
+    function selectStock(tk) {
+      const found = stocks.find(s => s.t === tk);
+      if (!found) return;
+      activeTicker = found.t;
+      targetScores = [...found.s];
+      renderTopPills();
+      renderSliders();
+      updateScore();
+      drawRadar();
+      renderMatches();
       renderChecks();
     }
 
-    function buildSliders() {
-      const sc = getActiveScores();
+    function renderSliders() {
       document.getElementById("slidersWrap").innerHTML = AXES.map((ax, i) => {
-        const label = ax.charAt(0) + ax.slice(1).toLowerCase();
-        const isBold = ax === "FUTURO" ? "bold" : "";
+        const lbl = ax.charAt(0) + ax.slice(1).toLowerCase();
         return `
           <div class="sl-item">
-            <span class="sl-name ${isBold}">${label}</span>
+            <span class="sl-name ${ax === 'FUTURO' ? 'bold' : ''}">${lbl}</span>
             <div class="sl-track">
-              <input type="range" min="0" max="6" value="${sc[i]}" oninput="updateScore(${i}, this.value)" />
+              <input type="range" min="0" max="6" value="${targetScores[i]}" oninput="changeScore(${i}, this.value)" />
             </div>
-            <span class="sl-score" id="sc_${i}">${sc[i]}/6</span>
+            <span class="sl-score" id="val_${i}">${targetScores[i]}/6</span>
           </div>
         `;
       }).join("");
     }
 
-    function updateScore(i, v) {
-      if (!stocks[currentIdx]) return;
-      stocks[currentIdx].s[i] = parseInt(v, 10);
-      document.getElementById(`sc_${i}`).textContent = `${stocks[currentIdx].s[i]}/6`;
-      updateTotal();
-      drawSF();
-      if (filterMode) renderList();
+    function changeScore(i, v) {
+      targetScores[i] = Math.max(0, Math.min(6, parseInt(v, 10)));
+      const el = document.getElementById(`val_${i}`);
+      if (el) el.textContent = `${targetScores[i]}/6`;
+      const inp = document.querySelectorAll("#slidersWrap input")[i];
+      if (inp) inp.value = targetScores[i];
+      updateScore();
+      drawRadar();
+      renderMatches();
     }
 
-    function updateTotal() {
-      const sc = getActiveScores();
-      const tot = sc.reduce((a, b) => a + b, 0);
+    function updateScore() {
+      const tot = targetScores.reduce((a, b) => a + b, 0);
       document.getElementById("totalScore").innerHTML = `${tot}<span>/30</span>`;
     }
 
-    function drawSF() {
+    function drawRadar() {
       const w = cvs.width, h = cvs.height;
       const cx = w / 2, cy = h / 2 + 4, rMax = 78;
       c.clearRect(0, 0, w, h);
@@ -211,7 +204,6 @@
         c.stroke();
       }
 
-      const sc = getActiveScores();
       const pts = [];
       for (let i = 0; i < 5; i++) {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
@@ -229,9 +221,9 @@
         c.fillText(AXES[i], lx, ly);
         c.fillStyle = "#94a3b8";
         c.font = "700 10px sans-serif";
-        c.fillText(`${sc[i]}/6`, lx, ly + 13);
+        c.fillText(`${targetScores[i]}/6`, lx, ly + 13);
 
-        const vr = (rMax / 6) * sc[i];
+        const vr = (rMax / 6) * targetScores[i];
         pts.push({ x: cx + vr * Math.cos(a), y: cy + vr * Math.sin(a) });
       }
 
@@ -271,11 +263,10 @@
       const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
       const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
       const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 78;
-      const sc = getActiveScores();
       let best = -1, minD = 32;
       for (let i = 0; i < 5; i++) {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-        const vr = (rMax / 6) * sc[i];
+        const vr = (rMax / 6) * targetScores[i];
         const d = Math.hypot(x - (cx + vr * Math.cos(a)), y - (cy + vr * Math.sin(a)));
         if (d < minD) { minD = d; best = i; }
       }
@@ -291,30 +282,52 @@
       const a = -Math.PI / 2 + (dragging * 2 * Math.PI) / 5;
       const proj = (x - cx) * Math.cos(a) + (y - cy) * Math.sin(a);
       const val = Math.max(0, Math.min(6, Math.round((proj / rMax) * 6)));
-      updateScore(dragging, val);
+      changeScore(dragging, val);
     }
 
     cvs.addEventListener("pointerdown", onDown);
     cvs.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", () => dragging = -1);
 
+    function renderMatches() {
+      const ranked = stocks.map(st => {
+        const diff = st.s.reduce((acc, v, i) => acc + Math.abs((v || 0) - targetScores[i]), 0);
+        const tot = st.s.reduce((a, b) => a + (b || 0), 0);
+        return { st, diff, tot };
+      }).sort((a, b) => a.diff - b.diff || b.tot - a.tot);
+
+      const best = ranked.slice(0, 10);
+      document.getElementById("matchCount").textContent = `${ranked.length} titoli · top ${best.length}`;
+      document.getElementById("matchedStocks").innerHTML = best.map(({ st, tot }) => `
+        <div class="m-chip ${st.t === activeTicker ? 'sel' : ''}" onclick="selectStock('${st.t}')">${st.t} (${tot}/30)</div>
+      `).join("");
+    }
+
+    function renderTabs() {
+      document.getElementById("critTabs").innerHTML = AXES.map(ax => `
+        <div class="c-tab ${ax === curAxis ? 'active' : ''}" onclick="pickAxis('${ax}')">${ax}</div>
+      `).join("");
+    }
+
+    function pickAxis(ax) {
+      curAxis = ax;
+      document.getElementById("critDesc").textContent = DESC[ax];
+      renderTabs();
+      renderChecks();
+    }
+
     function renderChecks() {
-      const st = stocks[currentIdx];
-      const cap = ax => {
-        const k = ax.charAt(0) + ax.slice(1).toLowerCase();
-        return (st && st.chk && st.chk[k]) || [];
-      };
-      const raw = cap(activeAxis);
+      const st = getCurrentStock();
       const idxMap = { VALORE: 0, FUTURO: 1, PASSATO: 2, SALUTE: 3, DIVIDENDO: 4 };
-      const scoreVal = (st && st.s) ? st.s[idxMap[activeAxis]] : 3;
-
-      const items = raw.length ? raw : Array.from({ length: 6 }, (_, k) => [
-        `${activeAxis.charAt(0) + activeAxis.slice(1).toLowerCase()} criterio #${k + 1}`,
-        `Valutazione fondamentale su ${st ? st.t : 'titolo'} (Prezzo ${st ? st.p : '-'} ${st ? st.cur : ''})`,
-        k < scoreVal
+      const sc = st.s[idxMap[curAxis]] || 0;
+      const capKey = curAxis.charAt(0) + curAxis.slice(1).toLowerCase();
+      const custom = (st.chk && st.chk[capKey]) || [];
+      const rows = custom.length ? custom : Array.from({ length: 6 }, (_, k) => [
+        `${capKey} — criterio ${k + 1}`,
+        `${st.n} (${st.t}) · Prezzo ${st.p} ${st.cur || ''}`,
+        k < sc
       ]);
-
-      document.getElementById("checksWrap").innerHTML = items.map(([t, s, ok]) => `
+      document.getElementById("checksWrap").innerHTML = rows.map(([t, s, ok]) => `
         <div class="check-card">
           <div class="chk-circle ${ok ? 'yes' : 'no'}">${ok ? '✓' : '·'}</div>
           <div>
@@ -325,68 +338,34 @@
       `).join("");
     }
 
-    function toggleMode() {
-      filterMode = !filterMode;
-      const b = document.getElementById("btnFilterMode");
-      b.classList.toggle("on", filterMode);
-      b.textContent = filterMode ? "Filtro Attivo" : "Filtra per Snowflake";
-      renderList();
-    }
-
-    function renderList() {
-      const q = document.getElementById("qSearch").value.trim().toLowerCase();
-      const baseSc = getActiveScores();
-      let list = stocks.filter(s => {
-        if (q && !s.t.toLowerCase().includes(q) && !s.n.toLowerCase().includes(q)) return false;
-        if (filterMode) {
-          for (let i = 0; i < 5; i++) {
-            if ((s.s[i] || 0) < baseSc[i]) return false;
-          }
-        }
-        return true;
-      });
-      if (!list.length) list = stocks;
-
-      const pills = list.slice(0, 15);
-      document.getElementById("pillsRow").innerHTML = pills.map(s => {
-        const realIdx = stocks.indexOf(s);
-        return `<div class="s-pill ${realIdx === currentIdx ? 'active' : ''}" onclick="pickStock(${realIdx})">${s.n}</div>`;
-      }).join("");
-    }
-
-    function pickStock(idx) {
-      if (idx < 0 || idx >= stocks.length) return;
-      currentIdx = idx;
-      buildSliders();
-      updateTotal();
-      drawSF();
+    async function init() {
+      renderTopPills();
+      renderSliders();
+      updateScore();
+      drawRadar();
+      renderMatches();
+      renderTabs();
       renderChecks();
-      renderList();
-    }
 
-    async function loadDB() {
-      buildTabs();
-      buildSliders();
-      updateTotal();
-      drawSF();
-      renderChecks();
-      renderList();
       try {
         const r = await fetch("/azioni.json?v=" + Date.now());
-        if (!r.ok) throw new Error();
+        if (!r.ok) return;
         const d = await r.json();
         if (Array.isArray(d.azioni) && d.azioni.length > 0) {
           stocks = d.azioni;
-          currentIdx = 0;
-          document.getElementById("dbInfo").textContent = `Database reale: ${stocks.length} titoli · Aggiornato ${d.aggiornato || ''}`;
-          pickStock(0);
-          return;
+          activeTicker = stocks[0].t;
+          targetScores = [...stocks[0].s];
+          renderTopPills();
+          renderSliders();
+          updateScore();
+          drawRadar();
+          renderMatches();
+          renderChecks();
         }
       } catch (e) {}
-      document.getElementById("dbInfo").textContent = "Database in attesa di popolamento tramite GitHub Actions.";
     }
 
-    loadDB();
+    init();
   </script>
 </body>
 </html>
