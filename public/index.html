@@ -414,46 +414,46 @@
     };
 
     const BASE_STOCKS = [
-      { t: "CRDO", n: "Credo Technology Group", sec: "Semiconductors", m: "USA", p: 65.0, cur: "USD", dcf: 78.0, dmin: 40.0, smax: 15.0, s: [4, 6, 4, 5, 0], chk: {} },
-      { t: "NVDA", n: "NVIDIA Corp", sec: "Semiconductors", m: "USA", p: 135.0, cur: "USD", dcf: 155.0, dmin: 48.0, smax: 11.2, s: [4, 6, 6, 6, 1], chk: {} },
-      { t: "AMD", n: "Advanced Micro Devices", sec: "Semiconductors", m: "USA", p: 148.0, cur: "USD", dcf: 172.0, dmin: 28.0, smax: 22.0, s: [4, 6, 4, 5, 0], chk: {} },
-      { t: "AVGO", n: "Broadcom Inc", sec: "Semiconductors", m: "USA", p: 185.0, cur: "USD", dcf: 210.0, dmin: 44.0, smax: 8.0, s: [4, 6, 5, 5, 2], chk: {} },
-      { t: "CAMT", n: "Camtek Ltd", sec: "Semiconductors", m: "USA", p: 82.0, cur: "USD", dcf: 98.0, dmin: 25.0, smax: 24.0, s: [4, 5, 5, 5, 0], chk: {} },
-      { t: "MRVL", n: "Marvell Technology Inc", sec: "Semiconductors", m: "USA", p: 92.0, cur: "USD", dcf: 108.0, dmin: 46.0, smax: 10.5, s: [4, 6, 4, 5, 1], chk: {} },
-      { t: "ARM", n: "Arm Holdings plc", sec: "Semiconductors", m: "USA", p: 142.0, cur: "USD", dcf: 158.0, dmin: 55.0, smax: 14.0, s: [3, 6, 5, 5, 0], chk: {} },
-      { t: "TSM", n: "Taiwan Semiconductor Mfg", sec: "Semiconductors", m: "USA", p: 192.0, cur: "USD", dcf: 220.0, dmin: 45.0, smax: 7.0, s: [4, 6, 6, 6, 2], chk: {} },
+      { t: "CRDO", n: "Credo Technology Group", sec: "Semiconductors", m: "USA", p: 65.0, cur: "USD", dcf: 78.0, dmin: 40.0, smax: 15.0, s: [4, 6, 4, 5, 0], chk: {}, fund: { evEbitda: 42.5, trailingPE: 58.0, netIncome: 52000000, freeCashflow: 48000000, profitMargin: 0.145, roe: 0.112 } },
+      { t: "NVDA", n: "NVIDIA Corp", sec: "Semiconductors", m: "USA", p: 135.0, cur: "USD", dcf: 155.0, dmin: 48.0, smax: 11.2, s: [4, 6, 6, 6, 1], chk: {}, fund: { evEbitda: 38.2, trailingPE: 46.5, netIncome: 63000000000, freeCashflow: 56000000000, profitMargin: 0.556, roe: 1.15 } },
+      { t: "AMD", n: "Advanced Micro Devices", sec: "Semiconductors", m: "USA", p: 148.0, cur: "USD", dcf: 172.0, dmin: 28.0, smax: 22.0, s: [4, 6, 4, 5, 0], chk: {}, fund: { evEbitda: 44.0, trailingPE: 42.0, netIncome: 1850000000, freeCashflow: 2100000000, profitMargin: 0.075, roe: 0.035 } },
+      { t: "AVGO", n: "Broadcom Inc", sec: "Semiconductors", m: "USA", p: 185.0, cur: "USD", dcf: 210.0, dmin: 44.0, smax: 8.0, s: [4, 6, 5, 5, 2], chk: {}, fund: { evEbitda: 28.4, trailingPE: 36.0, netIncome: 11500000000, freeCashflow: 19400000000, profitMargin: 0.225, roe: 0.28 } },
+      { t: "CAMT", n: "Camtek Ltd", sec: "Semiconductors", m: "USA", p: 82.0, cur: "USD", dcf: 98.0, dmin: 25.0, smax: 24.0, s: [4, 5, 5, 5, 0], chk: {}, fund: { evEbitda: 26.8, trailingPE: 33.4, netIncome: 112000000, freeCashflow: 105000000, profitMargin: 0.275, roe: 0.224 } },
+      { t: "MRVL", n: "Marvell Technology Inc", sec: "Semiconductors", m: "USA", p: 92.0, cur: "USD", dcf: 108.0, dmin: 46.0, smax: 10.5, s: [4, 6, 4, 5, 1], chk: {}, fund: { evEbitda: 39.0, trailingPE: 41.0, netIncome: 620000000, freeCashflow: 1200000000, profitMargin: 0.11, roe: 0.06 } },
+      { t: "ARM", n: "Arm Holdings plc", sec: "Semiconductors", m: "USA", p: 142.0, cur: "USD", dcf: 158.0, dmin: 55.0, smax: 14.0, s: [3, 6, 5, 5, 0], chk: {}, fund: { evEbitda: 74.0, trailingPE: 82.0, netIncome: 640000000, freeCashflow: 910000000, profitMargin: 0.175, roe: 0.12 } },
+      { t: "TSM", n: "Taiwan Semiconductor Mfg", sec: "Semiconductors", m: "USA", p: 192.0, cur: "USD", dcf: 220.0, dmin: 45.0, smax: 7.0, s: [4, 6, 6, 6, 2], chk: {}, fund: { evEbitda: 14.8, trailingPE: 26.2, netIncome: 34500000000, freeCashflow: 24000000000, profitMargin: 0.405, roe: 0.295 } },
       { t: "INTC", n: "Intel Corp", sec: "Semiconductors", m: "USA", p: 24.0, cur: "USD", dcf: 27.0, dmin: 18.0, smax: 42.0, s: [5, 3, 3, 4, 0], chk: {} },
-      { t: "QCOM", n: "Qualcomm Inc", sec: "Semiconductors", m: "USA", p: 168.0, cur: "USD", dcf: 192.0, dmin: 22.0, smax: 18.0, s: [5, 4, 5, 5, 3], chk: {} },
-      { t: "TXN", n: "Texas Instruments Inc", sec: "Semiconductors", m: "USA", p: 196.0, cur: "USD", dcf: 212.0, dmin: 20.0, smax: 9.0, s: [4, 4, 5, 5, 4], chk: {} },
-      { t: "ASML.AS", n: "ASML Holding NV", sec: "Semiconductors", m: "Europa", p: 740.0, cur: "EUR", dcf: 860.0, dmin: 24.0, smax: 18.0, s: [4, 5, 6, 5, 2], chk: {} },
-      { t: "STMPA.PA", n: "STMicroelectronics NV", sec: "Semiconductors", m: "Europa", p: 25.5, cur: "EUR", dcf: 30.0, dmin: 12.0, smax: 38.0, s: [5, 4, 4, 5, 2], chk: {} },
-      { t: "IFX.DE", n: "Infineon Technologies AG", sec: "Semiconductors", m: "Europa", p: 31.0, cur: "EUR", dcf: 36.5, dmin: 15.0, smax: 26.0, s: [5, 4, 4, 5, 2], chk: {} },
-      { t: "VRTX", n: "Vertex Pharmaceuticals", sec: "Healthcare", m: "USA", p: 450.0, cur: "USD", dcf: 510.0, dmin: 22.0, smax: 11.0, s: [4, 5, 6, 6, 0], chk: {} },
+      { t: "QCOM", n: "Qualcomm Inc", sec: "Semiconductors", m: "USA", p: 168.0, cur: "USD", dcf: 192.0, dmin: 22.0, smax: 18.0, s: [5, 4, 5, 5, 3], chk: {}, fund: { evEbitda: 13.9, trailingPE: 18.5, netIncome: 10100000000, freeCashflow: 11200000000, profitMargin: 0.258, roe: 0.41 } },
+      { t: "TXN", n: "Texas Instruments Inc", sec: "Semiconductors", m: "USA", p: 196.0, cur: "USD", dcf: 212.0, dmin: 20.0, smax: 9.0, s: [4, 4, 5, 5, 4], chk: {}, fund: { evEbitda: 23.1, trailingPE: 34.5, netIncome: 5100000000, freeCashflow: 1600000000, profitMargin: 0.32, roe: 0.30 } },
+      { t: "ASML.AS", n: "ASML Holding NV", sec: "Semiconductors", m: "Europa", p: 740.0, cur: "EUR", dcf: 860.0, dmin: 24.0, smax: 18.0, s: [4, 5, 6, 5, 2], chk: {}, fund: { evEbitda: 29.5, trailingPE: 37.8, netIncome: 7570000000, freeCashflow: 5400000000, profitMargin: 0.271, roe: 0.51 } },
+      { t: "STMPA.PA", n: "STMicroelectronics NV", sec: "Semiconductors", m: "Europa", p: 25.5, cur: "EUR", dcf: 30.0, dmin: 12.0, smax: 38.0, s: [5, 4, 4, 5, 2], chk: {}, fund: { evEbitda: 7.8, trailingPE: 14.2, netIncome: 1650000000, freeCashflow: 620000000, profitMargin: 0.12, roe: 0.105 } },
+      { t: "IFX.DE", n: "Infineon Technologies AG", sec: "Semiconductors", m: "Europa", p: 31.0, cur: "EUR", dcf: 36.5, dmin: 15.0, smax: 26.0, s: [5, 4, 4, 5, 2], chk: {}, fund: { evEbitda: 10.4, trailingPE: 21.5, netIncome: 1850000000, freeCashflow: 1150000000, profitMargin: 0.123, roe: 0.112 } },
+      { t: "VRTX", n: "Vertex Pharmaceuticals", sec: "Healthcare", m: "USA", p: 450.0, cur: "USD", dcf: 510.0, dmin: 22.0, smax: 11.0, s: [4, 5, 6, 6, 0], chk: {}, fund: { evEbitda: 22.4, trailingPE: 28.6, netIncome: 3900000000, freeCashflow: 3600000000, profitMargin: 0.36, roe: 0.23 } },
       { t: "LEGN", n: "Legend Biotech Corp", sec: "Healthcare", m: "USA", p: 42.5, cur: "USD", dcf: 68.0, dmin: 34.0, smax: 28.0, s: [4, 6, 3, 5, 0], chk: {} },
-      { t: "PLTR", n: "Palantir Technologies", sec: "Technology", m: "USA", p: 65.0, cur: "USD", dcf: 72.0, dmin: 140.0, smax: 8.0, s: [3, 6, 4, 6, 0], chk: {} },
-      { t: "GOOGL", n: "Alphabet Inc", sec: "Communication Services", m: "USA", p: 175.0, cur: "USD", dcf: 210.0, dmin: 31.0, smax: 9.5, s: [5, 5, 5, 6, 1], chk: {} },
-      { t: "MSFT", n: "Microsoft Corp", sec: "Technology", m: "USA", p: 420.0, cur: "USD", dcf: 465.0, dmin: 18.0, smax: 7.5, s: [4, 5, 6, 6, 2], chk: {} },
-      { t: "META", n: "Meta Platforms Inc", sec: "Communication Services", m: "USA", p: 580.0, cur: "USD", dcf: 640.0, dmin: 42.0, smax: 6.0, s: [4, 5, 6, 6, 1], chk: {} },
-      { t: "NOW", n: "ServiceNow Inc", sec: "Technology", m: "USA", p: 960.0, cur: "USD", dcf: 1080.0, dmin: 35.0, smax: 8.5, s: [3, 6, 5, 5, 0], chk: {} },
-      { t: "DECK", n: "Deckers Outdoor Corp", sec: "Consumer Cyclical", m: "USA", p: 175.0, cur: "USD", dcf: 198.0, dmin: 45.0, smax: 12.0, s: [4, 5, 6, 6, 0], chk: {} },
-      { t: "AAPL", n: "Apple Inc", sec: "Technology", m: "USA", p: 235.0, cur: "USD", dcf: 255.0, dmin: 36.0, smax: 6.0, s: [3, 4, 6, 5, 2], chk: {} },
-      { t: "AMZN", n: "Amazon.com Inc", sec: "Consumer Cyclical", m: "USA", p: 215.0, cur: "USD", dcf: 245.0, dmin: 34.0, smax: 7.0, s: [4, 5, 5, 5, 0], chk: {} },
-      { t: "JPM", n: "JPMorgan Chase & Co", sec: "Financial Services", m: "USA", p: 238.0, cur: "USD", dcf: 262.0, dmin: 32.0, smax: 5.5, s: [4, 4, 5, 5, 3], chk: {} },
-      { t: "V", n: "Visa Inc", sec: "Financial Services", m: "USA", p: 312.0, cur: "USD", dcf: 345.0, dmin: 24.0, smax: 6.0, s: [4, 5, 6, 6, 2], chk: {} },
-      { t: "MA", n: "Mastercard Inc", sec: "Financial Services", m: "USA", p: 515.0, cur: "USD", dcf: 565.0, dmin: 22.0, smax: 5.0, s: [4, 5, 6, 5, 2], chk: {} },
-      { t: "COST", n: "Costco Wholesale Corp", sec: "Consumer Defensive", m: "USA", p: 920.0, cur: "USD", dcf: 980.0, dmin: 31.0, smax: 4.5, s: [3, 5, 6, 5, 2], chk: {} },
-      { t: "SAP.DE", n: "SAP SE", sec: "Technology", m: "Europa", p: 235.0, cur: "EUR", dcf: 265.0, dmin: 35.0, smax: 7.0, s: [4, 5, 5, 5, 2], chk: {} },
-      { t: "MC.PA", n: "LVMH Moet Hennessy", sec: "Consumer Cyclical", m: "Europa", p: 640.0, cur: "EUR", dcf: 720.0, dmin: 18.0, smax: 19.0, s: [4, 4, 6, 5, 3], chk: {} },
-      { t: "SIE.DE", n: "Siemens AG", sec: "Industrials", m: "Europa", p: 192.0, cur: "EUR", dcf: 215.0, dmin: 29.0, smax: 6.0, s: [4, 4, 5, 5, 3], chk: {} },
-      { t: "ALV.DE", n: "Allianz SE", sec: "Financial Services", m: "Europa", p: 295.0, cur: "EUR", dcf: 325.0, dmin: 26.0, smax: 5.0, s: [5, 4, 5, 5, 4], chk: {} },
-      { t: "TTE.PA", n: "TotalEnergies SE", sec: "Energy", m: "Europa", p: 58.0, cur: "EUR", dcf: 66.0, dmin: 14.0, smax: 13.0, s: [5, 3, 5, 5, 5], chk: {} },
-      { t: "ENEL.MI", n: "Enel SpA", sec: "Utilities", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, dmin: 19.0, smax: 6.5, s: [5, 3, 4, 3, 5], chk: {} },
-      { t: "ISP.MI", n: "Intesa Sanpaolo SpA", sec: "Financial Services", m: "Europa", p: 3.8, cur: "EUR", dcf: 4.3, dmin: 33.0, smax: 5.0, s: [5, 3, 5, 4, 5], chk: {} },
-      { t: "UCG.MI", n: "UniCredit SpA", sec: "Financial Services", m: "Europa", p: 39.5, cur: "EUR", dcf: 45.0, dmin: 48.0, smax: 4.5, s: [5, 4, 5, 4, 4], chk: {} },
-      { t: "RACE.MI", n: "Ferrari NV", sec: "Consumer Cyclical", m: "Europa", p: 425.0, cur: "EUR", dcf: 465.0, dmin: 26.0, smax: 8.0, s: [3, 5, 6, 5, 2], chk: {} },
-      { t: "LDO.MI", n: "Leonardo SpA", sec: "Industrials", m: "Europa", p: 26.5, cur: "EUR", dcf: 30.0, dmin: 42.0, smax: 7.0, s: [4, 5, 5, 4, 3], chk: {} },
-      { t: "PRY.MI", n: "Prysmian SpA", sec: "Industrials", m: "Europa", p: 64.0, cur: "EUR", dcf: 72.0, dmin: 45.0, smax: 8.5, s: [4, 5, 5, 4, 2], chk: {} },
-      { t: "STLAM.MI", n: "Stellantis NV", sec: "Consumer Cyclical", m: "Europa", p: 12.8, cur: "EUR", dcf: 14.5, dmin: 10.0, smax: 39.0, s: [5, 3, 4, 4, 4], chk: {} }
+      { t: "PLTR", n: "Palantir Technologies", sec: "Technology", m: "USA", p: 65.0, cur: "USD", dcf: 72.0, dmin: 140.0, smax: 8.0, s: [3, 6, 4, 6, 0], chk: {}, fund: { evEbitda: 115.0, trailingPE: 145.0, netIncome: 462000000, freeCashflow: 980000000, profitMargin: 0.17, roe: 0.11 } },
+      { t: "GOOGL", n: "Alphabet Inc", sec: "Communication Services", m: "USA", p: 175.0, cur: "USD", dcf: 210.0, dmin: 31.0, smax: 9.5, s: [5, 5, 5, 6, 1], chk: {}, fund: { evEbitda: 15.6, trailingPE: 22.8, netIncome: 94300000000, freeCashflow: 55800000000, profitMargin: 0.277, roe: 0.32 } },
+      { t: "MSFT", n: "Microsoft Corp", sec: "Technology", m: "USA", p: 420.0, cur: "USD", dcf: 465.0, dmin: 18.0, smax: 7.5, s: [4, 5, 6, 6, 2], chk: {}, fund: { evEbitda: 23.8, trailingPE: 34.6, netIncome: 90500000000, freeCashflow: 72600000000, profitMargin: 0.356, roe: 0.35 } },
+      { t: "META", n: "Meta Platforms Inc", sec: "Communication Services", m: "USA", p: 580.0, cur: "USD", dcf: 640.0, dmin: 42.0, smax: 6.0, s: [4, 5, 6, 6, 1], chk: {}, fund: { evEbitda: 17.5, trailingPE: 26.4, netIncome: 55600000000, freeCashflow: 52100000000, profitMargin: 0.355, roe: 0.36 } },
+      { t: "NOW", n: "ServiceNow Inc", sec: "Technology", m: "USA", p: 960.0, cur: "USD", dcf: 1080.0, dmin: 35.0, smax: 8.5, s: [3, 6, 5, 5, 0], chk: {}, fund: { evEbitda: 62.0, trailingPE: 68.0, netIncome: 1350000000, freeCashflow: 3200000000, profitMargin: 0.13, roe: 0.16 } },
+      { t: "DECK", n: "Deckers Outdoor Corp", sec: "Consumer Cyclical", m: "USA", p: 175.0, cur: "USD", dcf: 198.0, dmin: 45.0, smax: 12.0, s: [4, 5, 6, 6, 0], chk: {}, fund: { evEbitda: 21.8, trailingPE: 29.4, netIncome: 890000000, freeCashflow: 940000000, profitMargin: 0.19, roe: 0.41 } },
+      { t: "AAPL", n: "Apple Inc", sec: "Technology", m: "USA", p: 235.0, cur: "USD", dcf: 255.0, dmin: 36.0, smax: 6.0, s: [3, 4, 6, 5, 2], chk: {}, fund: { evEbitda: 26.5, trailingPE: 35.2, netIncome: 93700000000, freeCashflow: 108800000000, profitMargin: 0.24, roe: 1.57 } },
+      { t: "AMZN", n: "Amazon.com Inc", sec: "Consumer Cyclical", m: "USA", p: 215.0, cur: "USD", dcf: 245.0, dmin: 34.0, smax: 7.0, s: [4, 5, 5, 5, 0], chk: {}, fund: { evEbitda: 19.8, trailingPE: 43.5, netIncome: 49800000000, freeCashflow: 47700000000, profitMargin: 0.08, roe: 0.22 } },
+      { t: "JPM", n: "JPMorgan Chase & Co", sec: "Financial Services", m: "USA", p: 238.0, cur: "USD", dcf: 262.0, dmin: 32.0, smax: 5.5, s: [4, 4, 5, 5, 3], chk: {}, fund: { trailingPE: 13.1, netIncome: 53600000000, profitMargin: 0.32, roe: 0.17 } },
+      { t: "V", n: "Visa Inc", sec: "Financial Services", m: "USA", p: 312.0, cur: "USD", dcf: 345.0, dmin: 24.0, smax: 6.0, s: [4, 5, 6, 6, 2], chk: {}, fund: { evEbitda: 24.2, trailingPE: 31.8, netIncome: 19700000000, freeCashflow: 18700000000, profitMargin: 0.54, roe: 0.51 } },
+      { t: "MA", n: "Mastercard Inc", sec: "Financial Services", m: "USA", p: 515.0, cur: "USD", dcf: 565.0, dmin: 22.0, smax: 5.0, s: [4, 5, 6, 5, 2], chk: {}, fund: { evEbitda: 27.6, trailingPE: 37.4, netIncome: 12600000000, freeCashflow: 12100000000, profitMargin: 0.46, roe: 1.75 } },
+      { t: "COST", n: "Costco Wholesale Corp", sec: "Consumer Defensive", m: "USA", p: 920.0, cur: "USD", dcf: 980.0, dmin: 31.0, smax: 4.5, s: [3, 5, 6, 5, 2], chk: {}, fund: { evEbitda: 33.4, trailingPE: 54.0, netIncome: 7370000000, freeCashflow: 6600000000, profitMargin: 0.029, roe: 0.31 } },
+      { t: "SAP.DE", n: "SAP SE", sec: "Technology", m: "Europa", p: 235.0, cur: "EUR", dcf: 265.0, dmin: 35.0, smax: 7.0, s: [4, 5, 5, 5, 2], chk: {}, fund: { evEbitda: 32.1, trailingPE: 45.0, netIncome: 4800000000, freeCashflow: 5200000000, profitMargin: 0.145, roe: 0.11 } },
+      { t: "MC.PA", n: "LVMH Moet Hennessy", sec: "Consumer Cyclical", m: "Europa", p: 640.0, cur: "EUR", dcf: 720.0, dmin: 18.0, smax: 19.0, s: [4, 4, 6, 5, 3], chk: {}, fund: { evEbitda: 13.8, trailingPE: 22.4, netIncome: 14100000000, freeCashflow: 8900000000, profitMargin: 0.165, roe: 0.22 } },
+      { t: "SIE.DE", n: "Siemens AG", sec: "Industrials", m: "Europa", p: 192.0, cur: "EUR", dcf: 215.0, dmin: 29.0, smax: 6.0, s: [4, 4, 5, 5, 3], chk: {}, fund: { evEbitda: 13.5, trailingPE: 17.8, netIncome: 8300000000, freeCashflow: 9500000000, profitMargin: 0.11, roe: 0.16 } },
+      { t: "ALV.DE", n: "Allianz SE", sec: "Financial Services", m: "Europa", p: 295.0, cur: "EUR", dcf: 325.0, dmin: 26.0, smax: 5.0, s: [5, 4, 5, 5, 4], chk: {}, fund: { trailingPE: 12.6, netIncome: 9100000000, profitMargin: 0.08, roe: 0.155 } },
+      { t: "TTE.PA", n: "TotalEnergies SE", sec: "Energy", m: "Europa", p: 58.0, cur: "EUR", dcf: 66.0, dmin: 14.0, smax: 13.0, s: [5, 3, 5, 5, 5], chk: {}, fund: { evEbitda: 4.6, trailingPE: 8.4, netIncome: 18200000000, freeCashflow: 16500000000, profitMargin: 0.09, roe: 0.16 } },
+      { t: "ENEL.MI", n: "Enel SpA", sec: "Utilities", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, dmin: 19.0, smax: 6.5, s: [5, 3, 4, 3, 5], chk: {}, fund: { evEbitda: 6.8, trailingPE: 11.4, netIncome: 6200000000, freeCashflow: 5400000000, profitMargin: 0.075, roe: 0.18 } },
+      { t: "ISP.MI", n: "Intesa Sanpaolo SpA", sec: "Financial Services", m: "Europa", p: 3.8, cur: "EUR", dcf: 4.3, dmin: 33.0, smax: 5.0, s: [5, 3, 5, 4, 5], chk: {}, fund: { trailingPE: 8.2, netIncome: 8500000000, profitMargin: 0.33, roe: 0.14 } },
+      { t: "UCG.MI", n: "UniCredit SpA", sec: "Financial Services", m: "Europa", p: 39.5, cur: "EUR", dcf: 45.0, dmin: 48.0, smax: 4.5, s: [5, 4, 5, 4, 4], chk: {}, fund: { trailingPE: 7.4, netIncome: 9300000000, profitMargin: 0.37, roe: 0.15 } },
+      { t: "RACE.MI", n: "Ferrari NV", sec: "Consumer Cyclical", m: "Europa", p: 425.0, cur: "EUR", dcf: 465.0, dmin: 26.0, smax: 8.0, s: [3, 5, 6, 5, 2], chk: {}, fund: { evEbitda: 31.4, trailingPE: 51.0, netIncome: 1480000000, freeCashflow: 1020000000, profitMargin: 0.228, roe: 0.44 } },
+      { t: "LDO.MI", n: "Leonardo SpA", sec: "Industrials", m: "Europa", p: 26.5, cur: "EUR", dcf: 30.0, dmin: 42.0, smax: 7.0, s: [4, 5, 5, 4, 3], chk: {}, fund: { evEbitda: 9.6, trailingPE: 16.4, netIncome: 920000000, freeCashflow: 780000000, profitMargin: 0.055, roe: 0.11 } },
+      { t: "PRY.MI", n: "Prysmian SpA", sec: "Industrials", m: "Europa", p: 64.0, cur: "EUR", dcf: 72.0, dmin: 45.0, smax: 8.5, s: [4, 5, 5, 4, 2], chk: {}, fund: { evEbitda: 11.2, trailingPE: 21.8, netIncome: 790000000, freeCashflow: 860000000, profitMargin: 0.048, roe: 0.17 } },
+      { t: "STLAM.MI", n: "Stellantis NV", sec: "Consumer Cyclical", m: "Europa", p: 12.8, cur: "EUR", dcf: 14.5, dmin: 10.0, smax: 39.0, s: [5, 3, 4, 4, 4], chk: {}, fund: { evEbitda: 2.4, trailingPE: 5.2, netIncome: 7200000000, freeCashflow: 3100000000, profitMargin: 0.045, roe: 0.09 } }
     ];
 
     let allStocks = [];
@@ -509,7 +509,7 @@
 
     function fmtPct(val) {
       const n = Number(val);
-      if (!Number.isFinite(n)) return "N/D";
+      if (!Number.isFinite(n) || n === 0) return "N/D";
       return `${(n * 100).toFixed(1)}%`;
     }
 
@@ -517,6 +517,14 @@
       const n = Number(val);
       if (!Number.isFinite(n) || n <= 0) return "N/D";
       return `${n.toFixed(1)}x`;
+    }
+
+    function mergeFundData(baseFd, liveFd) {
+      const out = { ...(baseFd || {}) };
+      for (const [k, v] of Object.entries(liveFd || {})) {
+        if (v !== null && v !== undefined && v !== "") out[k] = v;
+      }
+      return out;
     }
 
     async function fetchStockFundamentals(tk) {
@@ -551,32 +559,55 @@
       }
     }
 
-    async function fetchChartSeries(tk) {
-      try {
-        const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=3mo&interval=1d&_t=${Date.now()}`);
-        if (!r.ok) return [];
-        const result = (await r.json())?.chart?.result?.[0];
-        const closes = result?.indicators?.quote?.[0]?.close || [];
-        const times = result?.timestamp || [];
-        const out = [];
-        for (let i = 0; i < closes.length; i++) {
-          const v = Number(closes[i]);
-          if (v > 0) out.push({ t: times[i] || 0, c: v });
-        }
-        return out;
-      } catch (_) {
-        return [];
-      }
+    function buildFallbackChart(st) {
+      const p = Number(st?.p || 0);
+      if (!(p > 0)) return [];
+      const dmin = Math.max(0, Number(st?.dmin || 0));
+      const smax = Math.min(85, Math.max(0, Number(st?.smax || 0)));
+      const low52 = p / (1 + dmin / 100);
+      const high52 = p / Math.max(0.15, 1 - smax / 100);
+      const start = Number(((low52 * 0.65 + high52 * 0.35)).toFixed(2));
+      const mid1 = Number(((start * 0.6 + low52 * 0.4)).toFixed(2));
+      const mid2 = Number(((mid1 * 0.45 + p * 0.55)).toFixed(2));
+      return [
+        { t: 0, c: start },
+        { t: 1, c: mid1 },
+        { t: 2, c: mid2 },
+        { t: 3, c: p }
+      ];
     }
 
-    function drawPriceChart(series, cur = "USD") {
+    async function fetchChartSeries(tk) {
+      const urls = [
+        `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=3mo&interval=1d&_t=${Date.now()}`,
+        `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}?range=3mo&interval=1d&_t=${Date.now()}`
+      ];
+      for (const url of urls) {
+        try {
+          const r = await fetch(url);
+          if (!r.ok) continue;
+          const result = (await r.json())?.chart?.result?.[0];
+          const closes = result?.indicators?.quote?.[0]?.close || [];
+          const times = result?.timestamp || [];
+          const out = [];
+          for (let i = 0; i < closes.length; i++) {
+            const v = Number(closes[i]);
+            if (v > 0) out.push({ t: times[i] || 0, c: v });
+          }
+          if (out.length >= 2) return out;
+        } catch (_) {}
+      }
+      return [];
+    }
+
+    function drawPriceChart(series, cur = "USD", isFallback = false) {
       const w = 460, h = 118;
       pc.clearRect(0, 0, w, h);
       if (!Array.isArray(series) || series.length < 2) {
         pc.fillStyle = "#64748b";
         pc.font = "600 12px -apple-system, sans-serif";
         pc.textAlign = "center";
-        pc.fillText("Caricamento grafico storico 3 mesi...", w / 2, h / 2 + 4);
+        pc.fillText("Dati storici non disponibili per questo titolo", w / 2, h / 2 + 4);
         return;
       }
 
@@ -616,7 +647,8 @@
       pc.fillStyle = "#94a3b8";
       pc.font = "700 10.5px -apple-system, sans-serif";
       pc.textAlign = "left";
-      pc.fillText(`Grafico 3M: ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% · Min ${minV.toFixed(2)} / Max ${maxV.toFixed(2)} ${cur}`, padL, 13);
+      const tag = isFallback ? "Stima 3M (range 52w)" : "Grafico 3M";
+      pc.fillText(`${tag}: ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% · Min ${minV.toFixed(2)} / Max ${maxV.toFixed(2)} ${cur}`, padL, 13);
     }
 
     function evaluateNewsTone(articles) {
@@ -661,7 +693,7 @@
 
       const newsList = newsCache[st.t] || [];
       const newsEval = evaluateNewsTone(newsList);
-      const fd = fundCache[st.t] || {};
+      const fd = mergeFundData(st.fund, fundCache[st.t]);
 
       const opM = Number(fd.operatingMargin);
       const roeV = Number(fd.roe);
@@ -750,7 +782,7 @@
         bullUsd: bullTargetUsd.toFixed(2),
         baseEur: baseTargetEur.toFixed(2),
         evEbitda: fmtRatio(fd.evEbitda),
-        peRatio: fmtRatio(fd.forwardPE || fd.trailingPE),
+        peRatio: fmtRatio(fd.trailingPE || fd.forwardPE),
         netIncome: fmtBigNumber(fd.netIncome, st.cur || "USD"),
         freeCashflow: fmtBigNumber(fd.freeCashflow, st.cur || "USD"),
         profitMargin: fmtPct(fd.profitMargin),
@@ -889,7 +921,7 @@
         const baseSet = new Set(BASE_STOCKS.map(x => x.t));
         const custom = list
           .filter(st => st && st.t && !baseSet.has(st.t))
-          .slice(0, 2000)
+          .slice(0, 1500)
           .map(st => ({
             t: st.t,
             n: st.n,
@@ -902,7 +934,8 @@
             dmin: st.dmin ?? 0,
             smax: st.smax ?? 0,
             s: st.s,
-            chk: st.chk || {}
+            chk: st.chk || {},
+            fund: st.fund || {}
           }));
         localStorage.setItem(STORAGE_KEY, JSON.stringify(custom));
       } catch (_) {}
@@ -916,11 +949,13 @@
       for (const st of incomingArr || []) {
         if (!st || !st.t) continue;
         const prev = map.get(st.t);
+        const mergedFund = mergeFundData(prev?.fund, st.fund);
         map.set(st.t, {
           ...(prev || {}),
           ...st,
           s: Array.isArray(st.s) ? st.s : (prev?.s || [3, 4, 3, 4, 0]),
-          dcf: st.dcf || prev?.dcf || 0
+          dcf: st.dcf || prev?.dcf || 0,
+          fund: mergedFund
         });
       }
       allStocks = indexStocks([...map.values()]);
@@ -1393,6 +1428,9 @@
       const st = allStocks.find(x => x.t === tk);
       if (!st) return;
       selectedStock = st;
+      if (st.fund && Object.keys(st.fund).length) {
+        fundCache[st.t] = mergeFundData(st.fund, fundCache[st.t]);
+      }
       detailAxis = "VALORE";
       updateBanner(st);
       renderDetail();
@@ -1411,13 +1449,13 @@
       ]);
 
       if (Array.isArray(articles)) newsCache[tk] = articles;
-      if (fundData) fundCache[tk] = fundData;
+      if (fundData) fundCache[tk] = mergeFundData(selectedStock.fund, fundData);
       if (Array.isArray(chartData) && chartData.length) chartCache[tk] = chartData;
 
       if (item && selectedStock && selectedStock.t === tk) {
         const prevDcf = selectedStock.dcf || 0;
         const up = prevDcf > 0 && item.p > 0 ? Number((((prevDcf - item.p) / item.p) * 100).toFixed(1)) : 0;
-        mergeStocks([{ ...item, dcf: prevDcf, up, s: selectedStock.s, chk: selectedStock.chk }], true);
+        mergeStocks([{ ...item, dcf: prevDcf, up, s: selectedStock.s, chk: selectedStock.chk, fund: fundCache[tk] || selectedStock.fund || {} }], true);
         selectedStock = allStocks.find(x => x.t === tk) || selectedStock;
       }
       if (selectedStock && selectedStock.t === tk) {
@@ -1435,6 +1473,10 @@
         const d = await r.json();
         if (d && Array.isArray(d.azioni) && d.azioni.length > 0) {
           mergeStocks(d.azioni, false);
+          if (selectedStock) {
+            selectedStock = allStocks.find(x => x.t === selectedStock.t) || selectedStock;
+            renderDetail();
+          }
           renderList();
         }
       } catch (_) {}
@@ -1463,7 +1505,7 @@
           if (!live) return null;
           const dcf = st.dcf || 0;
           const up = dcf > 0 && live.p > 0 ? Number((((dcf - live.p) / live.p) * 100).toFixed(1)) : 0;
-          return { ...live, dcf, up, s: st.s, chk: st.chk };
+          return { ...live, dcf, up, s: st.s, chk: st.chk, fund: st.fund || {} };
         })
       );
 
@@ -1474,7 +1516,7 @@
           fetchChartSeries(selectedStock.t)
         ]);
         if (Array.isArray(latestNews)) newsCache[selectedStock.t] = latestNews;
-        if (latestFund) fundCache[selectedStock.t] = latestFund;
+        if (latestFund) fundCache[selectedStock.t] = mergeFundData(selectedStock.fund, latestFund);
         if (Array.isArray(latestChart) && latestChart.length) chartCache[selectedStock.t] = latestChart;
       }
 
@@ -1515,7 +1557,13 @@
       document.getElementById("detSub").textContent = `${selectedStock.secClean} (${selectedStock.m || ""}) · Prezzo: ${selectedStock.p} ${selectedStock.cur || ""}${selectedStock.dcf > 0 ? " · Forecast: " + selectedStock.dcf + (selectedStock.up ? " (" + (selectedStock.up > 0 ? "+" : "") + selectedStock.up + "%)" : "") : ""} · Min52w: +${selectedStock.dmin ?? 0}% · Max52w: -${selectedStock.smax ?? 0}%`;
       document.getElementById("detScore").innerHTML = `${selectedStock._tot}<span>/30</span>`;
       drawRadar(dc, 270, 230, 135, 118, 64, s, false);
-      drawPriceChart(chartCache[selectedStock.t] || [], selectedStock.cur || "USD");
+
+      const liveSeries = chartCache[selectedStock.t];
+      if (Array.isArray(liveSeries) && liveSeries.length >= 2) {
+        drawPriceChart(liveSeries, selectedStock.cur || "USD", false);
+      } else {
+        drawPriceChart(buildFallbackChart(selectedStock), selectedStock.cur || "USD", true);
+      }
 
       document.getElementById("detDesc").textContent = DESC[detailAxis];
       const idxMap = { VALORE: 0, FUTURO: 1, PASSATO: 2, SALUTE: 3, DIVIDENDO: 4 };
