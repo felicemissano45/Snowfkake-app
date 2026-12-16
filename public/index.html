@@ -49,13 +49,21 @@
     .sc-name { font-size: 0.92rem; font-weight: 700; color: #f1f5f9; }
     .sc-price { font-size: 0.95rem; font-weight: 800; color: #f8fafc; text-align: right; }
     .sc-tot { font-size: 0.8rem; font-weight: 800; color: #10b981; text-align: right; margin-top: 2px; }
+    .sc-tot.over { color: #f87171; }
     .sc-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .b-tag { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: #111c33; border: 1px solid #1e293b; color: #94a3b8; }
     .b-tag.hi { color: #34d399; border-color: rgba(16,185,129,0.35); }
+    .b-tag.warn { color: #fbbf24; border-color: rgba(251,191,36,0.35); }
     .detail-box { border: 1px solid #1e3a5f; background: #0c1629; border-radius: 18px; padding: 15px; margin-bottom: 14px; }
     .det-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .det-title { font-size: 1.2rem; font-weight: 900; color: #f8fafc; }
     .det-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
+    .fund-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .f-box { background: #09101d; border: 1px solid #18253c; border-radius: 12px; padding: 10px; }
+    .f-lbl { font-size: 0.68rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .f-val { font-size: 0.95rem; font-weight: 800; color: #f1f5f9; margin-top: 3px; }
+    .f-val.under { color: #10b981; }
+    .f-val.over { color: #f87171; }
     .crit-desc { background: #09101d; border: 1px solid #18253c; border-radius: 13px; padding: 11px 13px; font-size: 0.84rem; color: #94a3b8; line-height: 1.4; margin-bottom: 10px; }
     .crit-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .crit-tabs::-webkit-scrollbar { display: none; }
@@ -120,6 +128,9 @@
           <div class="score-num" id="detScore">0<span>/30</span></div>
         </div>
       </div>
+
+      <div class="fund-grid" id="fundGrid"></div>
+
       <canvas id="detCanvas" width="270" height="230"></canvas>
       <div class="crit-desc" id="detDesc"></div>
       <div class="crit-tabs" id="detTabs"></div>
@@ -137,31 +148,52 @@
   <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
     const DESC = {
-      VALORE: "Misura il prezzo corrente rispetto al valore intrinseco (DCF) e ai multipli P/E e P/B del settore.",
-      FUTURO: "Valuta la crescita attesa di ricavi e utili e la generazione di cassa futura.",
-      PASSATO: "Analizza la redditività storica (ROE, ROA) e la tenuta dei margini operativi e netti.",
-      SALUTE: "Verifica liquidità a breve, solidità patrimoniale e livello di indebitamento.",
-      DIVIDENDO: "Controlla rendimento cedolare, sostenibilità del payout e copertura tramite Free Cash Flow."
+      VALORE: "Valuta se il titolo è sottovalutato o sopravvalutato tramite Fair Value DCF, multiplo P/E e P/B.",
+      FUTURO: "Analizza la crescita attesa di ricavi, utili (EPS) e flussi di cassa futuri.",
+      PASSATO: "Controlla la redditività storica (ROE), i margini operativi e la continuità degli utili.",
+      SALUTE: "Verifica debito netto, rapporto Debito/Patrimonio (Debt/Eq), cassa disponibile e copertura interessi.",
+      DIVIDENDO: "Esamina rendimento cedolare, sostenibilità del payout e copertura tramite Free Cash Flow."
     };
 
-    const BASE_STOCKS = [
-      { t: "NVDA", n: "NVIDIA Corp", sec: "Semiconduttori AI", m: "USA", p: 135.0, cur: "USD", dcf: 152.0, s: [4, 6, 6, 6, 1], chk: {} },
-      { t: "MSFT", n: "Microsoft Corp", sec: "Software Cloud", m: "USA", p: 422.0, cur: "USD", dcf: 465.0, s: [3, 5, 5, 6, 2], chk: {} },
-      { t: "AAPL", n: "Apple Inc", sec: "Tecnologia", m: "USA", p: 226.0, cur: "USD", dcf: 235.0, s: [3, 4, 5, 5, 2], chk: {} },
-      { t: "GOOGL", n: "Alphabet Inc", sec: "Tech & AI", m: "USA", p: 175.0, cur: "USD", dcf: 210.0, s: [5, 5, 5, 6, 1], chk: {} },
-      { t: "META", n: "Meta Platforms", sec: "Social & AI", m: "USA", p: 585.0, cur: "USD", dcf: 650.0, s: [4, 5, 6, 6, 1], chk: {} },
-      { t: "NU", n: "Nu Holdings", sec: "Fintech", m: "USA", p: 13.4, cur: "USD", dcf: 17.5, s: [5, 6, 4, 5, 0], chk: {} },
-      { t: "DECK", n: "Deckers Outdoor", sec: "Consumer", m: "USA", p: 168.0, cur: "USD", dcf: 195.0, s: [4, 5, 6, 6, 0], chk: {} },
-      { t: "AXSM", n: "Axsome Therapeutics", sec: "Biotech", m: "USA", p: 96.0, cur: "USD", dcf: 145.0, s: [4, 6, 2, 4, 0], chk: {} },
-      { t: "VRTX", n: "Vertex Pharmaceuticals", sec: "Biotech", m: "USA", p: 470.0, cur: "USD", dcf: 540.0, s: [4, 5, 5, 6, 0], chk: {} },
-      { t: "MELI", n: "MercadoLibre", sec: "E-commerce Fintech", m: "USA", p: 1920.0, cur: "USD", dcf: 2250.0, s: [4, 6, 5, 5, 0], chk: {} },
-      { t: "ASML.AS", n: "ASML Holding", sec: "Semiconduttori", m: "Europa", p: 685.0, cur: "EUR", dcf: 780.0, s: [4, 5, 5, 5, 2], chk: {} },
-      { t: "ENEL.MI", n: "Enel SpA", sec: "Energia Utility", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, s: [5, 3, 4, 3, 5], chk: {} },
-      { t: "ISP.MI", n: "Intesa Sanpaolo", sec: "Banche Finanza", m: "Europa", p: 3.9, cur: "EUR", dcf: 4.5, s: [5, 3, 5, 4, 6], chk: {} },
-      { t: "UCG.MI", n: "UniCredit SpA", sec: "Banche Finanza", m: "Europa", p: 38.5, cur: "EUR", dcf: 44.0, s: [5, 4, 5, 4, 5], chk: {} }
+    const CATALOG = [
+      { t: "NVDA", n: "NVIDIA Corp", sec: "Semiconduttori AI", m: "USA", cap: "Large", p: 135.0, cur: "USD", dcf: 152.0, pe: 42.0, pb: 28.0, roe: 78.0, de: 14.0, cash: "38.5B", s: [4, 6, 6, 6, 1] },
+      { t: "MSFT", n: "Microsoft Corp", sec: "Software Cloud", m: "USA", cap: "Large", p: 422.0, cur: "USD", dcf: 465.0, pe: 33.5, pb: 11.2, roe: 34.0, de: 28.0, cash: "78.4B", s: [3, 5, 5, 6, 2] },
+      { t: "AAPL", n: "Apple Inc", sec: "Tecnologia", m: "USA", cap: "Large", p: 226.0, cur: "USD", dcf: 215.0, pe: 34.0, pb: 48.0, roe: 142.0, de: 145.0, cash: "65.2B", s: [2, 4, 5, 5, 2] },
+      { t: "GOOGL", n: "Alphabet Inc", sec: "Tech & AI", m: "USA", cap: "Large", p: 175.0, cur: "USD", dcf: 212.0, pe: 22.4, pb: 6.5, roe: 29.5, de: 9.0, cash: "93.2B", s: [5, 5, 5, 6, 1] },
+      { t: "META", n: "Meta Platforms", sec: "Social & AI", m: "USA", cap: "Large", p: 585.0, cur: "USD", dcf: 650.0, pe: 26.8, pb: 8.8, roe: 35.0, de: 24.0, cash: "70.9B", s: [4, 5, 6, 6, 1] },
+      { t: "AMZN", n: "Amazon.com Inc", sec: "Cloud & E-commerce", m: "USA", cap: "Large", p: 212.0, cur: "USD", dcf: 238.0, pe: 39.0, pb: 8.2, roe: 21.0, de: 52.0, cash: "88.1B", s: [3, 6, 5, 5, 0] },
+      { t: "AVGO", n: "Broadcom Inc", sec: "Semiconduttori & AI", m: "USA", cap: "Large", p: 178.0, cur: "USD", dcf: 195.0, pe: 36.0, pb: 12.5, roe: 26.0, de: 98.0, cash: "9.3B", s: [3, 6, 5, 4, 4] },
+      { t: "AMAT", n: "Applied Materials", sec: "Equipment Chip", m: "USA", cap: "Large", p: 174.0, cur: "USD", dcf: 205.0, pe: 20.5, pb: 7.8, roe: 38.0, de: 32.0, cash: "6.9B", s: [4, 5, 5, 5, 2] },
+      { t: "KLAC", n: "KLA Corp", sec: "Equipment Chip", m: "USA", cap: "Large", p: 695.0, cur: "USD", dcf: 740.0, pe: 25.0, pb: 24.0, roe: 85.0, de: 165.0, cash: "4.2B", s: [3, 5, 6, 4, 2] },
+      { t: "MU", n: "Micron Technology", sec: "Memorie HBM", m: "USA", cap: "Large", p: 104.0, cur: "USD", dcf: 128.0, pe: 14.5, pb: 2.3, roe: 16.0, de: 29.0, cash: "7.8B", s: [5, 6, 3, 5, 1] },
+      { t: "PLTR", n: "Palantir Technologies", sec: "Software AI", m: "USA", cap: "Large", p: 64.0, cur: "USD", dcf: 46.0, pe: 95.0, pb: 31.0, roe: 14.0, de: 5.0, cash: "4.6B", s: [1, 6, 4, 6, 0] },
+      { t: "NOW", n: "ServiceNow Inc", sec: "Enterprise Cloud", m: "USA", cap: "Large", p: 980.0, cur: "USD", dcf: 1050.0, pe: 68.0, pb: 21.0, roe: 18.0, de: 18.0, cash: "9.1B", s: [2, 6, 5, 5, 0] },
+      { t: "FICO", n: "Fair Isaac Corp", sec: "Analytics & Credit", m: "USA", cap: "Large", p: 1980.0, cur: "USD", dcf: 1720.0, pe: 62.0, pb: 42.0, roe: 72.0, de: 210.0, cash: "0.2B", s: [1, 5, 6, 3, 0] },
+      { t: "NU", n: "Nu Holdings", sec: "Fintech", m: "USA", cap: "Large", p: 13.4, cur: "USD", dcf: 17.5, pe: 24.0, pb: 7.4, roe: 28.0, de: 38.0, cash: "4.1B", s: [5, 6, 4, 5, 0] },
+      { t: "DLO", n: "dLocal Limited", sec: "Fintech Pagamenti", m: "USA", cap: "Mid", p: 11.2, cur: "USD", dcf: 15.8, pe: 16.5, pb: 5.2, roe: 31.0, de: 8.0, cash: "0.6B", s: [5, 5, 4, 6, 0] },
+      { t: "DECK", n: "Deckers Outdoor", sec: "Consumer & Footwear", m: "USA", cap: "Large", p: 168.0, cur: "USD", dcf: 195.0, pe: 25.5, pb: 11.4, roe: 41.0, de: 4.0, cash: "1.6B", s: [4, 5, 6, 6, 0] },
+      { t: "AXSM", n: "Axsome Therapeutics", sec: "Biotech CNS", m: "USA", cap: "Mid", p: 96.0, cur: "USD", dcf: 145.0, pe: null, pb: 14.0, roe: -35.0, de: 62.0, cash: "0.3B", s: [4, 6, 2, 4, 0] },
+      { t: "VRTX", n: "Vertex Pharmaceuticals", sec: "Biotech", m: "USA", cap: "Large", p: 470.0, cur: "USD", dcf: 540.0, pe: 28.0, pb: 7.1, roe: 24.0, de: 5.0, cash: "11.5B", s: [4, 5, 5, 6, 0] },
+      { t: "REGN", n: "Regeneron Pharma", sec: "Biotech", m: "USA", cap: "Large", p: 785.0, cur: "USD", dcf: 960.0, pe: 18.2, pb: 3.1, roe: 16.5, de: 11.0, cash: "17.2B", s: [5, 4, 5, 6, 0] },
+      { t: "EXEL", n: "Exelixis Inc", sec: "Biotech Oncologia", m: "USA", cap: "Mid", p: 32.0, cur: "USD", dcf: 39.0, pe: 17.5, pb: 3.4, roe: 21.0, de: 3.0, cash: "1.4B", s: [5, 4, 4, 6, 0] },
+      { t: "STRL", n: "Sterling Infrastructure", sec: "Infrastrutture", m: "USA", cap: "Mid", p: 158.0, cur: "USD", dcf: 182.0, pe: 24.0, pb: 5.6, roe: 25.0, de: 36.0, cash: "0.5B", s: [4, 5, 5, 5, 0] },
+      { t: "PLAB", n: "Photronics Inc", sec: "Semiconduttori", m: "USA", cap: "Mid", p: 24.5, cur: "USD", dcf: 33.0, pe: 11.8, pb: 1.4, roe: 12.5, de: 2.0, cash: "0.6B", s: [6, 4, 4, 6, 0] },
+      { t: "IREN", n: "IREN Limited", sec: "Data Center & AI", m: "USA", cap: "Mid", p: 12.8, cur: "USD", dcf: 17.0, pe: 19.0, pb: 2.1, roe: 11.0, de: 22.0, cash: "0.4B", s: [5, 6, 3, 5, 0] },
+      { t: "VRT", n: "Vertiv Holdings", sec: "Data Center Cooling", m: "USA", cap: "Large", p: 118.0, cur: "USD", dcf: 126.0, pe: 46.0, pb: 16.5, roe: 32.0, de: 115.0, cash: "1.1B", s: [3, 6, 5, 4, 1] },
+      { t: "TPR", n: "Tapestry Inc", sec: "Luxury & Accessori", m: "USA", cap: "Large", p: 62.0, cur: "USD", dcf: 74.0, pe: 14.2, pb: 5.8, roe: 36.0, de: 145.0, cash: "1.2B", s: [5, 4, 5, 4, 4] },
+      { t: "EME", n: "EMCOR Group", sec: "Impiantistica & Edilizia", m: "USA", cap: "Large", p: 445.0, cur: "USD", dcf: 490.0, pe: 22.0, pb: 7.4, roe: 33.0, de: 14.0, cash: "1.3B", s: [4, 5, 6, 6, 2] },
+      { t: "JNJ", n: "Johnson & Johnson", sec: "Pharma & MedTech", m: "USA", cap: "Large", p: 152.0, cur: "USD", dcf: 176.0, pe: 15.1, pb: 5.1, roe: 22.0, de: 48.0, cash: "25.0B", s: [5, 3, 4, 5, 5] },
+      { t: "ASML.AS", n: "ASML Holding", sec: "Semiconduttori EU", m: "Europa", cap: "Large", p: 685.0, cur: "EUR", dcf: 790.0, pe: 32.0, pb: 17.5, roe: 48.0, de: 26.0, cash: "5.0B", s: [4, 5, 5, 5, 2] },
+      { t: "ADYEN.AS", n: "Adyen NV", sec: "Fintech Pagamenti EU", m: "Europa", cap: "Large", p: 1420.0, cur: "EUR", dcf: 1640.0, pe: 44.0, pb: 13.8, roe: 31.0, de: 4.0, cash: "9.4B", s: [4, 5, 5, 6, 0] },
+      { t: "MC.PA", n: "LVMH Moet Hennessy", sec: "Lusso EU", m: "Europa", cap: "Large", p: 615.0, cur: "EUR", dcf: 690.0, pe: 21.5, pb: 4.8, roe: 22.5, de: 38.0, cash: "7.8B", s: [4, 4, 5, 5, 4] },
+      { t: "ENEL.MI", n: "Enel SpA", sec: "Utility & Reti EU", m: "Europa", cap: "Large", p: 6.9, cur: "EUR", dcf: 7.9, pe: 10.2, pb: 2.1, roe: 19.0, de: 158.0, cash: "11.2B", s: [5, 3, 4, 3, 5] },
+      { t: "ISP.MI", n: "Intesa Sanpaolo", sec: "Banche EU", m: "Europa", cap: "Large", p: 3.9, cur: "EUR", dcf: 4.6, pe: 8.1, pb: 1.1, roe: 13.5, de: 85.0, cash: "42.0B", s: [5, 3, 5, 4, 6] },
+      { t: "UCG.MI", n: "UniCredit SpA", sec: "Banche EU", m: "Europa", cap: "Large", p: 38.5, cur: "EUR", dcf: 45.0, pe: 7.4, pb: 1.0, roe: 14.2, de: 78.0, cash: "38.0B", s: [5, 4, 5, 4, 5] },
+      { t: "RACE.MI", n: "Ferrari NV", sec: "Lusso & Auto EU", m: "Europa", p: 418.0, cur: "EUR", dcf: 350.0, pe: 49.0, pb: 21.0, roe: 43.0, de: 82.0, cash: "1.5B", s: [2, 5, 6, 4, 2] },
+      { t: "PRY.MI", n: "Prysmian SpA", sec: "Cavi & Energia EU", m: "Europa", cap: "Large", p: 63.0, cur: "EUR", dcf: 71.0, pe: 21.0, pb: 4.2, roe: 19.5, de: 88.0, cash: "1.1B", s: [4, 5, 4, 4, 2] }
     ];
 
-    let allStocks = BASE_STOCKS;
+    let allStocks = CATALOG;
     let minScores = [2, 2, 2, 2, 0];
     let exactMatch = false;
     let selectedStock = null;
@@ -229,6 +261,17 @@
     function updateTopScore() {
       const tot = minScores.reduce((a, b) => a + b, 0);
       document.getElementById("totalScore").innerHTML = `${tot}<span>/30</span>`;
+    }
+
+    function calcValuation(st) {
+      if (!st.dcf || st.dcf <= 0 || !st.p || st.p <= 0) {
+        return { label: "DCF N/D", pct: null, isUnder: false };
+      }
+      const diffPct = Math.round(((st.dcf - st.p) / st.p) * 100);
+      if (diffPct >= 0) {
+        return { label: `Sottovalutata +${diffPct}%`, pct: diffPct, isUnder: true };
+      }
+      return { label: `Sopravvalutata ${diffPct}%`, pct: diffPct, isUnder: false };
     }
 
     function drawRadar(ctx, w, h, rMax, scores, showMinPrefix) {
@@ -349,6 +392,51 @@
       renderDetail();
     }
 
+    function buildFundamentalChecks(st, ax) {
+      const val = calcValuation(st);
+      const peVal = (st.pe !== null && st.pe !== undefined) ? `${st.pe}x` : "N/D";
+      const pbVal = (st.pb !== null && st.pb !== undefined) ? `${st.pb}x` : "N/D";
+      const roeVal = (st.roe !== null && st.roe !== undefined) ? `${st.roe}%` : "N/D";
+      const deVal = (st.de !== null && st.de !== undefined) ? `${st.de}%` : "N/D";
+      const cashVal = st.cash || "N/D";
+
+      if (ax === "VALORE") {
+        return [
+          ["Stima Valutazione (DCF)", `Prezzo ${st.p} ${st.cur || ''} vs Fair Value ${st.dcf || 'N/D'} → ${val.label}`, Boolean(val.isUnder)],
+          ["Margine di sicurezza ≥ 15%", val.pct !== null ? `Scostamento attuale: ${val.pct > 0 ? '+' + val.pct : val.pct}%` : "Fair Value non disponibile", (val.pct || 0) >= 15],
+          ["Multiplo P/E contenuto (< 25x)", `P/E attuale: ${peVal}`, typeof st.pe === "number" && st.pe > 0 && st.pe < 25],
+          ["Multiplo P/B equilibrato (< 5x)", `P/B attuale: ${pbVal}`, typeof st.pb === "number" && st.pb > 0 && st.pb < 5]
+        ];
+      }
+      if (ax === "SALUTE") {
+        const lowDebt = typeof st.de === "number" && st.de <= 60;
+        return [
+          ["Rapporto Debito / Patrimonio", `Debt/Equity attuale: ${deVal} (${lowDebt ? 'debito contenuto' : 'leva elevata'})`, lowDebt],
+          ["Cassa e liquidità disponibile", `Liquidità/Cassa indicata: ${cashVal}`, cashVal !== "N/D"],
+          ["Copertura solidità patrimoniale", `Punteggio asse Salute: ${(st.s && st.s[3]) || 0}/6`, ((st.s && st.s[3]) || 0) >= 4],
+          ["Rischio di tensione finanziaria", lowDebt ? "Struttura patrimoniale equilibrata" : "Monitorare debito e tassi", lowDebt]
+        ];
+      }
+      if (ax === "PASSATO") {
+        return [
+          ["Redditività del capitale (ROE)", `ROE attuale: ${roeVal}`, typeof st.roe === "number" && st.roe >= 15],
+          ["Storico fondamentale", `Punteggio asse Passato: ${(st.s && st.s[2]) || 0}/6`, ((st.s && st.s[2]) || 0) >= 4],
+          ["Profilo aziendale", `${st.n} · Settore ${st.sec || 'N/D'}`, true]
+        ];
+      }
+      if (ax === "FUTURO") {
+        return [
+          ["Prospettive di crescita", `Punteggio asse Futuro: ${(st.s && st.s[1]) || 0}/6`, ((st.s && st.s[1]) || 0) >= 4],
+          ["Potenziale vs Fair Value", val.label, Boolean(val.isUnder)],
+          ["Posizionamento settoriale", `${st.sec || 'Mercato globale'} (${st.m || 'USA'})`, true]
+        ];
+      }
+      return [
+        ["Punteggio Dividendo", `Asse Dividendo: ${(st.s && st.s[4]) || 0}/6`, ((st.s && st.s[4]) || 0) >= 3],
+        ["Sostenibilità e struttura", `Debt/Equity ${deVal} · P/E ${peVal}`, typeof st.de === "number" && st.de <= 100]
+      ];
+    }
+
     function renderDetail() {
       const box = document.getElementById("detailBox");
       if (!selectedStock) {
@@ -358,27 +446,39 @@
       box.style.display = "block";
       const s = selectedStock.s || [0, 0, 0, 0, 0];
       const tot = s.reduce((a, b) => a + b, 0);
+      const val = calcValuation(selectedStock);
+
       document.getElementById("detTitle").textContent = `${selectedStock.t} · ${selectedStock.n}`;
-      document.getElementById("detSub").textContent = `${selectedStock.sec || selectedStock.m || ''} · Prezzo: ${selectedStock.p} ${selectedStock.cur || ''}${selectedStock.dcf > 0 ? ' · Fair Value DCF: ' + selectedStock.dcf : ''}`;
+      document.getElementById("detSub").textContent = `${selectedStock.sec || ''} · ${selectedStock.m || ''} (${selectedStock.cap || 'N/D'})`;
       document.getElementById("detScore").innerHTML = `${tot}<span>/30</span>`;
-      drawRadar(dc, detCvs.width, detCvs.height, 66, s, false);
+
+      document.getElementById("fundGrid").innerHTML = `
+        <div class="f-box">
+          <div class="f-lbl">Prezzo / Fair Value</div>
+          <div class="f-val ${val.isUnder ? 'under' : (val.pct !== null ? 'over' : '')}">${selectedStock.p} ${selectedStock.cur || ''} · FV ${selectedStock.dcf || 'N/D'}</div>
+        </div>
+        <div class="f-box">
+          <div class="f-lbl">Giudizio Valutazione</div>
+          <div class="f-val ${val.isUnder ? 'under' : (val.pct !== null ? 'over' : '')}">${val.label}</div>
+        </div>
+        <div class="f-box">
+          <div class="f-lbl">Debito / Patrimonio · Cassa</div>
+          <div class="f-val">${selectedStock.de !== undefined && selectedStock.de !== null ? selectedStock.de + '%' : 'N/D'} · ${selectedStock.cash || 'N/D'}</div>
+        </div>
+        <div class="f-box">
+          <div class="f-lbl">P/E · P/B · ROE</div>
+          <div class="f-val">${selectedStock.pe ?? 'N/D'}x · ${selectedStock.pb ?? 'N/D'}x · ${selectedStock.roe !== undefined && selectedStock.roe !== null ? selectedStock.roe + '%' : 'N/D'}</div>
+        </div>
+      `;
+
+      drawRadar(dc, detCvs.width, detCvs.height, 64, s, false);
 
       document.getElementById("detDesc").textContent = DESC[detailAxis];
-      const idxMap = { VALORE: 0, FUTURO: 1, PASSATO: 2, SALUTE: 3, DIVIDENDO: 4 };
-      const capKey = detailAxis.charAt(0) + detailAxis.slice(1).toLowerCase();
-
       document.getElementById("detTabs").innerHTML = AXES.map((ax, i) => `
         <div class="c-tab ${ax === detailAxis ? 'active' : ''}" onclick="pickDetailAxis('${ax}')">${ax} (${s[i]}/6)</div>
       `).join("");
 
-      const axScore = s[idxMap[detailAxis]] || 0;
-      const custom = (selectedStock.chk && selectedStock.chk[capKey]) || [];
-      const rows = custom.length ? custom : Array.from({ length: 6 }, (_, k) => [
-        `${capKey} — criterio ${k + 1}`,
-        `Indicatore di analisi su ${selectedStock.n} (${selectedStock.t}) per ${capKey.toLowerCase()}.`,
-        k < axScore
-      ]);
-
+      const rows = buildFundamentalChecks(selectedStock, detailAxis);
       document.getElementById("detChecks").innerHTML = rows.map(([t, sub, ok]) => `
         <div class="check-card">
           <div class="chk-circle ${ok ? 'yes' : 'no'}">${ok ? '✓' : '·'}</div>
@@ -395,11 +495,11 @@
       const matches = allStocks.filter(st => {
         const s = st.s || [0, 0, 0, 0, 0];
         for (let i = 0; i < 5; i++) {
-          const val = s[i] || 0;
-          if (exactMatch ? (val !== minScores[i]) : (val < minScores[i])) return false;
+          const v = s[i] || 0;
+          if (exactMatch ? (v !== minScores[i]) : (v < minScores[i])) return false;
         }
         if (q) {
-          const hay = `${st.t} ${st.n} ${st.sec || ''} ${st.m || ''}`.toLowerCase();
+          const hay = `${st.t} ${st.n} ${st.sec || ''} ${st.m || ''} ${st.cap || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -421,6 +521,7 @@
         const s = st.s || [0, 0, 0, 0, 0];
         const tot = s.reduce((a, b) => a + b, 0);
         const isSel = selectedStock && selectedStock.t === st.t;
+        const val = calcValuation(st);
         return `
           <div class="stock-card ${isSel ? 'active' : ''}" onclick="openStock('${st.t}')">
             <div class="sc-top">
@@ -429,12 +530,13 @@
                 <div class="sc-badges">
                   <span class="b-tag hi">Snowflake ${tot}/30</span>
                   <span class="b-tag">V:${s[0]} F:${s[1]} P:${s[2]} S:${s[3]} D:${s[4]}</span>
+                  ${st.de !== undefined && st.de !== null ? `<span class="b-tag warn">D/E ${st.de}%</span>` : ''}
                   ${st.sec ? `<span class="b-tag">${st.sec}</span>` : ''}
                 </div>
               </div>
               <div>
                 <div class="sc-price">${st.p} ${st.cur || ''}</div>
-                <div class="sc-tot">${st.dcf > 0 ? 'DCF ' + st.dcf : (st.m || '')}</div>
+                <div class="sc-tot ${val.pct !== null && !val.isUnder ? 'over' : ''}">${val.label}</div>
               </div>
             </div>
           </div>
@@ -442,24 +544,37 @@
       }).join("");
     }
 
+    function mergeStocks(remoteList) {
+      const map = new Map();
+      CATALOG.forEach(item => map.set(item.t, item));
+      if (Array.isArray(remoteList)) {
+        remoteList.forEach(item => {
+          if (item && item.t) {
+            const base = map.get(item.t) || {};
+            map.set(item.t, { ...base, ...item });
+          }
+        });
+      }
+      return Array.from(map.values());
+    }
+
     async function init() {
       renderSliders();
       updateTopScore();
       drawRadar(c, cvs.width, cvs.height, 76, minScores, true);
       renderList();
+      document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
 
       try {
         const r = await fetch("/azioni.json?v=" + Date.now());
         if (!r.ok) throw new Error();
         const d = await r.json();
         if (Array.isArray(d.azioni) && d.azioni.length > 0) {
-          allStocks = d.azioni;
+          allStocks = mergeStocks(d.azioni);
           document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
           renderList();
-          return;
         }
       } catch (e) {}
-      document.getElementById("dbBadge").textContent = `${allStocks.length} demo`;
     }
 
     init();
