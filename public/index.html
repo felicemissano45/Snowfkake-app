@@ -10,18 +10,19 @@
     body {
       background: radial-gradient(circle at 20% 0%, #0f2342 0%, #060b16 55%, #04070f 100%);
       color: #e2e8f0;
-      padding: 14px 12px 84px;
-      max-width: 520px;
+      padding: 14px 12px 92px;
+      max-width: 540px;
       margin: 0 auto;
       min-height: 100vh;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
     }
     .shell {
-      background: linear-gradient(180deg, rgba(16, 27, 48, 0.94) 0%, rgba(9, 16, 30, 0.97) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: linear-gradient(180deg, rgba(16, 27, 48, 0.95) 0%, rgba(9, 16, 30, 0.98) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 26px;
       padding: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.09);
     }
     .top-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .brand-left { display: flex; align-items: center; gap: 10px; }
@@ -44,7 +45,7 @@
       background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.32);
       padding: 5px 10px; border-radius: 999px; cursor: pointer;
     }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; transition: transform 0.15s ease; }
     .live-dot.pulse { transform: scale(1.35); background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
     .db-pill {
       font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
@@ -93,39 +94,55 @@
     }
 
     .panel {
-      background: linear-gradient(180deg, rgba(16, 26, 46, 0.88) 0%, rgba(11, 19, 35, 0.95) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 20px; padding: 16px; margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(16, 26, 46, 0.9) 0%, rgba(11, 19, 35, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 22px; padding: 16px; margin-bottom: 14px;
     }
-    .sf-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
-    .sf-h1 { font-size: 1.38rem; font-weight: 850; line-height: 1.15; color: #f8fafc; }
+    .sf-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .sf-h1 { font-size: 1.42rem; font-weight: 850; line-height: 1.15; color: #f8fafc; }
     .sf-sub { font-size: 0.78rem; color: #94a3b8; margin-top: 5px; line-height: 1.35; }
     .drag-badge {
-      background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(148, 163, 184, 0.22);
-      color: #cbd5e1; font-size: 0.68rem; font-weight: 700; padding: 6px 9px; border-radius: 11px;
+      background: rgba(30, 41, 59, 0.82); border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd; font-size: 0.69rem; font-weight: 750; padding: 6px 10px; border-radius: 11px;
       text-align: center; line-height: 1.25;
     }
     .score-box { text-align: right; }
     .score-lbl { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; color: #64748b; }
-    .score-num { font-size: 1.95rem; font-weight: 900; color: #34d399; line-height: 1.05; }
+    .score-num { font-size: 2rem; font-weight: 900; color: #34d399; line-height: 1.05; }
     .score-num span { font-size: 1rem; color: #64748b; font-weight: 700; }
 
-    canvas { display: block; margin: 6px auto 10px; touch-action: pan-y; cursor: grab; }
-    canvas.grabbing { touch-action: none; cursor: grabbing; }
-    .price-chart { width: 100%; height: 115px; margin: 8px 0 12px; cursor: default; border-radius: 12px; background: rgba(8, 14, 26, 0.78); border: 1px solid rgba(148, 163, 184, 0.14); }
+    .radar-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px auto 12px;
+      padding: 6px;
+      border-radius: 20px;
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.08) 0%, rgba(8, 15, 29, 0.45) 75%, transparent 100%);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    canvas.radar-main { display: block; margin: 0 auto; touch-action: none; cursor: grab; user-select: none; }
+    canvas.radar-main.grabbing { touch-action: none; cursor: grabbing; }
+    canvas.radar-det { display: block; margin: 6px auto 10px; touch-action: pan-y; cursor: default; }
+    .price-chart { width: 100%; height: 118px; margin: 8px 0 12px; cursor: default; border-radius: 12px; background: rgba(8, 14, 26, 0.78); border: 1px solid rgba(148, 163, 184, 0.14); }
 
     .slider-list { display: grid; gap: 11px; margin-top: 6px; }
     .sl-item { display: grid; grid-template-columns: 82px 1fr 44px; align-items: center; gap: 10px; }
     .sl-name { font-size: 0.88rem; font-weight: 600; color: #cbd5e1; }
     .sl-name.bold { font-weight: 800; color: #f8fafc; }
-    .sl-track { position: relative; height: 24px; display: flex; align-items: center; }
+    .sl-track { position: relative; height: 26px; display: flex; align-items: center; }
     .sl-track input[type=range] {
       -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
-      border-radius: 999px; background: rgba(51, 65, 85, 0.85); outline: none; touch-action: pan-y;
+      border-radius: 999px; background: rgba(51, 65, 85, 0.85); outline: none; touch-action: none;
     }
     .sl-track input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
-      background: #ffffff; border: 3px solid #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.65); cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 23px; height: 23px; border-radius: 50%;
+      background: #ffffff; border: 3px solid #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.7); cursor: pointer;
     }
     .sl-score { text-align: right; font-size: 0.86rem; font-weight: 800; color: #34d399; }
 
@@ -142,8 +159,9 @@
     }
     .btn-mini.on { background: rgba(16, 185, 129, 0.18); border-color: #34d399; color: #34d399; }
 
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     .sec-title { font-size: 1rem; font-weight: 850; color: #f8fafc; }
+    .sec-actions { display: flex; align-items: center; gap: 6px; }
     .sec-cnt {
       font-size: 0.8rem; font-weight: 800; color: #34d399;
       background: rgba(16, 185, 129, 0.14); padding: 4px 10px; border-radius: 999px;
@@ -285,16 +303,18 @@
       <div class="sf-head">
         <div>
           <div class="sf-h1">Filtro<br/>Snowflake</div>
-          <div class="sf-sub">Trascina i 5 vertici o i cursori per<br/>vedere sotto le azioni corrispondenti</div>
+          <div class="sf-sub">Tocca e trascina i 5 vertici o i cursori<br/>senza far scorrere la pagina</div>
         </div>
-        <div class="drag-badge">Trascina i<br/>punti</div>
+        <div class="drag-badge">Trascina i<br/>vertici</div>
         <div class="score-box">
           <div class="score-lbl">PROFILO<br/>IMPOSTATO</div>
           <div class="score-num" id="totalScore">0<span>/30</span></div>
         </div>
       </div>
 
-      <canvas id="sfCanvas" width="290" height="255"></canvas>
+      <div class="radar-stage" id="radarStage">
+        <canvas id="sfCanvas" class="radar-main" width="320" height="285"></canvas>
+      </div>
 
       <div class="slider-list" id="slidersWrap"></div>
 
@@ -336,8 +356,8 @@
           <div class="score-num" id="detScore">0<span>/30</span></div>
         </div>
       </div>
-      <canvas id="detCanvas" width="270" height="230"></canvas>
-      <canvas id="priceCanvas" class="price-chart" width="460" height="115"></canvas>
+      <canvas id="detCanvas" class="radar-det" width="270" height="230"></canvas>
+      <canvas id="priceCanvas" class="price-chart" width="460" height="118"></canvas>
       <div class="crit-desc" id="detDesc"></div>
       <div class="crit-tabs" id="detTabs"></div>
       <div id="detChecks"></div>
@@ -347,15 +367,31 @@
     <div class="panel">
       <div class="sec-head">
         <div class="sec-title">Azioni trovate</div>
-        <div class="sec-cnt" id="resCount">0 titoli</div>
+        <div class="sec-actions">
+          <button class="btn-mini" type="button" onclick="discoverMoreStocks()">+ Altri titoli</button>
+          <div class="sec-cnt" id="resCount">0 titoli</div>
+        </div>
       </div>
       <div id="resultsWrap"></div>
     </div>
   </div>
-    <script>
+  <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
-    const STORAGE_KEY = "snowflakelab_custom_stocks_v2";
+    const STORAGE_KEY = "snowflakelab_custom_stocks_v3";
     const EUR_USD = 1.08;
+
+    const RADAR_W = 320;
+    const RADAR_H = 285;
+    const RADAR_CX = RADAR_W / 2;
+    const RADAR_CY = RADAR_H / 2 + 6;
+    const RADAR_RMAX = 86;
+
+    const DISCOVERY_SEEDS = [
+      "semiconductor", "software", "biotech", "fintech", "energy",
+      "industrial", "banking", "consumer", "cloud", "defense",
+      "telecom", "insurance", "aerospace", "mining", "medtech"
+    ];
+
     const DESC = {
       VALORE: "Misura il prezzo corrente rispetto al target/valore intrinseco e ai multipli EV/EBITDA, P/E e P/B.",
       FUTURO: "Valuta crescita attesa di ricavi/utili, Forward P/E e generazione di cassa futura.",
@@ -379,9 +415,18 @@
       { t: "NVDA", n: "NVIDIA Corp", sec: "Technology", m: "USA", p: 135.0, cur: "USD", dcf: 155.0, dmin: 48.0, smax: 11.2, s: [4, 6, 6, 6, 1], chk: {} },
       { t: "PLTR", n: "Palantir Technologies", sec: "Technology", m: "USA", p: 65.0, cur: "USD", dcf: 72.0, dmin: 140.0, smax: 8.0, s: [3, 6, 4, 6, 0], chk: {} },
       { t: "GOOGL", n: "Alphabet Inc", sec: "Communication Services", m: "USA", p: 175.0, cur: "USD", dcf: 210.0, dmin: 31.0, smax: 9.5, s: [5, 5, 5, 6, 1], chk: {} },
+      { t: "MSFT", n: "Microsoft Corp", sec: "Technology", m: "USA", p: 420.0, cur: "USD", dcf: 465.0, dmin: 18.0, smax: 7.5, s: [4, 5, 6, 6, 2], chk: {} },
+      { t: "META", n: "Meta Platforms Inc", sec: "Communication Services", m: "USA", p: 580.0, cur: "USD", dcf: 640.0, dmin: 42.0, smax: 6.0, s: [4, 5, 6, 6, 1], chk: {} },
+      { t: "AMD", n: "Advanced Micro Devices", sec: "Semiconductors", m: "USA", p: 148.0, cur: "USD", dcf: 172.0, dmin: 28.0, smax: 22.0, s: [4, 6, 4, 5, 0], chk: {} },
+      { t: "NOW", n: "ServiceNow Inc", sec: "Technology", m: "USA", p: 960.0, cur: "USD", dcf: 1080.0, dmin: 35.0, smax: 8.5, s: [3, 6, 5, 5, 0], chk: {} },
+      { t: "DECK", n: "Deckers Outdoor Corp", sec: "Consumer Cyclical", m: "USA", p: 175.0, cur: "USD", dcf: 198.0, dmin: 45.0, smax: 12.0, s: [4, 5, 6, 6, 0], chk: {} },
+      { t: "CAMT", n: "Camtek Ltd", sec: "Semiconductors", m: "USA", p: 82.0, cur: "USD", dcf: 98.0, dmin: 25.0, smax: 24.0, s: [4, 5, 5, 5, 0], chk: {} },
       { t: "ASML.AS", n: "ASML Holding NV", sec: "Technology", m: "Europa", p: 740.0, cur: "EUR", dcf: 860.0, dmin: 24.0, smax: 18.0, s: [4, 5, 6, 5, 2], chk: {} },
       { t: "SAP.DE", n: "SAP SE", sec: "Technology", m: "Europa", p: 235.0, cur: "EUR", dcf: 265.0, dmin: 35.0, smax: 7.0, s: [4, 5, 5, 5, 2], chk: {} },
-      { t: "ENEL.MI", n: "Enel SpA", sec: "Utilities", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, dmin: 19.0, smax: 6.5, s: [5, 3, 4, 3, 5], chk: {} }
+      { t: "ENEL.MI", n: "Enel SpA", sec: "Utilities", m: "Europa", p: 6.9, cur: "EUR", dcf: 7.8, dmin: 19.0, smax: 6.5, s: [5, 3, 4, 3, 5], chk: {} },
+      { t: "ISP.MI", n: "Intesa Sanpaolo SpA", sec: "Financial Services", m: "Europa", p: 3.8, cur: "EUR", dcf: 4.3, dmin: 33.0, smax: 5.0, s: [5, 3, 5, 4, 5], chk: {} },
+      { t: "UCG.MI", n: "UniCredit SpA", sec: "Financial Services", m: "Europa", p: 39.5, cur: "EUR", dcf: 45.0, dmin: 48.0, smax: 4.5, s: [5, 4, 5, 4, 4], chk: {} },
+      { t: "RACE.MI", n: "Ferrari NV", sec: "Consumer Cyclical", m: "Europa", p: 425.0, cur: "EUR", dcf: 465.0, dmin: 26.0, smax: 8.0, s: [3, 5, 6, 5, 2], chk: {} }
     ];
 
     let allStocks = [];
@@ -390,17 +435,20 @@
     let selectedStock = null;
     let detailAxis = "VALORE";
     let dragging = -1;
-    let visibleLimit = 50;
+    let activePointerId = null;
+    let visibleLimit = 80;
     let rafPending = false;
     let listTimer = null;
     let liveSearchTimer = null;
     let realtimeTimer = null;
     let rotateCursor = 0;
+    let seedCursor = 0;
     let newsCache = {};
     let fundCache = {};
     let chartCache = {};
     let lastSyncTime = "";
 
+    const radarStage = document.getElementById("radarStage");
     const cvs = document.getElementById("sfCanvas");
     const c = cvs.getContext("2d");
     const detCvs = document.getElementById("detCanvas");
@@ -417,9 +465,9 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    setupHiDpi(cvs, c, 290, 255);
+    setupHiDpi(cvs, c, RADAR_W, RADAR_H);
     setupHiDpi(detCvs, dc, 270, 230);
-    setupHiDpi(pxCvs, pc, 460, 115);
+    setupHiDpi(pxCvs, pc, 460, 118);
 
     function fmtBigNumber(val, cur = "USD") {
       const n = Number(val);
@@ -458,32 +506,19 @@
         const fd = res.financialData || {};
         const sd = res.summaryDetail || {};
 
-        const evEbitda = ks.enterpriseToEbitda?.raw ?? null;
-        const trailingPE = sd.trailingPE?.raw ?? ks.trailingPE?.raw ?? null;
-        const forwardPE = sd.forwardPE?.raw ?? ks.forwardPE?.raw ?? null;
-        const netIncome = ks.netIncomeToCommon?.raw ?? null;
-        const totalRevenue = fd.totalRevenue?.raw ?? null;
-        const profitMargin = fd.profitMargins?.raw ?? ks.profitMargins?.raw ?? null;
-        const operatingMargin = fd.operatingMargins?.raw ?? null;
-        const freeCashflow = fd.freeCashflow?.raw ?? null;
-        const roe = fd.returnOnEquity?.raw ?? null;
-        const debtToEquity = fd.debtToEquity?.raw ?? null;
-        const revenueGrowth = fd.revenueGrowth?.raw ?? null;
-        const targetMean = fd.targetMeanPrice?.raw ?? null;
-
         return {
-          evEbitda,
-          trailingPE,
-          forwardPE,
-          netIncome,
-          totalRevenue,
-          profitMargin,
-          operatingMargin,
-          freeCashflow,
-          roe,
-          debtToEquity,
-          revenueGrowth,
-          targetMean
+          evEbitda: ks.enterpriseToEbitda?.raw ?? null,
+          trailingPE: sd.trailingPE?.raw ?? ks.trailingPE?.raw ?? null,
+          forwardPE: sd.forwardPE?.raw ?? ks.forwardPE?.raw ?? null,
+          netIncome: ks.netIncomeToCommon?.raw ?? null,
+          totalRevenue: fd.totalRevenue?.raw ?? null,
+          profitMargin: fd.profitMargins?.raw ?? ks.profitMargins?.raw ?? null,
+          operatingMargin: fd.operatingMargins?.raw ?? null,
+          freeCashflow: fd.freeCashflow?.raw ?? null,
+          roe: fd.returnOnEquity?.raw ?? null,
+          debtToEquity: fd.debtToEquity?.raw ?? null,
+          revenueGrowth: fd.revenueGrowth?.raw ?? null,
+          targetMean: fd.targetMeanPrice?.raw ?? null
         };
       } catch (_) {
         return null;
@@ -508,8 +543,8 @@
       }
     }
 
-    function drawPriceChart(series, cur = "USD", baseTarget = 0) {
-      const w = 460, h = 115;
+    function drawPriceChart(series, cur = "USD") {
+      const w = 460, h = 118;
       pc.clearRect(0, 0, w, h);
       if (!Array.isArray(series) || series.length < 2) {
         pc.fillStyle = "#64748b";
@@ -523,7 +558,7 @@
       const minV = Math.min(...vals);
       const maxV = Math.max(...vals);
       const span = Math.max(0.01, maxV - minV);
-      const padL = 12, padR = 12, padT = 18, padB = 18;
+      const padL = 12, padR = 12, padT = 20, padB = 18;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
 
@@ -555,7 +590,7 @@
       pc.fillStyle = "#94a3b8";
       pc.font = "700 10.5px -apple-system, sans-serif";
       pc.textAlign = "left";
-      pc.fillText(`Grafico 3M: ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% · Min ${minV.toFixed(2)} / Max ${maxV.toFixed(2)} ${cur}`, padL, 12);
+      pc.fillText(`Grafico 3M: ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% · Min ${minV.toFixed(2)} / Max ${maxV.toFixed(2)} ${cur}`, padL, 13);
     }
 
     function evaluateNewsTone(articles) {
@@ -602,7 +637,6 @@
       const newsEval = evaluateNewsTone(newsList);
       const fd = fundCache[st.t] || {};
 
-      // Moat Score (0-10) basato su margini reali + solidità storica + salute
       const opM = Number(fd.operatingMargin);
       const roeV = Number(fd.roe);
       let moatRaw = (pasS * 0.45 + salS * 0.35 + futS * 0.2) * 1.6;
@@ -610,14 +644,12 @@
       if (Number.isFinite(roeV) && roeV > 0.18) moatRaw += 0.7;
       const moatScore = Math.max(1, Math.min(10, Math.round(moatRaw)));
 
-      // Quality Scorecard (0-10)
       let qualRaw = (st._tot / 30) * 9.5;
       if (Number(fd.freeCashflow) > 0) qualRaw += 0.6;
       if (Number(fd.netIncome) > 0) qualRaw += 0.5;
       const scorecard = Math.max(1, Math.min(10, Math.round(qualRaw)));
 
-      // Modello prudente e realistico a 3-4 anni (senza esagerazioni)
-      const growthCagr = 0.05 + (futS / 6) * 0.11 + (pasS / 6) * 0.03; // tra 5% e 19% annuo max
+      const growthCagr = 0.05 + (futS / 6) * 0.11 + (pasS / 6) * 0.03;
       const compound35 = Math.pow(1 + growthCagr, 3.2);
       const valAdj = 0.88 + (valS / 6) * 0.22;
 
@@ -637,7 +669,6 @@
       const baseTargetEur = baseTargetUsd / EUR_USD;
       const upsidePct = pxUsd > 0 ? Number((((baseTargetUsd - pxUsd) / pxUsd) * 100).toFixed(1)) : 0;
 
-      // Analisi Value Trap reale
       const netIncNeg = fd.netIncome !== null && fd.netIncome !== undefined && Number(fd.netIncome) < 0;
       const fcfNeg = fd.freeCashflow !== null && fd.freeCashflow !== undefined && Number(fd.freeCashflow) < 0;
       const revFalling = fd.revenueGrowth !== null && fd.revenueGrowth !== undefined && Number(fd.revenueGrowth) < -0.03;
@@ -833,7 +864,7 @@
         const baseSet = new Set(BASE_STOCKS.map(x => x.t));
         const custom = list
           .filter(st => st && st.t && !baseSet.has(st.t))
-          .slice(0, 120)
+          .slice(0, 400)
           .map(st => ({
             t: st.t,
             n: st.n,
@@ -942,7 +973,7 @@
       rafPending = true;
       requestAnimationFrame(() => {
         rafPending = false;
-        drawRadar(c, 290, 255, 74, minScores, true);
+        drawRadar(c, RADAR_W, RADAR_H, RADAR_CX, RADAR_CY, RADAR_RMAX, minScores);
       });
     }
 
@@ -953,19 +984,18 @@
       document.getElementById("searchStatus").textContent = "";
       const dot = document.getElementById("searchDot");
       dot.classList.add("searching");
-      scheduleList(40, () => dot.classList.remove("searching"));
+      scheduleList(35, () => dot.classList.remove("searching"));
 
       if (val.length >= 2) {
         liveSearchTimer = setTimeout(() => {
           submitSearch(false);
-        }, 350);
+        }, 320);
       }
     }
 
-    function scheduleList(delayMs = 45, onDone) {
+    function scheduleList(delayMs = 40, onDone) {
       clearTimeout(listTimer);
       listTimer = setTimeout(() => {
-        visibleLimit = 50;
         renderList();
         if (typeof onDone === "function") onDone();
       }, delayMs);
@@ -991,7 +1021,9 @@
         : "Mostra azioni filtrabili per profilo";
 
       scheduleRadar();
-      scheduleList(fromDrag ? 110 : 35);
+      if (!fromDrag) {
+        scheduleList(30);
+      }
     }
 
     function toggleMode() {
@@ -1003,7 +1035,6 @@
       document.getElementById("filterHint").textContent = exactMatch
         ? "Mostra azioni con punteggio identico"
         : (hasActiveProfile() ? "Ordinate per vicinanza al tuo profilo" : "Mostra azioni ≥ soglia impostata");
-      visibleLimit = 50;
       renderList();
     }
 
@@ -1012,7 +1043,7 @@
       minScores = [0, 0, 0, 0, 0];
       exactMatch = false;
       selectedStock = null;
-      visibleLimit = 50;
+      visibleLimit = 80;
       updateBanner(null);
       document.getElementById("qSearch").value = "";
       document.getElementById("searchStatus").textContent = "";
@@ -1031,9 +1062,8 @@
       renderList();
     }
 
-    function drawRadar(ctx, w, h, rMax, scores) {
+    function drawRadar(ctx, w, h, cx, cy, rMax, scores) {
       if (!ctx) return;
-      const cx = w / 2, cy = h / 2 + 4;
       ctx.clearRect(0, 0, w, h);
 
       for (let ring = 1; ring <= 5; ring++) {
@@ -1061,7 +1091,7 @@
         ctx.stroke();
 
         const lx = cx + (rMax + 34) * Math.cos(a);
-        const ly = cy + (rMax + 22) * Math.sin(a);
+        const ly = cy + (rMax + 20) * Math.sin(a);
         ctx.fillStyle = "#f1f5f9";
         ctx.font = "800 10.5px -apple-system, sans-serif";
         ctx.textAlign = "center";
@@ -1085,73 +1115,104 @@
         ctx.quadraticCurveTo(p1.x, p1.y, mx2, my2);
       }
       ctx.closePath();
-      const grad = ctx.createRadialGradient(cx, cy, 6, cx, cy, rMax);
-      grad.addColorStop(0, "rgba(52, 211, 153, 0.56)");
+      const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, rMax);
+      grad.addColorStop(0, "rgba(52, 211, 153, 0.58)");
       grad.addColorStop(1, "rgba(16, 185, 129, 0.16)");
       ctx.fillStyle = grad;
       ctx.fill();
       ctx.strokeStyle = "#34d399";
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.8;
       ctx.stroke();
 
-      pts.forEach(p => {
+      pts.forEach((p, idx) => {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
+        ctx.arc(p.x, p.y, dragging === idx ? 9.5 : 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = dragging === idx ? "#bae6fd" : "#ffffff";
         ctx.fill();
         ctx.strokeStyle = "#10b981";
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 2.8;
         ctx.stroke();
       });
     }
 
     function onDown(e) {
+      if (e.cancelable) e.preventDefault();
       const r = cvs.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
-      const cx = 290 / 2, cy = 255 / 2 + 4, rMax = 74;
-      let best = -1, minD = 34;
+
+      let best = -1;
+      let minD = 42;
       for (let i = 0; i < 5; i++) {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-        const vr = (rMax / 6) * minScores[i];
-        const d = Math.hypot(x - (cx + vr * Math.cos(a)), y - (cy + vr * Math.sin(a)));
+        const vr = (RADAR_RMAX / 6) * minScores[i];
+        const vx = RADAR_CX + vr * Math.cos(a);
+        const vy = RADAR_CY + vr * Math.sin(a);
+        const d = Math.hypot(x - vx, y - vy);
         if (d < minD) { minD = d; best = i; }
       }
-      dragging = best;
-      cvs.classList.toggle("grabbing", dragging >= 0);
-      if (dragging >= 0 && cvs.setPointerCapture) {
-        try { cvs.setPointerCapture(e.pointerId); } catch (_) {}
+
+      if (best < 0) {
+        // Permette di toccare direttamente su uno dei 5 assi per muoverlo subito
+        const ang = Math.atan2(y - RADAR_CY, x - RADAR_CX);
+        let bestAxis = 0;
+        let minAngDiff = Infinity;
+        for (let i = 0; i < 5; i++) {
+          const axAng = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+          let diff = Math.abs(Math.atan2(Math.sin(ang - axAng), Math.cos(ang - axAng)));
+          if (diff < minAngDiff) { minAngDiff = diff; bestAxis = i; }
+        }
+        const distFromCenter = Math.hypot(x - RADAR_CX, y - RADAR_CY);
+        if (distFromCenter <= RADAR_RMAX + 14 && minAngDiff < 0.42) {
+          best = bestAxis;
+        }
+      }
+
+      if (best >= 0) {
+        dragging = best;
+        activePointerId = e.pointerId;
+        cvs.classList.add("grabbing");
+        if (cvs.setPointerCapture) {
+          try { cvs.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        onMove(e);
       }
     }
 
     function onMove(e) {
       if (dragging < 0) return;
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      if (e.cancelable) e.preventDefault();
       const r = cvs.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
-      const cx = 290 / 2, cy = 255 / 2 + 4, rMax = 74;
       const a = -Math.PI / 2 + (dragging * 2 * Math.PI) / 5;
-      const proj = (x - cx) * Math.cos(a) + (y - cy) * Math.sin(a);
-      const val = Math.max(0, Math.min(6, Math.round((proj / rMax) * 6)));
+      const proj = (x - RADAR_CX) * Math.cos(a) + (y - RADAR_CY) * Math.sin(a);
+      const val = Math.max(0, Math.min(6, Math.round((proj / RADAR_RMAX) * 6)));
       setAxis(dragging, val, true);
     }
 
-    function onUp() {
+    function onUp(e) {
       if (dragging >= 0) {
+        if (cvs.releasePointerCapture && activePointerId !== null) {
+          try { cvs.releasePointerCapture(activePointerId); } catch (_) {}
+        }
         dragging = -1;
+        activePointerId = null;
         cvs.classList.remove("grabbing");
-        scheduleList(0);
+        scheduleRadar();
+        renderList();
       }
     }
 
-    cvs.addEventListener("pointerdown", onDown);
-    cvs.addEventListener("pointermove", onMove);
+    cvs.addEventListener("pointerdown", onDown, { passive: false });
+    cvs.addEventListener("pointermove", onMove, { passive: false });
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
 
-    async function searchYahooSymbols(queryText) {
+    async function searchYahooSymbols(queryText, limit = 16) {
       try {
-        const r = await fetch(`https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(queryText)}&quotesCount=12&newsCount=0`);
+        const r = await fetch(`https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(queryText)}&quotesCount=${limit}&newsCount=0`);
         if (!r.ok) return [];
         const data = await r.json();
         const quotes = Array.isArray(data?.quotes) ? data.quotes : [];
@@ -1205,6 +1266,31 @@
       }
     }
 
+    async function discoverMoreStocks() {
+      pulseLive(true);
+      const seed = DISCOVERY_SEEDS[seedCursor % DISCOVERY_SEEDS.length];
+      seedCursor = (seedCursor + 1) % DISCOVERY_SEEDS.length;
+      document.getElementById("searchStatus").textContent = `Espansione catalogo su "${seed}"...`;
+
+      const hits = await searchYahooSymbols(seed, 16);
+      const existing = new Set(allStocks.map(x => x.t));
+      const freshHits = hits.filter(h => !existing.has(h.symbol)).slice(0, 8);
+
+      const fetched = await Promise.all(
+        freshHits.map(h => tryFetchYahooTicker(h.symbol, h.name, h.sector))
+      );
+      const valid = fetched.filter(Boolean);
+      if (valid.length) {
+        mergeStocks(valid, true);
+        visibleLimit = Math.max(visibleLimit, allStocks.length);
+        renderList();
+        document.getElementById("searchStatus").textContent = `Aggiunti ${valid.length} nuovi titoli (${allStocks.length} totali).`;
+      } else {
+        document.getElementById("searchStatus").textContent = `Catalogo aggiornato (${allStocks.length} titoli).`;
+      }
+      pulseLive(false);
+    }
+
     async function submitSearch(autoOpenFirst = true) {
       const raw = document.getElementById("qSearch").value.trim();
       if (!raw) return;
@@ -1234,12 +1320,12 @@
             : [baseTk, `${baseTk}.MI`, `${baseTk}.DE`, `${baseTk}.PA`, `${baseTk}.AS`, `${baseTk}.MC`, `${baseTk}.L`];
           for (const sym of directList) candidates.push({ symbol: sym, name: "", sector: "" });
         }
-        const yahooHits = await searchYahooSymbols(raw);
+        const yahooHits = await searchYahooSymbols(raw, 16);
         for (const h of yahooHits) {
           if (!candidates.some(c0 => c0.symbol === h.symbol)) candidates.push(h);
         }
         const fetchedItems = await Promise.all(
-          candidates.slice(0, 6).map(c0 => tryFetchYahooTicker(c0.symbol, c0.name, c0.sector))
+          candidates.slice(0, 10).map(c0 => tryFetchYahooTicker(c0.symbol, c0.name, c0.sector))
         );
         validNew = fetchedItems.filter(Boolean);
       }
@@ -1251,6 +1337,7 @@
       pulseLive(false);
 
       if (matches.length) {
+        visibleLimit = Math.max(visibleLimit, matches.length);
         status.textContent = `${matches.length} risultati per "${raw}" · Auto-aggiornamento attivo`;
         if (autoOpenFirst) {
           await openStock(matches[0].t);
@@ -1326,12 +1413,12 @@
       }
 
       addTarget(selectedStock);
-      const batch = allStocks.slice(rotateCursor, rotateCursor + 5);
-      rotateCursor = (rotateCursor + 5) % Math.max(1, allStocks.length);
+      const batch = allStocks.slice(rotateCursor, rotateCursor + 6);
+      rotateCursor = (rotateCursor + 6) % Math.max(1, allStocks.length);
       for (const b of batch) addTarget(b);
 
       const updates = await Promise.all(
-        targets.slice(0, 6).map(async st => {
+        targets.slice(0, 7).map(async st => {
           const live = await tryFetchYahooTicker(st.t, st.n, st.secClean);
           if (!live) return null;
           const dcf = st.dcf || 0;
@@ -1387,7 +1474,7 @@
       document.getElementById("detTitle").textContent = `${selectedStock.t} · ${selectedStock.n}`;
       document.getElementById("detSub").textContent = `${selectedStock.secClean} (${selectedStock.m || ""}) · Prezzo: ${selectedStock.p} ${selectedStock.cur || ""}${selectedStock.dcf > 0 ? " · Forecast: " + selectedStock.dcf + (selectedStock.up ? " (" + (selectedStock.up > 0 ? "+" : "") + selectedStock.up + "%)" : "") : ""} · Min52w: +${selectedStock.dmin ?? 0}% · Max52w: -${selectedStock.smax ?? 0}%`;
       document.getElementById("detScore").innerHTML = `${selectedStock._tot}<span>/30</span>`;
-      drawRadar(dc, 270, 230, 64, s);
+      drawRadar(dc, 270, 230, 135, 118, 64, s);
       drawPriceChart(chartCache[selectedStock.t] || [], selectedStock.cur || "USD");
 
       document.getElementById("detDesc").textContent = DESC[detailAxis];
@@ -1420,7 +1507,12 @@
     }
 
     function showMore() {
-      visibleLimit += 50;
+      visibleLimit += 100;
+      renderList();
+    }
+
+    function showAllMatches() {
+      visibleLimit = Math.max(visibleLimit, allStocks.length);
       renderList();
     }
 
@@ -1492,7 +1584,11 @@
       }).join("");
 
       if (matches.length > visibleLimit) {
-        html += `<button class="load-more" onclick="showMore()">Mostra altri (${matches.length - visibleLimit} rimasti)</button>`;
+        const rem = matches.length - visibleLimit;
+        html += `<div style="display:grid;gap:6px;margin-top:6px">
+          <button class="load-more" onclick="showMore()">Mostra altri 100 (${rem} rimasti)</button>
+          <button class="btn-mini" style="width:100%;padding:9px" onclick="showAllMatches()">Mostra tutti i ${matches.length} titoli trovati</button>
+        </div>`;
       }
       wrap.innerHTML = html;
     }
@@ -1502,7 +1598,7 @@
       populateSectors();
       update52Labels();
       renderSliders();
-      drawRadar(c, 290, 255, 74, minScores);
+      drawRadar(c, RADAR_W, RADAR_H, RADAR_CX, RADAR_CY, RADAR_RMAX, minScores);
       renderList();
       document.getElementById("dbBadge").textContent = `${allStocks.length} titoli`;
 
