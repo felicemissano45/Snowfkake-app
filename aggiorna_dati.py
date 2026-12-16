@@ -8,11 +8,10 @@ from pathlib import Path
 import yfinance as yf
 
 OUT_FILE = Path("public/azioni.json")
-
-# Massimo numero di titoli totali nel file (puoi alzarlo o abbassarlo)
 MAX_TOTAL_STOCKS = 6500
-# Quanti ticker arricchire con bilanci/multipli (EV/EBITDA, P/E, Utile Netto, FCF, ROE) per esecuzione
-FUNDAMENTALS_PER_RUN = 180
+FUNDAMENTALS_PER_RUN = 220
+
+SEC_HEADERS = {"User-Agent": "SnowflakeLabApp/1.0 (contact@snowflakelab.app)"}
 
 CORE_TICKERS = [
     # Semiconductors (USA & Europa)
@@ -101,6 +100,74 @@ EXTRA_EUROPE = [
 ]
 
 
+def load_sec_cik_map():
+    """Scarica la mappa ufficiale Ticker -> CIK dalla SEC (USA)."""
+    url = "https://www.sec.gov/files/company_tickers.json"
+    out = {}
+    try:
+        req = urllib.request.Request(url, headers=SEC_HEADERS)
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        for _, row in data.items():
+            tk = str(row.get("ticker") or "").strip().upper()
+            cik = str(row.get("cik_str") or "").strip()
+            if tk and cik:
+                out[tk] = cik.zfill(10)
+    except Exception:
+        pass
+    return out
+
+
+def latest_sec_fact(us_gaap: dict, tags: list[str], unit: str = "USD"):
+    for tag in tags:
+        node = us_gaap.get(tag, {})
+        entries = node.get("units", {}).get(unit, [])
+        annuals = [e for e in entries if e.get("form") in ("10-K", "20-F", "40-F") and e.get("val") is not None]
+        if annuals:
+            annuals.sort(key=lambda x: x.get("end", ""))
+            return float(annuals[-1]["val"])
+    return None
+
+
+def fetch_sec_fundamentals(cik: str):
+    """Legge i bilanci ufficiali direttamente dalle API SEC EDGAR."""
+    if not cik:
+        return {}
+    url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
+    try:
+        req = urllib.request.Request(url, headers=SEC_HEADERS)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        gaap = raw.get("facts", {}).get("us-gaap", {})
+        if not gaap:
+            return {}
+
+        net_inc = latest_sec_fact(gaap, ["NetIncomeLoss", "ProfitLoss"])
+        rev = latest_sec_fact(gaap, ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"])
+        op_inc = latest_sec_fact(gaap, ["OperatingIncomeLoss"])
+        ocf = latest_sec_fact(gaap, ["NetCashProvidedByUsedInOperatingActivities"])
+        capex = latest_sec_fact(gaap, ["PaymentsToAcquirePropertyPlantAndEquipment"])
+        equity = latest_sec_fact(gaap, ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"])
+        shares = latest_sec_fact(gaap, ["CommonStockSharesOutstanding", "WeightedAverageNumberOfDilutedSharesOutstanding"], unit="shares")
+
+        fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else ocf
+        margin = (net_inc / rev) if (net_inc is not None and rev and rev > 0) else None
+        op_margin = (op_inc / rev) if (op_inc is not None and rev and rev > 0) else None
+        roe = (net_inc / equity) if (net_inc is not None and equity and equity > 0) else None
+
+        return {
+            "netIncome": net_inc,
+            "totalRevenue": rev,
+            "freeCashflow": fcf,
+            "profitMargin": margin,
+            "operatingMargin": op_margin,
+            "roe": roe,
+            "_shares": shares,
+        }
+    except Exception:
+        return {}
+
+
 def fetch_nasdaq_listed_universe():
     url = "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt"
     items = []
@@ -112,13 +179,13 @@ def fetch_nasdaq_listed_universe():
         for row in reader:
             sym = (row.get("Symbol") or "").strip().upper()
             name = (row.get("Security Name") or "").strip()
-            etf = (row.get("ETF") or "").strip().upper()
-            test_issue = (row.get("Test Issue") or "").strip().upper()
-            if not sym or test_issue == "Y" or etf == "Y":
+            if not sym or (row.get("Test Issue") or "").strip().upper() == "Y" or (row.get("ETF") or "").strip().upper() == "Y":
                 continue
             if not sym.isalpha() or len(sym) > 5:
                 continue
-            sec = "Technology" if any(k in name.upper() for k in ("SEMI", "CHIP", "TECH", "SOFT", "CLOUD", "CYBER", "AI")) else "Mercato"
+            sec = "Semiconductors" if any(k in name.upper() for k in ("SEMICONDUCTOR", "SILICON", "MICROCHIP", "CHIP")) else (
+                "Technology" if any(k in name.upper() for k in ("TECH", "SOFT", "CLOUD", "CYBER", "DATA")) else "Mercato"
+            )
             items.append((sym, name[:70] or sym, sec, "USA", 0.0, [3, 4, 3, 4, 0]))
     except Exception:
         pass
@@ -136,9 +203,7 @@ def fetch_other_listed_universe():
         for row in reader:
             sym = (row.get("ACT Symbol") or "").strip().upper()
             name = (row.get("Security Name") or "").strip()
-            etf = (row.get("ETF") or "").strip().upper()
-            test_issue = (row.get("Test Issue") or "").strip().upper()
-            if not sym or test_issue == "Y" or etf == "Y":
+            if not sym or (row.get("Test Issue") or "").strip().upper() == "Y" or (row.get("ETF") or "").strip().upper() == "Y":
                 continue
             if not sym.isalpha() or len(sym) > 5:
                 continue
@@ -152,43 +217,62 @@ def build_universe():
     merged = {}
     for tk, name, sec, mkt, dcf, s in CORE_TICKERS:
         merged[tk] = (tk, name, sec, mkt, dcf, s)
-
     for tk, name, sec, mkt in EXTRA_EUROPE:
         if tk not in merged:
             merged[tk] = (tk, name, sec, mkt, 0.0, [3, 4, 3, 4, 0])
-
     for item in fetch_nasdaq_listed_universe() + fetch_other_listed_universe():
         tk = item[0]
         if tk not in merged:
             merged[tk] = item
         if len(merged) >= MAX_TOTAL_STOCKS:
             break
-
     return list(merged.values())[:MAX_TOTAL_STOCKS]
 
 
-def fetch_fundamentals(ticker: str):
+def fetch_multi_source_fundamentals(ticker: str, px: float, cik_map: dict):
+    """Combina Yahoo Finance + SEC EDGAR + calcolo matematico P/E di fallback."""
+    yf_data = {}
     try:
         t = yf.Ticker(ticker)
         info = t.info or {}
-        if not info:
-            return None
-        return {
-            "evEbitda": info.get("enterpriseToEbitda"),
-            "trailingPE": info.get("trailingPE"),
-            "forwardPE": info.get("forwardPE"),
-            "netIncome": info.get("netIncomeToCommon"),
-            "totalRevenue": info.get("totalRevenue"),
-            "profitMargin": info.get("profitMargins"),
-            "operatingMargin": info.get("operatingMargins"),
-            "freeCashflow": info.get("freeCashflow"),
-            "roe": info.get("returnOnEquity"),
-            "debtToEquity": info.get("debtToEquity"),
-            "revenueGrowth": info.get("revenueGrowth"),
-            "targetMean": info.get("targetMeanPrice"),
-        }
+        if info:
+            yf_data = {
+                "evEbitda": info.get("enterpriseToEbitda"),
+                "trailingPE": info.get("trailingPE"),
+                "forwardPE": info.get("forwardPE"),
+                "netIncome": info.get("netIncomeToCommon"),
+                "totalRevenue": info.get("totalRevenue"),
+                "profitMargin": info.get("profitMargins"),
+                "operatingMargin": info.get("operatingMargins"),
+                "freeCashflow": info.get("freeCashflow"),
+                "roe": info.get("returnOnEquity"),
+                "debtToEquity": info.get("debtToEquity"),
+                "revenueGrowth": info.get("revenueGrowth"),
+                "targetMean": info.get("targetMeanPrice"),
+            }
     except Exception:
-        return None
+        yf_data = {}
+
+    sec_data = {}
+    if "." not in ticker and ticker in cik_map:
+        sec_data = fetch_sec_fundamentals(cik_map[ticker])
+
+    merged = {}
+    keys = ["evEbitda", "trailingPE", "forwardPE", "netIncome", "totalRevenue", "profitMargin", "operatingMargin", "freeCashflow", "roe", "debtToEquity", "revenueGrowth", "targetMean"]
+    for k in keys:
+        val = yf_data.get(k)
+        if val is None:
+            val = sec_data.get(k)
+        merged[k] = val
+
+    # Calcolo matematico P/E se manca ma abbiamo Utile Netto e azioni SEC
+    if merged.get("trailingPE") is None and merged.get("forwardPE") is None:
+        ni = merged.get("netIncome")
+        sh = sec_data.get("_shares")
+        if ni and ni > 0 and sh and sh > 0 and px > 0:
+            merged["trailingPE"] = round((px * sh) / ni, 2)
+
+    return merged if any(v is not None for v in merged.values()) else None
 
 
 def main():
@@ -202,10 +286,10 @@ def main():
         except Exception:
             prev_map = {}
 
+    cik_map = load_sec_cik_map()
     universe = build_universe()
     symbols = [x[0] for x in universe]
 
-    # Download veloce a blocchi tramite yfinance
     quotes_map = {}
     batch_size = 250
     for i in range(0, len(symbols), batch_size):
@@ -245,19 +329,24 @@ def main():
         except Exception:
             continue
 
-    # Seleziona i titoli da arricchire con fondamentali in questo giro (priorità ai core + quelli senza fondamentali)
     core_syms = [x[0] for x in CORE_TICKERS]
-    missing_fund = [s for s in symbols if not (prev_map.get(s, {}).get("fund"))]
+    incomplete_fund = [
+        s for s in symbols
+        if not prev_map.get(s, {}).get("fund") or prev_map.get(s, {}).get("fund", {}).get("netIncome") is None
+    ]
     to_enrich = []
     seen_enrich = set()
-    for s in core_syms + missing_fund:
+    for s in core_syms + incomplete_fund:
         if s not in seen_enrich and len(to_enrich) < FUNDAMENTALS_PER_RUN:
             seen_enrich.add(s)
             to_enrich.append(s)
 
     enriched_fund = {}
     with ThreadPoolExecutor(max_workers=8) as ex:
-        futs = {ex.submit(fetch_fundamentals, sym): sym for sym in to_enrich}
+        futs = {}
+        for sym in to_enrich:
+            px_val = quotes_map.get(sym, {}).get("p") or float(prev_map.get(sym, {}).get("p") or 0.0)
+            futs[ex.submit(fetch_multi_source_fundamentals, sym, px_val, cik_map)] = sym
         for fut in as_completed(futs):
             sym = futs[fut]
             fd = fut.result()
@@ -309,7 +398,7 @@ def main():
         "azioni": results,
     }
     OUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Salvati {len(results)} titoli in {OUT_FILE} (fondamentali aggiornati per {len(enriched_fund)} titoli)")
+    print(f"Salvati {len(results)} titoli in {OUT_FILE} (multi-fonte SEC+Yahoo su {len(enriched_fund)} titoli)")
 
 
 if __name__ == "__main__":
