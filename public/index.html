@@ -198,6 +198,39 @@
     .chk-circle.no { background: rgba(100, 116, 139, 0.14); color: #64748b; border: 1px solid #334155; }
     .chk-title { font-size: 0.88rem; font-weight: 800; color: #f1f5f9; }
     .chk-sub { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
+
+    .fc-box {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.16);
+      display: grid; gap: 10px;
+    }
+    .fc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .fc-title { font-size: 0.82rem; font-weight: 900; color: #38bdf8; letter-spacing: 0.04em; text-transform: uppercase; }
+    .fc-verdict {
+      font-size: 0.74rem; font-weight: 850; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.4); color: #34d399; background: rgba(16, 185, 129, 0.14);
+    }
+    .fc-verdict.warn { color: #fbbf24; border-color: rgba(251, 191, 36, 0.45); background: rgba(245, 158, 11, 0.14); }
+    .fc-verdict.trap { color: #f87171; border-color: rgba(248, 113, 113, 0.45); background: rgba(239, 68, 68, 0.14); }
+    .fc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .fc-cell {
+      background: rgba(8, 14, 26, 0.86); border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px; padding: 10px;
+    }
+    .fc-k { font-size: 0.68rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+    .fc-v { font-size: 0.9rem; font-weight: 900; color: #f8fafc; margin-top: 2px; }
+    .fc-note {
+      background: rgba(8, 14, 26, 0.82); border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.79rem; color: #cbd5e1; line-height: 1.42;
+    }
+    .news-list { display: grid; gap: 7px; }
+    .news-item {
+      display: block; text-decoration: none;
+      background: rgba(8, 14, 26, 0.82); border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 11px; padding: 9px 11px;
+    }
+    .news-t { font-size: 0.8rem; font-weight: 750; color: #f1f5f9; line-height: 1.3; }
+    .news-m { font-size: 0.69rem; color: #38bdf8; margin-top: 3px; }
+
     .load-more {
       width: 100%; margin-top: 6px; padding: 11px; border-radius: 12px;
       background: rgba(19, 32, 56, 0.9); border: 1px solid rgba(148, 163, 184, 0.22);
@@ -305,6 +338,7 @@
       <div class="crit-desc" id="detDesc"></div>
       <div class="crit-tabs" id="detTabs"></div>
       <div id="detChecks"></div>
+      <div class="fc-box" id="detForecaster"></div>
     </div>
 
     <div class="panel">
@@ -318,12 +352,21 @@
   <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
     const STORAGE_KEY = "snowflakelab_custom_stocks_v1";
+    const EUR_USD = 1.08;
     const DESC = {
       VALORE: "Misura il prezzo corrente rispetto al target/valore intrinseco e ai multipli P/E e P/B.",
       FUTURO: "Valuta crescita attesa di ricavi/utili, Forward P/E e generazione di cassa futura.",
       PASSATO: "Analizza la redditività storica (ROE, ROA) e la tenuta dei margini operativi e netti.",
       SALUTE: "Verifica liquidità a breve, solidità patrimoniale e livello di indebitamento.",
       DIVIDENDO: "Controlla rendimento cedolare, sostenibilità del payout e copertura tramite Free Cash Flow."
+    };
+
+    const PEERS_BY_SECTOR = {
+      Semiconductors: "MRVL, AVGO, ARM, LRCX",
+      Technology: "NOW, CRM, ADBE, PLTR",
+      Healthcare: "REGN, ALNY, ARGX, VRTX",
+      "Communication Services": "META, NFLX, DIS",
+      Utilities: "IBE.MC, TRN.MI, SRG.MI"
     };
 
     const BASE_STOCKS = [
@@ -350,6 +393,7 @@
     let liveSearchTimer = null;
     let realtimeTimer = null;
     let rotateCursor = 0;
+    let newsCache = {};
 
     const cvs = document.getElementById("sfCanvas");
     const c = cvs.getContext("2d");
@@ -368,11 +412,176 @@
     setupHiDpi(cvs, c, 290, 255);
     setupHiDpi(detCvs, dc, 270, 230);
 
+    function evaluateNewsTone(articles) {
+      if (!Array.isArray(articles) || !articles.length) {
+        return { adjFactor: 1.0, label: "Neutro (nessuna spinta news)", count: 0 };
+      }
+      const posWords = ["beat", "beats", "surge", "surges", "growth", "profit", "contract", "deal", "upgrade", "strong", "record", "expansion", "approval", "buyback"];
+      const negWords = ["miss", "misses", "drop", "drops", "fall", "falls", "lawsuit", "probe", "delay", "cut", "downgrade", "loss", "dilution", "warning", "weak"];
+      let pos = 0, neg = 0;
+      for (const a of articles.slice(0, 5)) {
+        const txt = String(a.title || "").toLowerCase();
+        if (posWords.some(w => txt.includes(w))) pos++;
+        if (negWords.some(w => txt.includes(w))) neg++;
+      }
+      // Aggiustamento contenuto e realistico: mai esagerato
+      if (neg > pos) {
+        return { adjFactor: 0.95, label: "Cauto su notizie recenti (-5%)", count: articles.length };
+      }
+      if (pos > neg) {
+        return { adjFactor: 1.03, label: "Notizie favorevoli moderate (+3%)", count: articles.length };
+      }
+      return { adjFactor: 1.0, label: "Equilibrato sulle notizie", count: articles.length };
+    }
+
+    async function fetchStockNews(tk, name) {
+      try {
+        const q = `${tk} ${name || ""}`.trim();
+        const r = await fetch(`/api/news?q=${encodeURIComponent(q)}&_t=${Date.now()}`);
+        if (!r.ok) return [];
+        const d = await r.json();
+        return Array.isArray(d?.news) ? d.news : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function buildForecasterAnalysis(st) {
+      const s = st.s;
+      const [valS, futS, pasS, salS, divS] = s;
+      const px = Number(st.p) || 0;
+      const isEur = (st.cur || "").toUpperCase() === "EUR";
+      const pxUsd = isEur ? px * EUR_USD : px;
+      const pxEur = isEur ? px : px / EUR_USD;
+
+      const newsList = newsCache[st.t] || [];
+      const newsEval = evaluateNewsTone(newsList);
+
+      const moatScore = Math.max(1, Math.min(10, Math.round((pasS * 0.45 + salS * 0.35 + futS * 0.2) * 1.65)));
+      const scorecard = Math.max(1, Math.min(10, Math.round((st._tot / 30) * 10)));
+
+      // Stima sobria e realistica su orizzonte 3-4 anni (DCF + Lynch + EVA) moderata dalle news
+      const growthFactor = 1 + (futS / 6) * 0.35 + (pasS / 6) * 0.15;
+      const rawBaseUsd = st.dcf > 0
+        ? (isEur ? st.dcf * EUR_USD : st.dcf) * (0.94 + (futS / 6) * 0.12)
+        : pxUsd * (0.90 + (valS / 6) * 0.25) * growthFactor;
+      const baseTargetUsd = rawBaseUsd * newsEval.adjFactor;
+      const bearTargetUsd = baseTargetUsd * 0.78;
+      const bullTargetUsd = baseTargetUsd * 1.20;
+
+      const baseTargetEur = baseTargetUsd / EUR_USD;
+      const upsidePct = pxUsd > 0 ? Number((((baseTargetUsd - pxUsd) / pxUsd) * 100).toFixed(1)) : 0;
+
+      const smax = Number(st.smax ?? 0);
+      const dmin = Number(st.dmin ?? 0);
+      const isValueTrap = valS >= 4 && (futS <= 2 || salS <= 2);
+      const isOverextended = smax < 6 && dmin > 55;
+
+      let verdict = "Equilibrata · Monitorare";
+      let verdictClass = "";
+      if (isValueTrap) {
+        verdict = "Attenzione Value Trap";
+        verdictClass = "trap";
+      } else if (isOverextended) {
+        verdict = "Filtro Anti-Rally (No FOMO)";
+        verdictClass = "warn";
+      } else if (newsEval.adjFactor < 1 && upsidePct < 15) {
+        verdict = "Prudenza per News Recenti";
+        verdictClass = "warn";
+      } else if (upsidePct >= 20 && moatScore >= 6) {
+        verdict = "Sottovalutata · Potenziale Realistico";
+        verdictClass = "";
+      } else if (upsidePct >= 8) {
+        verdict = "Moderatamente Sottostimata";
+        verdictClass = "";
+      } else {
+        verdict = "Prezzo Vicino al Fair Value";
+        verdictClass = "warn";
+      }
+
+      const limitUsd = Math.min(pxUsd * 0.95, baseTargetUsd * 0.80);
+      const limitEur = limitUsd / EUR_USD;
+      const peers = PEERS_BY_SECTOR[st.secClean] || "Rivali principali del comparto";
+      const moatText = moatScore >= 7
+        ? "Moat solido: vantaggio competitivo difendibile e margini protetti."
+        : "Moat moderato: valutare con attenzione pressione competitiva e ciclicità.";
+
+      return {
+        moatScore,
+        scorecard,
+        verdict,
+        verdictClass,
+        upsidePct,
+        newsLabel: newsEval.label,
+        newsList,
+        bearUsd: bearTargetUsd.toFixed(2),
+        baseUsd: baseTargetUsd.toFixed(2),
+        bullUsd: bullTargetUsd.toFixed(2),
+        baseEur: baseTargetEur.toFixed(2),
+        limitUsd: limitUsd.toFixed(2),
+        limitEur: limitEur.toFixed(2),
+        moatText,
+        peers,
+        buybackNote: divS === 0 && salS >= 4
+          ? "Nessuna cedola · focus su crescita interna/cassa."
+          : (divS >= 4 ? "Presenza dividendo / ritorno agli azionisti." : "Ritorno agli azionisti limitato.")
+      };
+    }
+
+    function renderForecasterBlock(st) {
+      const fc = buildForecasterAnalysis(st);
+      const el = document.getElementById("detForecaster");
+      if (!el) return;
+
+      const newsHtml = fc.newsList.length
+        ? `<div class="news-list">${fc.newsList.slice(0, 3).map(n => {
+            const dt = n.time ? new Date(n.time * 1000).toLocaleDateString("it-IT") : "";
+            const pub = [n.publisher, dt].filter(Boolean).join(" · ");
+            return `<a class="news-item" href="${n.link || "#"}" target="_blank" rel="noopener noreferrer">
+              <div class="news-t">${n.title}</div>
+              ${pub ? `<div class="news-m">${pub}</div>` : ""}
+            </a>`;
+          }).join("")}</div>`
+        : `<div class="fc-note">Nessuna notizia recente trovata al momento per questo ticker.</div>`;
+
+      el.innerHTML = `
+        <div class="fc-top">
+          <div class="fc-title">Stima Veritiera · 3–4 Anni</div>
+          <div class="fc-verdict ${fc.verdictClass}">${fc.verdict}</div>
+        </div>
+        <div class="fc-grid">
+          <div class="fc-cell">
+            <div class="fc-k">Moat / Scorecard</div>
+            <div class="fc-v">${fc.moatScore}/10 · ${fc.scorecard}/10</div>
+          </div>
+          <div class="fc-cell">
+            <div class="fc-k">Fair Value Base (3-4a)</div>
+            <div class="fc-v">$${fc.baseUsd} (${fc.upsidePct >= 0 ? "+" : ""}${fc.upsidePct}%)</div>
+          </div>
+          <div class="fc-cell">
+            <div class="fc-k">Bear / Bull ($ USD)</div>
+            <div class="fc-v">$${fc.bearUsd} / $${fc.bullUsd}</div>
+          </div>
+          <div class="fc-cell">
+            <div class="fc-k">Ordine Limite Stima</div>
+            <div class="fc-v">€${fc.limitEur} ($${fc.limitUsd})</div>
+          </div>
+        </div>
+        <div class="fc-note">
+          <b>Impatto Notizie:</b> ${fc.newsLabel}.<br/>
+          <b>Moat &amp; Cassa:</b> ${fc.moatText} ${fc.buybackNote}<br/>
+          <b>Concorrenti:</b> ${fc.peers}<br/>
+          <b>Operatività EUR:</b> su borse europee in euro valuta ordini limite dopo le 15:30 italiane all'apertura USA.
+        </div>
+        <div class="fc-title">Notizie Recenti Live</div>
+        ${newsHtml}
+      `;
+    }
+
     function hasActiveProfile() {
       return minScores.some(v => v > 0);
     }
 
-    // Calcola quanto l'azione s è vicina al profilo impostato dall'utente (0..100%)
     function computeProximity(stockScores, targetScores) {
       if (!targetScores.some(v => v > 0)) return 100;
       let weightedDiff = 0;
@@ -380,7 +589,6 @@
       for (let i = 0; i < 5; i++) {
         const t = targetScores[i];
         const x = stockScores[i];
-        // Peso maggiore agli assi su cui l'utente ha spostato il cursore
         const w = t > 0 ? 1.6 : 0.75;
         const diff = Math.abs(x - t);
         weightedDiff += w * diff;
@@ -667,7 +875,7 @@
         ctx.fillText(AXES[i], lx, ly);
         ctx.fillStyle = "#34d399";
         ctx.font = "700 10.5px -apple-system, sans-serif";
-        ctx.fillText(showMinPrefix ? `${scores[i]}/6` : `${scores[i]}/6`, lx, ly + 13);
+        ctx.fillText(`${scores[i]}/6`, lx, ly + 13);
 
         const vr = (rMax / 6) * scores[i];
         pts.push({ x: cx + vr * Math.cos(a), y: cy + vr * Math.sin(a) });
@@ -852,10 +1060,7 @@
       if (matches.length) {
         status.textContent = `${matches.length} risultati per "${raw}" · Auto-aggiornamento attivo`;
         if (autoOpenFirst) {
-          selectedStock = matches[0];
-          detailAxis = "VALORE";
-          updateBanner(selectedStock);
-          renderDetail();
+          await openStock(matches[0].t);
         }
       } else {
         updateBanner(null);
@@ -864,7 +1069,7 @@
       renderList();
     }
 
-    function openStock(tk) {
+    async function openStock(tk) {
       const st = allStocks.find(x => x.t === tk);
       if (!st) return;
       selectedStock = st;
@@ -872,18 +1077,26 @@
       updateBanner(st);
       renderDetail();
       renderList();
-      refreshSelectedLive();
+      await refreshSelectedLive();
     }
 
     async function refreshSelectedLive() {
       if (!selectedStock) return;
       const tk = selectedStock.t;
-      const item = await tryFetchYahooTicker(tk, selectedStock.n, selectedStock.secClean);
+      const [item, articles] = await Promise.all([
+        tryFetchYahooTicker(tk, selectedStock.n, selectedStock.secClean),
+        fetchStockNews(tk, selectedStock.n)
+      ]);
+      if (Array.isArray(articles)) {
+        newsCache[tk] = articles;
+      }
       if (item && selectedStock && selectedStock.t === tk) {
         const prevDcf = selectedStock.dcf || 0;
         const up = prevDcf > 0 && item.p > 0 ? Number((((prevDcf - item.p) / item.p) * 100).toFixed(1)) : 0;
         mergeStocks([{ ...item, dcf: prevDcf, up, s: selectedStock.s, chk: selectedStock.chk }], true);
         selectedStock = allStocks.find(x => x.t === tk) || selectedStock;
+      }
+      if (selectedStock && selectedStock.t === tk) {
         updateBanner(selectedStock);
         renderDetail();
         renderList();
@@ -929,16 +1142,21 @@
         })
       );
 
+      if (selectedStock) {
+        const latestNews = await fetchStockNews(selectedStock.t, selectedStock.n);
+        if (Array.isArray(latestNews)) newsCache[selectedStock.t] = latestNews;
+      }
+
       const valid = updates.filter(Boolean);
       if (valid.length) {
         mergeStocks(valid, true);
         if (selectedStock) {
           selectedStock = allStocks.find(x => x.t === selectedStock.t) || selectedStock;
           updateBanner(selectedStock);
-          renderDetail();
         }
         renderList();
       }
+      if (selectedStock) renderDetail();
 
       await syncJsonCatalog();
       pulseLive(false);
@@ -991,6 +1209,8 @@
           </div>
         </div>
       `).join("");
+
+      renderForecasterBlock(selectedStock);
     }
 
     function showMore() {
