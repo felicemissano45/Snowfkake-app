@@ -1,9 +1,9 @@
-name: Aggiorna Dati Azioni Giornalieri
+name: Aggiorna Dati Mercato Live
 
 on:
-  schedule:
-    - cron: '0 7,12,16,21 * * 1-5'
   workflow_dispatch:
+  schedule:
+    - cron: '0 8-22 * * 1-5'
 
 permissions:
   contents: write
@@ -11,21 +11,25 @@ permissions:
 jobs:
   update-stocks:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Scarica repository
         uses: actions/checkout@v4
+
       - name: Configura Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Installa librerie finanziarie
-        run: pip install yfinance pandas requests lxml html5lib
-      - name: Esegui analisi Snowflake e DCF
+
+      - name: Installa dipendenze
+        run: pip install --upgrade yfinance requests
+
+      - name: Aggiorna database USA ed Europa
         run: python aggiorna_dati.py
-      - name: Salva nuovo database azioni.json
+
+      - name: Salva e pubblica su Vercel
         run: |
-          git config user.name "SnowflakeBot"
-          git config user.email "bot@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/azioni.json
-          git commit -m "Aggiornamento automatico fondamentali" || exit 0
-          git push
+          git diff --staged --quiet || (git commit -m "Sync dati mercato USA/EU" && git push)
