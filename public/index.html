@@ -164,6 +164,7 @@
       background: rgba(17, 28, 51, 0.9); border: 1px solid rgba(148, 163, 184, 0.15); color: #94a3b8;
     }
     .b-tag.hi { color: #34d399; border-color: rgba(52, 211, 153, 0.35); }
+    .b-tag.fit { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); background: rgba(14, 116, 144, 0.22); }
 
     .detail-box {
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -253,7 +254,7 @@
         </div>
         <div class="drag-badge">Trascina i<br/>punti</div>
         <div class="score-box">
-          <div class="score-lbl">SOGLIA<br/>MINIMA</div>
+          <div class="score-lbl">PROFILO<br/>IMPOSTATO</div>
           <div class="score-num" id="totalScore">0<span>/30</span></div>
         </div>
       </div>
@@ -281,7 +282,7 @@
       </div>
 
       <div class="ctrl-row">
-        <span id="filterHint">Mostra azioni ≥ soglia impostata</span>
+        <span id="filterHint">Ordinamento per vicinanza ai tuoi cursori</span>
         <div style="display:flex;gap:6px">
           <button class="btn-mini" id="btnExact" onclick="toggleMode()">Match esatto</button>
           <button class="btn-mini" onclick="resetAll()">Azzera</button>
@@ -366,6 +367,28 @@
 
     setupHiDpi(cvs, c, 290, 255);
     setupHiDpi(detCvs, dc, 270, 230);
+
+    function hasActiveProfile() {
+      return minScores.some(v => v > 0);
+    }
+
+    // Calcola quanto l'azione s è vicina al profilo impostato dall'utente (0..100%)
+    function computeProximity(stockScores, targetScores) {
+      if (!targetScores.some(v => v > 0)) return 100;
+      let weightedDiff = 0;
+      let weightSum = 0;
+      for (let i = 0; i < 5; i++) {
+        const t = targetScores[i];
+        const x = stockScores[i];
+        // Peso maggiore agli assi su cui l'utente ha spostato il cursore
+        const w = t > 0 ? 1.6 : 0.75;
+        const diff = Math.abs(x - t);
+        weightedDiff += w * diff;
+        weightSum += w * 6;
+      }
+      const sim = Math.max(0, Math.min(100, (1 - weightedDiff / weightSum) * 100));
+      return Number(sim.toFixed(0));
+    }
 
     function pulseLive(active = true) {
       const dot = document.getElementById("liveDot");
@@ -562,9 +585,12 @@
 
       const tot = minScores[0] + minScores[1] + minScores[2] + minScores[3] + minScores[4];
       document.getElementById("totalScore").innerHTML = `${tot}<span>/30</span>`;
+      document.getElementById("filterHint").textContent = hasActiveProfile()
+        ? "Ordinate per vicinanza al tuo profilo"
+        : "Mostra azioni filtrabili per profilo";
 
       scheduleRadar();
-      scheduleList(fromDrag ? 140 : 45);
+      scheduleList(fromDrag ? 110 : 35);
     }
 
     function toggleMode() {
@@ -575,7 +601,7 @@
       b.textContent = exactMatch ? "Match esatto: ON" : "Match esatto";
       document.getElementById("filterHint").textContent = exactMatch
         ? "Mostra azioni con punteggio identico"
-        : "Mostra azioni ≥ soglia impostata";
+        : (hasActiveProfile() ? "Ordinate per vicinanza al tuo profilo" : "Mostra azioni ≥ soglia impostata");
       visibleLimit = 50;
       renderList();
     }
@@ -596,7 +622,7 @@
       const b = document.getElementById("btnExact");
       b.classList.remove("on");
       b.textContent = "Match esatto";
-      document.getElementById("filterHint").textContent = "Mostra azioni ≥ soglia impostata";
+      document.getElementById("filterHint").textContent = "Ordinamento per vicinanza ai tuoi cursori";
       update52Labels();
       renderSliders();
       document.getElementById("totalScore").innerHTML = `0<span>/30</span>`;
@@ -641,7 +667,7 @@
         ctx.fillText(AXES[i], lx, ly);
         ctx.fillStyle = "#34d399";
         ctx.font = "700 10.5px -apple-system, sans-serif";
-        ctx.fillText(showMinPrefix ? `≥ ${scores[i]}/6` : `${scores[i]}/6`, lx, ly + 13);
+        ctx.fillText(showMinPrefix ? `${scores[i]}/6` : `${scores[i]}/6`, lx, ly + 13);
 
         const vr = (rMax / 6) * scores[i];
         pts.push({ x: cx + vr * Math.cos(a), y: cy + vr * Math.sin(a) });
@@ -977,6 +1003,7 @@
       const sec = document.getElementById("fSector").value;
       const maxMin = parseInt(document.getElementById("rMaxMin").value, 10);
       const minMax = parseInt(document.getElementById("rMinMax").value, 10);
+      const profileActive = hasActiveProfile();
       const matches = [];
 
       for (let i = 0; i < allStocks.length; i++) {
@@ -984,14 +1011,23 @@
         const s = st.s;
         if (exactMatch) {
           if (s[0] !== minScores[0] || s[1] !== minScores[1] || s[2] !== minScores[2] || s[3] !== minScores[3] || s[4] !== minScores[4]) continue;
-        } else {
-          if (s[0] < minScores[0] || s[1] < minScores[1] || s[2] < minScores[2] || s[3] < minScores[3] || s[4] < minScores[4]) continue;
         }
         if (sec !== "ALL" && st.secClean !== sec) continue;
         if (maxMin < 300 && (st.dmin ?? 0) > maxMin) continue;
         if (minMax > 0 && (st.smax ?? 0) < minMax) continue;
         if (q && !st._hay.includes(q)) continue;
-        matches.push(st);
+
+        const fit = computeProximity(s, minScores);
+        matches.push({ ...st, _fit: fit });
+      }
+
+      if (profileActive) {
+        matches.sort((a, b) => {
+          if (b._fit !== a._fit) return b._fit - a._fit;
+          return b._tot - a._tot;
+        });
+      } else {
+        matches.sort((a, b) => b._tot - a._tot);
       }
 
       document.getElementById("resCount").textContent = `${matches.length} titoli`;
@@ -1012,6 +1048,7 @@
               <div>
                 <div><span class="sc-tk">${st.t}</span> · <span class="sc-name">${st.n}</span></div>
                 <div class="sc-badges">
+                  ${profileActive ? `<span class="b-tag fit">Vicinanza ${st._fit}%</span>` : ""}
                   <span class="b-tag hi">Snowflake ${st._tot}/30</span>
                   <span class="b-tag">${st.secClean}</span>
                   <span class="b-tag">V:${s[0]} F:${s[1]} P:${s[2]} S:${s[3]} D:${s[4]}</span>
