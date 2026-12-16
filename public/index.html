@@ -165,7 +165,6 @@
   </div>
 
   <div id="resultsList"></div>
-
   <script>
     const AXES = ["Valore", "Futuro", "Passato", "Salute", "Dividendo"];
     let allStocks = [];
@@ -410,4 +409,33 @@
             <span class="tag">Max 52w: -${st.smax}%</span>
             <span class="tag">${st.m} · ${st.c}</span>
           </div>
-          <div cl
+          <div class="links" onclick="event.stopPropagation()">
+            <a href="https://www.tradingview.com/chart/?symbol=${st.t.replace('.MI','')}" target="_blank">TradingView</a>
+            <a href="https://finviz.com/quote.ashx?t=${st.t}" target="_blank">Finviz</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    ["searchInput", "fMercato", "fCap", "fDcfOnly", "rMin", "rMax", "fSort"].forEach(id => {
+      document.getElementById(id).addEventListener("input", applyFilters);
+    });
+
+    async function init() {
+      buildSliders();
+      updateHeader();
+      drawRadar();
+      try {
+        const res = await fetch("/azioni.json?v=" + Date.now());
+        const data = await res.json();
+        allStocks = data.azioni || [];
+        document.getElementById("statusTxt").textContent = `Aggiornato: ${data.aggiornato} (${data.totale} titoli)`;
+        applyFilters();
+      } catch (e) {
+        document.getElementById("statusTxt").textContent = "In attesa del primo aggiornamento dati...";
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
