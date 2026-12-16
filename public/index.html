@@ -3,439 +3,390 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1120" />
-  <link rel="manifest" href="/manifest.json" />
-  <title>SnowflakeLab Screener</title>
+  <meta name="theme-color" content="#070d19" />
+  <title>SnowflakeLab — Analisi Snowflake</title>
   <style>
-    :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card2: #1a2333;
-      --border: #263248;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #0ea5e9;
-      --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.14);
-      --red: #f43f5e;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px 14px 80px; max-width: 540px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; }
-    .brand-icon { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #38bdf8, #10b981); display: grid; place-items: center; color: #052e16; font-weight: 900; }
-    .badge { font-size: 0.68rem; padding: 3px 8px; border-radius: 999px; background: rgba(14,165,233,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); font-weight: 700; }
-    .sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
-    .search-box { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; color: var(--text); font-size: 0.92rem; margin-bottom: 12px; outline: none; }
-    .search-box:focus { border-color: var(--accent); }
-    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
-    .pills::-webkit-scrollbar { display: none; }
-    .pill { white-space: nowrap; background: var(--card2); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-    .pill.active { background: var(--accent); color: #031525; border-color: var(--accent); font-weight: 800; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
-    .top-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .score-big { font-size: 1.9rem; font-weight: 800; color: var(--green); line-height: 1; }
-    .score-big span { font-size: 1rem; color: var(--muted); font-weight: 600; }
-    canvas { display: block; margin: 0 auto; touch-action: none; }
-    .sliders { display: grid; gap: 10px; margin-top: 12px; }
-    .sl-row { display: grid; grid-template-columns: 78px 1fr 34px; align-items: center; gap: 10px; font-size: 0.82rem; }
-    .sl-row input[type=range] { width: 100%; accent-color: #38bdf8; height: 6px; }
-    .sl-val { text-align: right; color: var(--green); font-weight: 700; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    select { width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px; font-size: 0.8rem; }
-    .range-block { margin-top: 10px; }
-    .range-head { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .range-head b { color: #38bdf8; }
-    .chk-line { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.82rem; color: var(--text); }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; margin: 12px 0; scrollbar-width: none; }
-    .tab { padding: 6px 12px; border-radius: 8px; background: var(--card2); color: var(--muted); font-size: 0.78rem; font-weight: 700; border: 1px solid var(--border); cursor: pointer; white-space: nowrap; }
-    .tab.active { background: var(--green-bg); color: var(--green); border-color: var(--green); }
-    .chk-item { display: flex; gap: 10px; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 8px; align-items: flex-start; }
-    .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; font-weight: 900; flex-shrink: 0; margin-top: 1px; }
-    .dot.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
-    .dot.no { background: rgba(244,63,94,0.14); color: var(--red); border: 1px solid var(--red); }
-    .stock-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 10px; cursor: pointer; }
-    .stock-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .st-top { display: flex; justify-content: space-between; align-items: center; }
-    .st-tk { font-weight: 800; font-size: 1rem; color: #38bdf8; }
-    .st-pr { font-weight: 800; font-size: 0.95rem; }
-    .st-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.73rem; }
-    .tag { background: var(--card2); padding: 3px 8px; border-radius: 6px; color: var(--muted); border: 1px solid var(--border); }
-    .tag.up { color: var(--green); border-color: rgba(16,185,129,0.4); }
-    .links { display: flex; gap: 8px; margin-top: 10px; }
-    .links a { flex: 1; text-align: center; text-decoration: none; background: var(--card2); color: var(--text); font-size: 0.76rem; font-weight: 700; padding: 7px; border-radius: 8px; border: 1px solid var(--border); }
+    body { background: #070d19; color: #e2e8f0; padding: 14px 12px 60px; max-width: 520px; margin: 0 auto; }
+    .shell { background: #0b1324; border: 1px solid #1e293b; border-radius: 22px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
+    .top-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .star-box { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #06b6d4, #10b981); display: grid; place-items: center; color: #042f2e; font-size: 1.15rem; font-weight: 900; }
+    .brand-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
+    .brand-title span { color: #22d3ee; }
+    .pill-inter { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; padding: 4px 8px; border-radius: 7px; background: rgba(14,165,233,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.28); }
+    .stock-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px; scrollbar-width: none; }
+    .stock-pills::-webkit-scrollbar { display: none; }
+    .s-pill { flex: 0 0 auto; padding: 10px 15px; border-radius: 12px; background: #111c33; border: 1px solid #1e293b; color: #cbd5e1; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .s-pill.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; box-shadow: 0 6px 18px rgba(2,132,199,0.35); }
+    .panel { background: #0d172a; border: 1px solid #1b2842; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+    .sf-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .sf-h1 { font-size: 1.45rem; font-weight: 800; line-height: 1.15; color: #f8fafc; }
+    .sf-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.35; }
+    .drag-badge { background: #132038; border: 1px solid #243656; color: #94a3b8; font-size: 0.72rem; font-weight: 700; padding: 6px 10px; border-radius: 10px; text-align: center; line-height: 1.25; }
+    .score-box { text-align: right; }
+    .score-lbl { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; color: #64748b; }
+    .score-num { font-size: 2rem; font-weight: 900; color: #10b981; line-height: 1.05; }
+    .score-num span { font-size: 1.05rem; color: #64748b; font-weight: 700; }
+    canvas { display: block; margin: 4px auto 10px; touch-action: none; }
+    .slider-list { display: grid; gap: 12px; margin-top: 6px; }
+    .sl-item { display: grid; grid-template-columns: 78px 1fr 38px; align-items: center; gap: 10px; }
+    .sl-name { font-size: 0.9rem; font-weight: 600; color: #cbd5e1; }
+    .sl-name.bold { font-weight: 800; color: #f8fafc; }
+    .sl-track { position: relative; height: 22px; display: flex; align-items: center; }
+    .sl-track input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #1e293b; outline: none; }
+    .sl-track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 3px solid #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.6); cursor: pointer; }
+    .sl-score { text-align: right; font-size: 0.92rem; font-weight: 800; color: #10b981; }
+    .mode-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .mode-btn { background: #111c33; border: 1px solid #243656; color: #cbd5e1; font-size: 0.76rem; font-weight: 700; padding: 7px 11px; border-radius: 10px; cursor: pointer; }
+    .mode-btn.on { background: rgba(16,185,129,0.15); border-color: #10b981; color: #34d399; }
+    .search-mini { flex: 1; min-width: 140px; background: #09101d; border: 1px solid #1e293b; border-radius: 10px; padding: 7px 10px; color: #f8fafc; font-size: 0.8rem; outline: none; }
+    .crit-desc { background: #0a1220; border: 1px solid #18253c; border-radius: 14px; padding: 12px 14px; font-size: 0.86rem; color: #94a3b8; line-height: 1.45; margin-bottom: 12px; }
+    .crit-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    .crit-tabs::-webkit-scrollbar { display: none; }
+    .c-tab { padding: 6px 11px; border-radius: 9px; background: #111c33; border: 1px solid #1e293b; color: #94a3b8; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .c-tab.active { background: rgba(16,185,129,0.16); border-color: #10b981; color: #10b981; }
+    .check-card { display: flex; align-items: flex-start; gap: 12px; background: #0d182b; border: 1px solid #1b2a46; border-radius: 14px; padding: 13px; margin-bottom: 9px; }
+    .chk-circle { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 0.82rem; font-weight: 900; margin-top: 1px; }
+    .chk-circle.yes { background: rgba(16,185,129,0.16); color: #10b981; border: 1px solid rgba(16,185,129,0.45); }
+    .chk-circle.no { background: rgba(100,116,139,0.14); color: #64748b; border: 1px solid #334155; }
+    .chk-title { font-size: 0.92rem; font-weight: 800; color: #f1f5f9; }
+    .chk-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 3px; line-height: 1.35; }
+    .foot-info { text-align: center; font-size: 0.74rem; color: #64748b; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <div class="brand"><div class="brand-icon">★</div> SnowflakeLab <span class="badge">LIVE</span></div>
-      <div class="sub" id="statusTxt">Caricamento database...</div>
+  <div class="shell">
+    <div class="top-brand">
+      <div class="star-box">★</div>
+      <div class="brand-title">Snowflake<span>Lab</span></div>
+      <div class="pill-inter">INTERATTIVO</div>
     </div>
-    <div style="text-align:right">
-      <div style="font-weight:800;color:#38bdf8;font-size:1.1rem" id="countTxt">0</div>
-      <div class="sub">trovate</div>
-    </div>
-  </header>
 
-  <input type="text" id="searchInput" class="search-box" placeholder="Cerca ticker o azienda (es. DECK, ENEL, NU, ASML)..." />
+    <div class="stock-pills" id="pillsRow"></div>
 
-  <div class="pills" id="quickPills"></div>
-
-  <div class="card">
-    <div class="top-row">
-      <div>
-        <div style="font-weight:800;font-size:1.05rem" id="selTitle">Soglia Minima Snowflake</div>
-        <div class="sub" id="selSub">Trascina i 5 vertici o i cursori per filtrare</div>
+    <div class="panel">
+      <div class="sf-head">
+        <div>
+          <div class="sf-h1">Analisi<br/>Snowflake</div>
+          <div class="sf-sub">Clicca o trascina i 5 vertici per<br/>modellare il titolo</div>
+        </div>
+        <div class="drag-badge">Trascina i<br/>punti</div>
+        <div class="score-box">
+          <div class="score-lbl">PUNTEGGIO<br/>TOTALE</div>
+          <div class="score-num" id="totalScore">21<span>/30</span></div>
+        </div>
       </div>
-      <div style="text-align:right">
-        <div class="sub" style="font-size:0.65rem">PUNTEGGIO</div>
-        <div class="score-big" id="totScore">10<span>/30</span></div>
-      </div>
+
+      <canvas id="sfCanvas" width="290" height="260"></canvas>
+
+      <div class="slider-list" id="slidersWrap"></div>
     </div>
 
-    <canvas id="radar" width="300" height="270"></canvas>
+    <div class="panel">
+      <div class="mode-bar">
+        <button class="mode-btn on" id="btnFilterMode" onclick="toggleMode()">Filtra per Snowflake</button>
+        <input type="text" id="qSearch" class="search-mini" placeholder="Cerca ticker (es. NVDA, ENEL)..." oninput="renderList()" />
+      </div>
 
-    <div class="sliders" id="slidersBox"></div>
-    <div style="text-align:right;margin-top:8px">
-      <button onclick="resetFilters()" style="background:none;border:none;color:#38bdf8;font-size:0.78rem;font-weight:700;cursor:pointer">Reset filtri</button>
+      <div class="crit-desc" id="critDesc">
+        Misura il prezzo corrente rispetto al valore intrinseco (DCF) e ai multipli P/E e P/B del settore.
+      </div>
+
+      <div class="crit-tabs" id="critTabs"></div>
+      <div id="checksWrap"></div>
+      <div class="foot-info" id="dbInfo">Caricamento dati...</div>
     </div>
   </div>
-
-  <div class="card" id="detailCard" style="display:none">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <div style="font-weight:800;font-size:1rem" id="detName">-</div>
-        <div class="sub" id="detMetrics">-</div>
-      </div>
-      <button onclick="clearSelected()" style="background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:8px;font-size:0.75rem">Chiudi</button>
-    </div>
-    <div class="tabs" id="axisTabs"></div>
-    <div id="checklistBox"></div>
-  </div>
-
-  <div class="card">
-    <div class="grid-2">
-      <div>
-        <div class="sub" style="margin-bottom:4px">Mercato</div>
-        <select id="fMercato">
-          <option value="ALL">Tutti (USA + Europa)</option>
-          <option value="USA">Solo USA</option>
-          <option value="Europa">Solo Europa</option>
-        </select>
-      </div>
-      <div>
-        <div class="sub" style="margin-bottom:4px">Ordina per</div>
-        <select id="fSort">
-          <option value="tot">Punteggio Snowflake</option>
-          <option value="up">Più sottovalutate (DCF)</option>
-          <option value="dmin">Vicine ai minimi 52 sett.</option>
-          <option value="smax">Più scontate dai massimi</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="sub" style="margin-bottom:4px">Capitalizzazione</div>
-        <select id="fCap">
-          <option value="ALL">Tutte (Small/Mid/Large)</option>
-          <option value="Large">Large Cap (&gt;10B)</option>
-          <option value="Mid">Mid Cap (2B–10B)</option>
-          <option value="Small">Small Cap (&lt;2B)</option>
-        </select>
-      </div>
-      <div style="display:flex;align-items:flex-end">
-        <label class="chk-line" style="margin:0 0 8px">
-          <input type="checkbox" id="fDcfOnly" />
-          <span>Solo DCF &gt; Prezzo</span>
-        </label>
-      </div>
-    </div>
-
-    <div class="range-block">
-      <div class="range-head"><span>Max distanza dal Minimo 52 sett.</span><b id="lblMin">Qualsiasi</b></div>
-      <input type="range" id="rMin" min="5" max="250" value="250" style="width:100%;accent-color:#38bdf8" />
-    </div>
-
-    <div class="range-block">
-      <div class="range-head"><span>Sconto minimo dal Massimo 52 sett.</span><b id="lblMax">0% (Tutti)</b></div>
-      <input type="range" id="rMax" min="0" max="75" value="0" style="width:100%;accent-color:#38bdf8" />
-    </div>
-  </div>
-
-  <div id="resultsList"></div>
   <script>
-    const AXES = ["Valore", "Futuro", "Passato", "Salute", "Dividendo"];
-    let allStocks = [];
-    let minScores = [2, 2, 2, 2, 0];
-    let selectedStock = null;
-    let activeTab = "Valore";
-    let draggingIdx = -1;
+    const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
+    const DESC = {
+      VALORE: "Misura il prezzo corrente rispetto al valore intrinseco (DCF) e ai multipli P/E e P/B del settore.",
+      FUTURO: "Valuta la crescita attesa di ricavi e utili e la generazione di cassa futura.",
+      PASSATO: "Analizza la redditività storica (ROE, ROA) e la tenuta dei margini operativi e netti.",
+      SALUTE: "Verifica liquidità a breve, solidità patrimoniale e livello di indebitamento.",
+      DIVIDENDO: "Controlla rendimento cedolare, sostenibilità del payout e copertura tramite Free Cash Flow."
+    };
 
-    const canvas = document.getElementById("radar");
-    const ctx = canvas.getContext("2d");
+    const DEMO_STOCKS = [
+      {
+        t: "NVDA", n: "NVIDIA Corp", p: 135.0, cur: "USD", dcf: 148.0,
+        s: [4, 5, 5, 6, 1],
+        chk: {
+          Valore: [
+            ["Sotto il Fair Value (>20%)", "Il prezzo attuale offre un margine di sicurezza significativo.", false],
+            ["Sotto il Fair Value (Modesto)", "Prezzo inferiore al valore intrinseco calcolato via DCF.", true],
+            ["Rapporto P/E inferiore al mercato", "Multiplo prezzi/utili più conveniente rispetto alla media.", true],
+            ["Rapporto P/E inferiore ai peer", "Valutazione relativa migliore dei concorrenti diretti.", true],
+            ["PEG Ratio attrattivo (< 1.5x)", "Prezzo equilibrato rispetto alla crescita attesa degli utili.", true],
+            ["Multiplo P/B contenuto", "Rapporto prezzo/patrimonio netto sotto la soglia.", false]
+          ]
+        }
+      },
+      {
+        t: "LVMH", n: "LVMH Moet Hennessy", p: 615.0, cur: "EUR", dcf: 670.0,
+        s: [4, 4, 5, 5, 3],
+        chk: {}
+      },
+      {
+        t: "ENEL.MI", n: "Enel SpA", p: 6.9, cur: "EUR", dcf: 7.5,
+        s: [5, 3, 4, 3, 5],
+        chk: {}
+      }
+    ];
+
+    let stocks = DEMO_STOCKS;
+    let currentIdx = 0;
+    let activeAxis = "VALORE";
+    let filterMode = false;
+    let dragging = -1;
+
+    const cvs = document.getElementById("sfCanvas");
+    const c = cvs.getContext("2d");
+
+    function getActiveScores() {
+      return stocks[currentIdx] ? stocks[currentIdx].s : [3, 3, 3, 3, 3];
+    }
+
+    function buildTabs() {
+      document.getElementById("critTabs").innerHTML = AXES.map(ax => `
+        <div class="c-tab ${activeAxis === ax ? 'active' : ''}" onclick="selectAxis('${ax}')">${ax}</div>
+      `).join("");
+    }
+
+    function selectAxis(ax) {
+      activeAxis = ax;
+      document.getElementById("critDesc").textContent = DESC[ax];
+      buildTabs();
+      renderChecks();
+    }
 
     function buildSliders() {
-      const box = document.getElementById("slidersBox");
-      box.innerHTML = AXES.map((ax, i) => `
-        <div class="sl-row">
-          <span>${ax}</span>
-          <input type="range" min="0" max="6" value="${minScores[i]}" oninput="setAxis(${i}, this.value)" />
-          <span class="sl-val" id="sv_${i}">${minScores[i]}/6</span>
-        </div>
-      `).join("");
+      const sc = getActiveScores();
+      document.getElementById("slidersWrap").innerHTML = AXES.map((ax, i) => {
+        const label = ax.charAt(0) + ax.slice(1).toLowerCase();
+        const isBold = ax === "FUTURO" ? "bold" : "";
+        return `
+          <div class="sl-item">
+            <span class="sl-name ${isBold}">${label}</span>
+            <div class="sl-track">
+              <input type="range" min="0" max="6" value="${sc[i]}" oninput="updateScore(${i}, this.value)" />
+            </div>
+            <span class="sl-score" id="sc_${i}">${sc[i]}/6</span>
+          </div>
+        `;
+      }).join("");
     }
 
-    function setAxis(i, val) {
-      selectedStock = null;
-      document.getElementById("detailCard").style.display = "none";
-      minScores[i] = parseInt(val, 10);
-      document.getElementById(`sv_${i}`).textContent = `${minScores[i]}/6`;
-      updateHeader();
-      drawRadar();
-      applyFilters();
+    function updateScore(i, v) {
+      if (!stocks[currentIdx]) return;
+      stocks[currentIdx].s[i] = parseInt(v, 10);
+      document.getElementById(`sc_${i}`).textContent = `${stocks[currentIdx].s[i]}/6`;
+      updateTotal();
+      drawSF();
+      if (filterMode) renderList();
     }
 
-    function resetFilters() {
-      minScores = [2, 2, 2, 2, 0];
-      selectedStock = null;
-      document.getElementById("detailCard").style.display = "none";
-      document.getElementById("searchInput").value = "";
-      document.getElementById("fMercato").value = "ALL";
-      document.getElementById("fCap").value = "ALL";
-      document.getElementById("fDcfOnly").checked = false;
-      document.getElementById("rMin").value = 250;
-      document.getElementById("rMax").value = 0;
-      buildSliders();
-      updateHeader();
-      drawRadar();
-      applyFilters();
+    function updateTotal() {
+      const sc = getActiveScores();
+      const tot = sc.reduce((a, b) => a + b, 0);
+      document.getElementById("totalScore").innerHTML = `${tot}<span>/30</span>`;
     }
 
-    function updateHeader() {
-      const arr = selectedStock ? selectedStock.s : minScores;
-      const tot = arr.reduce((a, b) => a + b, 0);
-      document.getElementById("totScore").innerHTML = `${tot}<span>/30</span>`;
-      document.getElementById("selTitle").textContent = selectedStock ? `${selectedStock.t} · ${selectedStock.n}` : "Soglia Minima Snowflake";
-      document.getElementById("selSub").textContent = selectedStock ? `Prezzo: ${selectedStock.p} ${selectedStock.cur} · DCF: ${selectedStock.dcf || 'N/D'}` : "Trascina i 5 vertici o i cursori per filtrare";
-      arr.forEach((v, i) => {
-        const el = document.getElementById(`sv_${i}`);
-        if (el) el.textContent = `${v}/6`;
-        const inp = document.querySelectorAll("#slidersBox input")[i];
-        if (inp) inp.value = v;
-      });
-    }
+    function drawSF() {
+      const w = cvs.width, h = cvs.height;
+      const cx = w / 2, cy = h / 2 + 4, rMax = 78;
+      c.clearRect(0, 0, w, h);
 
-    function drawRadar() {
-      const w = canvas.width, h = canvas.height;
-      const cx = w / 2, cy = h / 2 + 6, maxR = 88;
-      ctx.clearRect(0, 0, w, h);
-
-      for (let ring = 1; ring <= 6; ring++) {
-        const r = (maxR / 6) * ring;
-        ctx.beginPath();
+      for (let ring = 1; ring <= 5; ring++) {
+        const rr = (rMax / 5) * ring;
+        c.beginPath();
         for (let i = 0; i < 5; i++) {
-          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-          const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang);
-          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+          const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
+          i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
         }
-        ctx.closePath();
-        ctx.strokeStyle = "rgba(148,163,184,0.16)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
+        c.closePath();
+        c.strokeStyle = "rgba(148,163,184,0.16)";
+        c.lineWidth = 1;
+        c.stroke();
       }
 
+      const sc = getActiveScores();
       const pts = [];
-      const arr = selectedStock ? selectedStock.s : minScores;
       for (let i = 0; i < 5; i++) {
-        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-        const x2 = cx + maxR * Math.cos(ang), y2 = cy + maxR * Math.sin(ang);
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x2, y2);
-        ctx.strokeStyle = "rgba(148,163,184,0.2)"; ctx.stroke();
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        c.beginPath();
+        c.moveTo(cx, cy);
+        c.lineTo(cx + rMax * Math.cos(a), cy + rMax * Math.sin(a));
+        c.strokeStyle = "rgba(148,163,184,0.22)";
+        c.stroke();
 
-        const lx = cx + (maxR + 28) * Math.cos(ang), ly = cy + (maxR + 20) * Math.sin(ang);
-        ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(AXES[i].toUpperCase(), lx, ly);
-        ctx.fillStyle = "#10b981"; ctx.font = "bold 10px sans-serif";
-        ctx.fillText(`${arr[i]}/6`, lx, ly + 13);
+        const lx = cx + (rMax + 34) * Math.cos(a);
+        const ly = cy + (rMax + 24) * Math.sin(a);
+        c.fillStyle = "#e2e8f0";
+        c.font = "800 10px sans-serif";
+        c.textAlign = "center";
+        c.fillText(AXES[i], lx, ly);
+        c.fillStyle = "#94a3b8";
+        c.font = "700 10px sans-serif";
+        c.fillText(`${sc[i]}/6`, lx, ly + 13);
 
-        const vr = (maxR / 6) * arr[i];
-        pts.push({ x: cx + vr * Math.cos(ang), y: cy + vr * Math.sin(ang), ang });
+        const vr = (rMax / 6) * sc[i];
+        pts.push({ x: cx + vr * Math.cos(a), y: cy + vr * Math.sin(a) });
       }
 
-      ctx.beginPath();
-      pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-      ctx.closePath();
-      ctx.fillStyle = selectedStock ? "rgba(16,185,129,0.28)" : "rgba(14,165,233,0.25)";
-      ctx.fill();
-      ctx.strokeStyle = selectedStock ? "#10b981" : "#38bdf8";
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
+      c.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const p0 = pts[(i + 4) % 5];
+        const p1 = pts[i];
+        const p2 = pts[(i + 1) % 5];
+        const mx1 = (p0.x + p1.x) / 2, my1 = (p0.y + p1.y) / 2;
+        const mx2 = (p1.x + p2.x) / 2, my2 = (p1.y + p2.y) / 2;
+        if (i === 0) c.moveTo(mx1, my1);
+        c.quadraticCurveTo(p1.x, p1.y, mx2, my2);
+      }
+      c.closePath();
+      const grad = c.createRadialGradient(cx, cy, 8, cx, cy, rMax);
+      grad.addColorStop(0, "rgba(16, 185, 129, 0.55)");
+      grad.addColorStop(1, "rgba(16, 185, 129, 0.16)");
+      c.fillStyle = grad;
+      c.fill();
+      c.strokeStyle = "#10b981";
+      c.lineWidth = 3;
+      c.stroke();
 
-      pts.forEach(p => {
-        ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff"; ctx.fill();
-        ctx.strokeStyle = selectedStock ? "#10b981" : "#0ea5e9";
-        ctx.lineWidth = 2.5; ctx.stroke();
+      pts.forEach((p, idx) => {
+        c.beginPath();
+        c.arc(p.x, p.y, idx === 1 ? 8.5 : 6, 0, Math.PI * 2);
+        c.fillStyle = "#ffffff";
+        c.fill();
+        c.strokeStyle = idx === 1 ? "#34d399" : "#10b981";
+        c.lineWidth = idx === 1 ? 3.5 : 2.5;
+        c.stroke();
       });
     }
 
-    function handlePointer(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      const x = clientX - rect.left, y = clientY - rect.top;
-      const cx = canvas.width / 2, cy = canvas.height / 2 + 6, maxR = 88;
-
-      if (e.type === "pointerdown" || e.type === "touchstart") {
-        let best = -1, minD = 32;
-        for (let i = 0; i < 5; i++) {
-          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-          const vr = (maxR / 6) * (selectedStock ? selectedStock.s[i] : minScores[i]);
-          const px = cx + vr * Math.cos(ang), py = cy + vr * Math.sin(ang);
-          const d = Math.hypot(x - px, y - py);
-          if (d < minD) { minD = d; best = i; }
-        }
-        draggingIdx = best;
-      } else if ((e.type === "pointermove" || e.type === "touchmove") && draggingIdx >= 0) {
-        const ang = -Math.PI / 2 + (draggingIdx * 2 * Math.PI) / 5;
-        const proj = (x - cx) * Math.cos(ang) + (y - cy) * Math.sin(ang);
-        const val = Math.max(0, Math.min(6, Math.round((proj / maxR) * 6)));
-        setAxis(draggingIdx, val);
-      } else {
-        draggingIdx = -1;
+    function onDown(e) {
+      const r = cvs.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 78;
+      const sc = getActiveScores();
+      let best = -1, minD = 32;
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        const vr = (rMax / 6) * sc[i];
+        const d = Math.hypot(x - (cx + vr * Math.cos(a)), y - (cy + vr * Math.sin(a)));
+        if (d < minD) { minD = d; best = i; }
       }
+      dragging = best;
     }
 
-    canvas.addEventListener("pointerdown", handlePointer);
-    canvas.addEventListener("pointermove", handlePointer);
-    window.addEventListener("pointerup", () => draggingIdx = -1);
-
-    function selectStock(tk) {
-      selectedStock = allStocks.find(s => s.t === tk) || null;
-      if (!selectedStock) return;
-      updateHeader();
-      drawRadar();
-      renderDetail();
-      applyFilters();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function onMove(e) {
+      if (dragging < 0) return;
+      const r = cvs.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      const cx = cvs.width / 2, cy = cvs.height / 2 + 4, rMax = 78;
+      const a = -Math.PI / 2 + (dragging * 2 * Math.PI) / 5;
+      const proj = (x - cx) * Math.cos(a) + (y - cy) * Math.sin(a);
+      const val = Math.max(0, Math.min(6, Math.round((proj / rMax) * 6)));
+      updateScore(dragging, val);
     }
 
-    function clearSelected() {
-      selectedStock = null;
-      document.getElementById("detailCard").style.display = "none";
-      updateHeader();
-      drawRadar();
-      applyFilters();
-    }
+    cvs.addEventListener("pointerdown", onDown);
+    cvs.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", () => dragging = -1);
 
-    function renderDetail() {
-      if (!selectedStock) return;
-      const card = document.getElementById("detailCard");
-      card.style.display = "block";
-      document.getElementById("detName").textContent = `${selectedStock.t} — ${selectedStock.n}`;
-      document.getElementById("detMetrics").textContent = `P/E: ${selectedStock.pe ?? 'N/D'} · ROE: ${selectedStock.roe}% · Debt/Eq: ${selectedStock.de}%`;
-      document.getElementById("axisTabs").innerHTML = AXES.map(ax => `
-        <div class="tab ${activeTab === ax ? 'active' : ''}" onclick="setTab('${ax}')">${ax}</div>
-      `).join("");
-      const items = (selectedStock.chk && selectedStock.chk[activeTab]) || [];
-      document.getElementById("checklistBox").innerHTML = items.map(([title, desc, ok]) => `
-        <div class="chk-item">
-          <div class="dot ${ok ? 'ok' : 'no'}">${ok ? '✓' : '✕'}</div>
+    function renderChecks() {
+      const st = stocks[currentIdx];
+      const cap = ax => {
+        const k = ax.charAt(0) + ax.slice(1).toLowerCase();
+        return (st && st.chk && st.chk[k]) || [];
+      };
+      const raw = cap(activeAxis);
+      const idxMap = { VALORE: 0, FUTURO: 1, PASSATO: 2, SALUTE: 3, DIVIDENDO: 4 };
+      const scoreVal = (st && st.s) ? st.s[idxMap[activeAxis]] : 3;
+
+      const items = raw.length ? raw : Array.from({ length: 6 }, (_, k) => [
+        `${activeAxis.charAt(0) + activeAxis.slice(1).toLowerCase()} criterio #${k + 1}`,
+        `Valutazione fondamentale su ${st ? st.t : 'titolo'} (Prezzo ${st ? st.p : '-'} ${st ? st.cur : ''})`,
+        k < scoreVal
+      ]);
+
+      document.getElementById("checksWrap").innerHTML = items.map(([t, s, ok]) => `
+        <div class="check-card">
+          <div class="chk-circle ${ok ? 'yes' : 'no'}">${ok ? '✓' : '·'}</div>
           <div>
-            <div style="font-weight:700;font-size:0.85rem">${title}</div>
-            <div class="sub">${desc}</div>
+            <div class="chk-title">${t}</div>
+            <div class="chk-sub">${s}</div>
           </div>
         </div>
       `).join("");
     }
 
-    function setTab(ax) {
-      activeTab = ax;
-      renderDetail();
+    function toggleMode() {
+      filterMode = !filterMode;
+      const b = document.getElementById("btnFilterMode");
+      b.classList.toggle("on", filterMode);
+      b.textContent = filterMode ? "Filtro Attivo" : "Filtra per Snowflake";
+      renderList();
     }
 
-    function applyFilters() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const merc = document.getElementById("fMercato").value;
-      const cap = document.getElementById("fCap").value;
-      const dcfOnly = document.getElementById("fDcfOnly").checked;
-      const maxDmin = parseInt(document.getElementById("rMin").value, 10);
-      const minSmax = parseInt(document.getElementById("rMax").value, 10);
-      const sortBy = document.getElementById("fSort").value;
-
-      document.getElementById("lblMin").textContent = maxDmin >= 250 ? "Qualsiasi" : `+${maxDmin}%`;
-      document.getElementById("lblMax").textContent = minSmax === 0 ? "0% (Tutti)" : `-${minSmax}%`;
-
-      let filtered = allStocks.filter(st => {
-        if (q && !st.t.toLowerCase().includes(q) && !st.n.toLowerCase().includes(q)) return false;
-        if (merc !== "ALL" && st.m !== merc) return false;
-        if (cap !== "ALL" && st.c !== cap) return false;
-        if (dcfOnly && !(st.dcf > st.p)) return false;
-        if (maxDmin < 250 && st.dmin > maxDmin) return false;
-        if (minSmax > 0 && st.smax < minSmax) return false;
-        if (!selectedStock) {
+    function renderList() {
+      const q = document.getElementById("qSearch").value.trim().toLowerCase();
+      const baseSc = getActiveScores();
+      let list = stocks.filter(s => {
+        if (q && !s.t.toLowerCase().includes(q) && !s.n.toLowerCase().includes(q)) return false;
+        if (filterMode) {
           for (let i = 0; i < 5; i++) {
-            if (st.s[i] < minScores[i]) return false;
+            if ((s.s[i] || 0) < baseSc[i]) return false;
           }
         }
         return true;
       });
+      if (!list.length) list = stocks;
 
-      filtered.sort((a, b) => {
-        if (sortBy === "up") return b.up - a.up;
-        if (sortBy === "dmin") return a.dmin - b.dmin;
-        if (sortBy === "smax") return b.smax - a.smax;
-        return b.tot - a.tot || b.up - a.up;
-      });
-
-      document.getElementById("countTxt").textContent = filtered.length;
-
-      document.getElementById("quickPills").innerHTML = filtered.slice(0, 12).map(st => `
-        <div class="pill ${selectedStock && selectedStock.t === st.t ? 'active' : ''}" onclick="selectStock('${st.t}')">${st.t} (${st.tot}/30)</div>
-      `).join("");
-
-      document.getElementById("resultsList").innerHTML = filtered.slice(0, 60).map(st => `
-        <div class="stock-card ${selectedStock && selectedStock.t === st.t ? 'selected' : ''}" onclick="selectStock('${st.t}')">
-          <div class="st-top">
-            <div><span class="st-tk">${st.t}</span> · <span style="font-weight:700">${st.n}</span></div>
-            <div class="st-pr">${st.p} ${st.cur}</div>
-          </div>
-          <div class="st-meta">
-            <span class="tag up">Snowflake ${st.tot}/30 (${st.s.join('-')})</span>
-            <span class="tag ${st.up > 0 ? 'up' : ''}">DCF: ${st.dcf > 0 ? st.dcf + ' (' + (st.up > 0 ? '+' : '') + st.up + '%)' : 'N/D'}</span>
-            <span class="tag">Min 52w: +${st.dmin}%</span>
-            <span class="tag">Max 52w: -${st.smax}%</span>
-            <span class="tag">${st.m} · ${st.c}</span>
-          </div>
-          <div class="links" onclick="event.stopPropagation()">
-            <a href="https://www.tradingview.com/chart/?symbol=${st.t.replace('.MI','')}" target="_blank">TradingView</a>
-            <a href="https://finviz.com/quote.ashx?t=${st.t}" target="_blank">Finviz</a>
-          </div>
-        </div>
-      `).join("");
+      const pills = list.slice(0, 15);
+      document.getElementById("pillsRow").innerHTML = pills.map(s => {
+        const realIdx = stocks.indexOf(s);
+        return `<div class="s-pill ${realIdx === currentIdx ? 'active' : ''}" onclick="pickStock(${realIdx})">${s.n}</div>`;
+      }).join("");
     }
 
-    ["searchInput", "fMercato", "fCap", "fDcfOnly", "rMin", "rMax", "fSort"].forEach(id => {
-      document.getElementById(id).addEventListener("input", applyFilters);
-    });
-
-    async function init() {
+    function pickStock(idx) {
+      if (idx < 0 || idx >= stocks.length) return;
+      currentIdx = idx;
       buildSliders();
-      updateHeader();
-      drawRadar();
-      try {
-        const res = await fetch("/azioni.json?v=" + Date.now());
-        const data = await res.json();
-        allStocks = data.azioni || [];
-        document.getElementById("statusTxt").textContent = `Aggiornato: ${data.aggiornato} (${data.totale} titoli)`;
-        applyFilters();
-      } catch (e) {
-        document.getElementById("statusTxt").textContent = "In attesa del primo aggiornamento dati...";
-      }
+      updateTotal();
+      drawSF();
+      renderChecks();
+      renderList();
     }
-    init();
+
+    async function loadDB() {
+      buildTabs();
+      buildSliders();
+      updateTotal();
+      drawSF();
+      renderChecks();
+      renderList();
+      try {
+        const r = await fetch("/azioni.json?v=" + Date.now());
+        if (!r.ok) throw new Error();
+        const d = await r.json();
+        if (Array.isArray(d.azioni) && d.azioni.length > 0) {
+          stocks = d.azioni;
+          currentIdx = 0;
+          document.getElementById("dbInfo").textContent = `Database reale: ${stocks.length} titoli · Aggiornato ${d.aggiornato || ''}`;
+          pickStock(0);
+          return;
+        }
+      } catch (e) {}
+      document.getElementById("dbInfo").textContent = "Database in attesa di popolamento tramite GitHub Actions.";
+    }
+
+    loadDB();
   </script>
 </body>
 </html>
