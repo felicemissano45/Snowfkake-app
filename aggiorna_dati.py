@@ -1,114 +1,135 @@
 import json
 import os
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-import urllib.request
+import requests
 import yfinance as yf
 
-EXTRA_TICKERS = [
-    # Tech, AI, Semiconduttori, Cloud, Cyber, Fintech USA
-    "AAPL", "MSFT", "NVDA", "GOOGL", "GOOG", "AMZN", "META", "TSLA", "AVGO", "AMD",
-    "INTC", "MU", "QCOM", "TXN", "AMAT", "LRCX", "KLAC", "MRVL", "ARM", "SMCI",
-    "PLTR", "CRWD", "PANW", "FTNT", "ZS", "DDOG", "SNOW", "MDB", "NET", "COIN",
-    "MSTR", "HOOD", "SOFI", "AFRM", "UPST", "PYPL", "ADBE", "CRM", "NOW", "INTU",
-    "CSCO", "ORCL", "IBM", "ACN", "SHOP", "UBER", "ABNB", "DASH", "BKNG", "NFLX",
-    "DIS", "CMCSA", "TMUS", "VZ", "T", "OKTA", "TWLO", "RBLX", "U", "TTD",
-    "ROKU", "DOCU", "ZM", "PATH", "AI", "IONQ", "RGTI", "QBTS", "IREN", "CIFR",
-    "CLSK", "MARA", "RIOT", "HIMS", "DUOL", "CAVA", "CELH", "ELF", "ONON", "BIRK",
-    "APP", "ALAB", "ASTS", "LUNR", "SOUN", "BBAI", "TEM", "RXRX", "SMR", "OKLO",
-    "NU", "MELI", "SE", "GRAB", "PAGS", "STNE", "ALLY", "SOFI", "LC", "OPEN",
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
-    # NYSE / Finanza / Consumi / Industriali / Energia / Materiali / Small-Mid Cap
-    "BRK-B", "JPM", "BAC", "WFC", "C", "GS", "MS", "BLK", "SCHW", "AXP",
-    "V", "MA", "COF", "JNJ", "UNH", "LLY", "ABBV", "MRK", "PFE", "TMO",
-    "ABT", "AMGN", "GILD", "BMY", "CVS", "CI", "ELV", "HUM", "MDT", "SYK",
-    "ISRG", "BSX", "EW", "WMT", "COST", "HD", "LOW", "TGT", "DG", "DLTR",
-    "MCD", "SBUX", "CMG", "KO", "PEP", "PG", "CL", "KMB", "MO", "PM",
-    "BTI", "DE", "CAT", "HON", "GE", "RTX", "LMT", "NOC", "GD", "BA",
-    "EMR", "ETN", "PH", "ROK", "ITW", "WM", "RSG", "UNP", "CSX", "NSC",
-    "UPS", "FDX", "DAL", "UAL", "AAL", "LUV", "MAR", "HLT", "CCL", "RCL",
-    "NCLH", "DECK", "NKE", "LULU", "TJX", "ROST", "GPS", "ANF", "AEO", "BURL",
-    "FIVE", "W", "CHWY", "XOM", "CVX", "COP", "SLB", "HAL", "OXY", "DVN",
-    "FANG", "MPC", "VLO", "PSX", "EQT", "KMI", "WMB", "ET", "EPD", "NEE",
-    "DUK", "SO", "AEP", "EXC", "SRE", "CEG", "VST", "NRG", "FCX", "NEM",
-    "GOLD", "AA", "NUE", "STLD", "CLF", "ALB", "MP", "LAC", "RIVN", "LCID",
-    "F", "GM", "TM", "HMC", "STLA", "SNAP", "PINS", "LYFT", "ZG", "Z",
-
-    # Biotech & Pharma Mid / Small Cap
-    "VRTX", "REGN", "BIIB", "MRNA", "BNTX", "ALNY", "EXAS", "NTRA", "ROIV", "ARWR",
-    "IONS", "SRPT", "PCVX", "IMVT", "RYTM", "KRYS", "MDGL", "VKTX", "INSM", "TGTX",
-    "RVMD", "KURA", "HALO", "NBIX", "JAZZ", "UTHR", "INCY", "TECH", "BIO", "ILMN",
-    "PACB", "TWST", "TXG", "CGEM", "CRNX", "CYTK", "ACLX", "KYMR", "DAWN", "PRTA",
-    "ACAD", "AKRO", "ALKS", "AMRX", "ANAB", "APLS", "ARCT", "ASND", "AUPH", "AVXL",
-    "BEAM", "BLUE", "BPMC", "CARA", "CERE", "CGON", "CLDX", "CMPS", "CNTA", "CPRX",
-    "CRSP", "CVAC", "DCTH", "DNLI", "DVAX", "EDIT", "EOLS", "ERAS", "ETNB", "EVEX",
-
-    # Europa (Italia + principali mercati UE / UK / Svizzera)
-    "ENEL.MI", "ISP.MI", "UCG.MI", "ENI.MI", "RACE.MI", "STLAM.MI", "STM.MI",
-    "LDO.MI", "PRY.MI", "MB.MI", "G.MI", "MONC.MI", "BAMI.MI", "BMPS.MI", "NEXI.MI",
-    "TEN.MI", "SRG.MI", "TRN.MI", "A2A.MI", "ERG.MI", "INW.MI", "AMP.MI", "DIA.MI",
-    "BPE.MI", "FBK.MI", "PST.MI", "TIT.MI", "CVAL.MI", "UNIP.MI", "BZU.MI", "LOTT.MI",
-    "ASML.AS", "ASM.AS", "AD.AS", "INGA.AS", "ABN.AS", "PHIA.AS", "WKL.AS", "HEIA.AS",
-    "MC.PA", "OR.PA", "SAN.PA", "TTE.PA", "AIR.PA", "SU.PA", "BNP.PA", "ACA.PA",
-    "SAP.DE", "SIE.DE", "ALV.DE", "DTE.DE", "MBG.DE", "BMW.DE", "BAS.DE", "MUV2.DE",
-    "IFX.DE", "DHL.DE", "RWE.DE", "EOAN.DE", "SHL.DE", "VOW3.DE", "P911.DE",
-    "NESN.SW", "NOVN.SW", "ROG.SW", "UBSG.SW", "ZURN.SW", "ABBN.SW",
-    "AZN.L", "SHEL.L", "HSBA.L", "ULVR.L", "GSK.L", "RIO.L", "BP.L", "REL.L",
-    "SAN.MC", "BBVA.MC", "IBE.MC", "ITX.MC", "CABK.MC", "AMS.MC"
-]
+CHINA_SUFFIXES = (".SS", ".SZ", ".HK")
+CHINA_TERMS = ("china", "chinese", "hong kong", "beijing", "shanghai", "shenzhen", "cayman")
 
 
-def fetch_url(url):
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
-    )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+def is_china(ticker, name="", country="", sector=""):
+    tk = (ticker or "").upper()
+    if tk.endswith(CHINA_SUFFIXES):
+        return True
+    blob = f"{tk} {name} {country} {sector}".lower()
+    return any(w in blob for w in CHINA_TERMS)
 
 
-def load_existing_tickers():
-    path = "public/azioni.json"
-    if not os.path.exists(path):
-        return []
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        return [item["t"] for item in data.get("azioni", []) if item.get("t")]
-    except Exception:
-        return []
+def scrape_finviz():
+    tickers = []
+    # Finviz screener: USA & Europa, Market Cap > Small ($300M+), Prezzo > $2
+    queries = [
+        "v=111&f=cap_smallover,geo_usa,sh_price_o2&o=-marketcap",
+        "v=111&f=cap_smallover,geo_europe,sh_price_o2&o=-marketcap",
+        "v=111&f=cap_midover,geo_usa,fa_pe_profitable&o=-marketcap",
+    ]
+    for q in queries:
+        for start in range(1, 801, 20):
+            try:
+                url = f"https://finviz.com/screener.ashx?{q}&r={start}"
+                r = requests.get(url, headers=HEADERS, timeout=12)
+                if r.status_code != 200:
+                    break
+                found = re.findall(r'quote\.ashx\?t=([A-Z0-9\.\-]{1,7})', r.text)
+                if not found:
+                    break
+                for sym in found:
+                    tk = sym.strip().upper().replace(".", "-")
+                    if not is_china(tk):
+                        tickers.append(tk)
+                time.sleep(0.35)
+            except Exception:
+                break
+    return tickers
 
 
-def discover_tickers():
-    combined = list(EXTRA_TICKERS) + load_existing_tickers()
+def scrape_nasdaq_nyse():
+    tickers = []
+    for exchange in ("NASDAQ", "NYSE", "AMEX"):
+        try:
+            url = f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=6000&exchange={exchange}"
+            r = requests.get(url, headers=HEADERS, timeout=18)
+            rows = r.json().get("data", {}).get("table", {}).get("rows", [])
+            for row in rows:
+                sym = (row.get("symbol") or "").strip().upper()
+                name = row.get("name") or ""
+                country = row.get("country") or ""
+                last_sale = str(row.get("lastsale") or "0").replace("$", "").replace(",", "")
+                mcap_raw = str(row.get("marketCap") or "0").replace(",", "")
+                try:
+                    px = float(last_sale)
+                    mc = float(mcap_raw)
+                except Exception:
+                    px, mc = 0.0, 0.0
 
-    wiki_pages = [
+                if not sym or "^" in sym or "/" in sym or len(sym) > 6:
+                    continue
+                if is_china(sym, name, country):
+                    continue
+                if px < 2.0 or mc < 150_000_000:
+                    continue
+                tickers.append(sym.replace(".", "-"))
+        except Exception:
+            pass
+    return tickers
+
+
+def scrape_indices_and_europe():
+    tickers = []
+    sources = [
         ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", ""),
         ("https://en.wikipedia.org/wiki/Nasdaq-100", ""),
         ("https://en.wikipedia.org/wiki/List_of_S%26P_400_companies", ""),
         ("https://en.wikipedia.org/wiki/List_of_S%26P_600_companies", ""),
         ("https://en.wikipedia.org/wiki/FTSE_MIB", ".MI"),
+        ("https://en.wikipedia.org/wiki/FTSE_Italia_Mid_Cap", ".MI"),
         ("https://en.wikipedia.org/wiki/DAX", ".DE"),
+        ("https://en.wikipedia.org/wiki/MDAX", ".DE"),
         ("https://en.wikipedia.org/wiki/CAC_40", ".PA"),
+        ("https://en.wikipedia.org/wiki/SBF_120", ".PA"),
         ("https://en.wikipedia.org/wiki/IBEX_35", ".MC"),
         ("https://en.wikipedia.org/wiki/AEX_index", ".AS"),
+        ("https://en.wikipedia.org/wiki/FTSE_100_Index", ".L"),
+        ("https://en.wikipedia.org/wiki/Swiss_Market_Index", ".SW"),
     ]
-
-    for url, suffix in wiki_pages:
+    for url, suffix in sources:
         try:
-            html = fetch_url(url)
+            html = requests.get(url, headers=HEADERS, timeout=12).text
             for raw in re.findall(r"<td>\s*([A-Za-z0-9\.\-]{1,10})\s*</td>", html):
                 tk = raw.strip().upper().replace(".", "-")
                 if not re.match(r"^[A-Z0-9\-]{1,7}$", tk):
                     continue
                 if suffix and not tk.endswith(suffix):
                     tk = f"{tk}{suffix}"
-                combined.append(tk)
+                if not is_china(tk):
+                    tickers.append(tk)
         except Exception:
             pass
+    return tickers
 
-    return list(dict.fromkeys(combined))[:1400]
+
+def load_existing_map():
+    path = "public/azioni.json"
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return {
+            x["t"]: x for x in data.get("azioni", [])
+            if x.get("t") and not is_china(x["t"], x.get("n", ""), "", x.get("sec", ""))
+        }
+    except Exception:
+        return {}
 
 
 def clamp_score(val):
@@ -249,7 +270,6 @@ def calcola_snowflake(info, price):
             ["Profilo cedolare solido", "Affidabilità complessiva sul dividendo.", dividendo >= 4],
         ],
     }
-
     return scores, dcf, pe, roe, de, chk
 
 
@@ -258,36 +278,48 @@ def fetch_one(ticker):
         t = yf.Ticker(ticker)
         info = t.info or {}
         price = safe_float(
-            info.get("currentPrice") or info.get("regularMarketPrice") or info.get("previousClose"),
+            info.get("preMarketPrice")
+            or info.get("currentPrice")
+            or info.get("regularMarketPrice")
+            or info.get("previousClose"),
             0.0,
         )
         if price <= 0:
             hist = t.history(period="5d")
             if hist is not None and not hist.empty:
                 price = safe_float(hist["Close"].iloc[-1], 0.0)
-        if price <= 0:
+        if price < 1.5:
             return None
 
-        name = info.get("shortName") or info.get("longName") or ticker
-        sector = info.get("sector") or info.get("industry") or "Mercato"
-        cur = info.get("currency") or ("EUR" if ticker.endswith((".MI", ".AS", ".PA", ".DE", ".MC")) else "USD")
-        mcap = safe_float(info.get("marketCap"), 0.0)
-        mercato = "Europa" if cur == "EUR" or ticker.endswith((".MI", ".AS", ".PA", ".DE", ".MC", ".SW", ".L")) else "USA"
+        name = (info.get("shortName") or info.get("longName") or "").strip()
+        sector = (info.get("sector") or info.get("industry") or "").strip()
+        country = (info.get("country") or "").strip()
+        if not name or not sector or is_china(ticker, name, country, sector):
+            return None
 
-        if mcap >= 10_000_000_000:
-            cap = "Large"
-        elif mcap >= 2_000_000_000:
-            cap = "Mid"
-        else:
-            cap = "Small"
+        mcap = safe_float(info.get("marketCap"), 0.0)
+        if mcap < 100_000_000:
+            return None
+
+        cur = info.get("currency") or ("EUR" if ticker.endswith((".MI", ".AS", ".PA", ".DE", ".MC")) else "USD")
+        mercato = "Europa" if cur == "EUR" or ticker.endswith((".MI", ".AS", ".PA", ".DE", ".MC", ".SW", ".L")) else "USA"
+        cap = "Large" if mcap >= 10_000_000_000 else ("Mid" if mcap >= 2_000_000_000 else "Small")
 
         low52 = safe_float(info.get("fiftyTwoWeekLow"), price)
         high52 = safe_float(info.get("fiftyTwoWeekHigh"), price)
+        if low52 > 0 and price < low52:
+            low52 = price
+        if high52 > 0 and price > high52:
+            high52 = price
+
         dmin = round(((price - low52) / low52) * 100, 1) if low52 > 0 else 0.0
         smax = round(((high52 - price) / high52) * 100, 1) if high52 > 0 else 0.0
 
         scores, dcf, pe, roe, de, chk = calcola_snowflake(info, price)
         tot = sum(scores)
+        if tot < 5:
+            return None
+
         up = round(((dcf - price) / price) * 100, 1) if (dcf > 0 and price > 0) else 0.0
 
         return {
@@ -313,8 +345,8 @@ def fetch_one(ticker):
         return None
 
 
-def save_json(results):
-    results_sorted = sorted(results, key=lambda x: x["tot"], reverse=True)
+def save_map(items_map):
+    results_sorted = sorted(items_map.values(), key=lambda x: x.get("tot", 0), reverse=True)
     os.makedirs("public", exist_ok=True)
     payload = {
         "aggiornato": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -326,21 +358,31 @@ def save_json(results):
 
 
 def main():
-    tickers = discover_tickers()
-    results = []
+    existing_map = load_existing_map()
+    all_candidates = list(dict.fromkeys(
+        scrape_finviz() + scrape_nasdaq_nyse() + scrape_indices_and_europe() + list(existing_map.keys())
+    ))
 
-    with ThreadPoolExecutor(max_workers=20) as pool:
-        futures = {pool.submit(fetch_one, tk): tk for tk in tickers}
+    new_first = [t for t in all_candidates if t not in existing_map]
+    to_scan = (new_first + list(existing_map.keys()))[:3000]
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        futures = {pool.submit(fetch_one, tk): tk for tk in to_scan}
         for idx, fut in enumerate(as_completed(futures), start=1):
+            tk = futures[fut]
             item = fut.result()
             if item:
-                results.append(item)
-            if idx % 150 == 0 and results:
-                save_json(results)
+                existing_map[tk] = item
+            if idx % 150 == 0 and existing_map:
+                save_map(existing_map)
+            if idx % 40 == 0:
+                time.sleep(0.25)
 
-    save_json(results)
-    print(f"Salvati {len(results)} titoli su {len(tickers)} analizzati in public/azioni.json")
+    if existing_map:
+        save_map(existing_map)
+    print(f"Salvati {len(existing_map)} titoli USA/Europa (Finviz + Nasdaq/NYSE + Indici UE)")
 
 
 if __name__ == "__main__":
     main()
+    
