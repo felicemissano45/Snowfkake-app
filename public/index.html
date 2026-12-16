@@ -16,7 +16,7 @@
     .brand-title span { color: #22d3ee; }
     .pill-inter { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.07em; padding: 4px 7px; border-radius: 7px; background: rgba(14,165,233,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.28); }
     .db-pill { font-size: 0.72rem; font-weight: 700; color: #94a3b8; background: #111c33; border: 1px solid #1e293b; padding: 5px 10px; border-radius: 999px; }
-    .search-wrap { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .search-wrap { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
     .search-dot { position: absolute; left: 13px; width: 9px; height: 9px; border-radius: 50%; background: #475569; transition: transform 0.12s, background 0.12s; pointer-events: none; }
     .search-dot.searching { background: #10b981; box-shadow: 0 0 10px #10b981, 0 0 18px rgba(16,185,129,0.65); transform: scale(1.25); }
     .search-bar { flex: 1; background: #111c33; border: 1px solid #243656; border-radius: 13px; padding: 11px 12px 11px 30px; color: #f8fafc; font-size: 0.88rem; outline: none; }
@@ -94,12 +94,12 @@
 
     <div class="search-wrap">
       <div class="search-dot" id="searchDot"></div>
-      <input type="text" id="qSearch" class="search-bar" placeholder="Nome o ticker (es. Legend Biotech, LEGN, ENEL)..." oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}" />
+      <input type="text" id="qSearch" class="search-bar" placeholder="Nome o ticker (es. Legend Biotech, LEGN, ENEL)..." onfocus="clearSelection()" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}" />
       <button class="btn-search" type="button" onclick="submitSearch()">Cerca</button>
     </div>
     <div class="search-status" id="searchStatus"></div>
 
-    <select id="fSector" class="sec-select" onchange="scheduleList()">
+    <select id="fSector" class="sec-select" onchange="clearSelection(); scheduleList();">
       <option value="ALL">Tutti i settori</option>
     </select>
 
@@ -125,14 +125,14 @@
         <div class="sl-item">
           <span class="sl-name">Max da Min</span>
           <div class="sl-track">
-            <input type="range" id="rMaxMin" min="5" max="300" value="300" oninput="update52Labels(); scheduleList();" />
+            <input type="range" id="rMaxMin" min="5" max="300" value="300" oninput="clearSelection(); update52Labels(); scheduleList();" />
           </div>
           <span class="sl-score" id="vMaxMin">Tutte</span>
         </div>
         <div class="sl-item">
           <span class="sl-name">Sconto Max</span>
           <div class="sl-track">
-            <input type="range" id="rMinMax" min="0" max="80" value="0" oninput="update52Labels(); scheduleList();" />
+            <input type="range" id="rMinMax" min="0" max="80" value="0" oninput="clearSelection(); update52Labels(); scheduleList();" />
           </div>
           <span class="sl-score" id="vMinMax">0%+</span>
         </div>
@@ -172,7 +172,7 @@
       <div id="resultsWrap"></div>
     </div>
   </div>
-  <script>
+    <script>
     const AXES = ["VALORE", "FUTURO", "PASSATO", "SALUTE", "DIVIDENDO"];
     const DESC = {
       VALORE: "Misura il prezzo corrente rispetto al target/valore intrinseco e ai multipli P/E e P/B.",
@@ -206,6 +206,12 @@
     const c = cvs.getContext("2d");
     const detCvs = document.getElementById("detCanvas");
     const dc = detCvs.getContext("2d");
+
+    function clearSelection() {
+      if (!selectedStock) return;
+      selectedStock = null;
+      document.getElementById("detailBox").style.display = "none";
+    }
 
     function indexStocks(arr) {
       if (!Array.isArray(arr)) return [];
@@ -274,6 +280,7 @@
     }
 
     function onSearchInput() {
+      clearSelection();
       document.getElementById("searchStatus").textContent = "";
       const dot = document.getElementById("searchDot");
       dot.classList.add("searching");
@@ -290,6 +297,7 @@
     }
 
     function setAxis(i, val) {
+      clearSelection();
       const next = Math.max(0, Math.min(6, parseInt(val, 10) || 0));
       if (minScores[i] === next) return;
       minScores[i] = next;
@@ -309,6 +317,7 @@
     }
 
     function toggleMode() {
+      clearSelection();
       exactMatch = !exactMatch;
       const b = document.getElementById("btnExact");
       b.classList.toggle("on", exactMatch);
@@ -508,6 +517,7 @@
     }
 
     async function submitSearch() {
+      clearSelection();
       const raw = document.getElementById("qSearch").value.trim();
       if (!raw) return;
       const dot = document.getElementById("searchDot");
