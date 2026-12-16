@@ -1,4 +1,3 @@
-import io
 import json
 import os
 import re
@@ -7,8 +6,8 @@ from datetime import datetime, timezone
 import urllib.request
 import yfinance as yf
 
-SEED_TICKERS = [
-    # USA Mega / Large / Mid / Small / Biotech
+EXTRA_TICKERS = [
+    # Tech, AI, Semiconduttori, Cloud, Cyber, Fintech USA
     "AAPL", "MSFT", "NVDA", "GOOGL", "GOOG", "AMZN", "META", "TSLA", "AVGO", "AMD",
     "INTC", "MU", "QCOM", "TXN", "AMAT", "LRCX", "KLAC", "MRVL", "ARM", "SMCI",
     "PLTR", "CRWD", "PANW", "FTNT", "ZS", "DDOG", "SNOW", "MDB", "NET", "COIN",
@@ -17,29 +16,39 @@ SEED_TICKERS = [
     "DIS", "CMCSA", "TMUS", "VZ", "T", "OKTA", "TWLO", "RBLX", "U", "TTD",
     "ROKU", "DOCU", "ZM", "PATH", "AI", "IONQ", "RGTI", "QBTS", "IREN", "CIFR",
     "CLSK", "MARA", "RIOT", "HIMS", "DUOL", "CAVA", "CELH", "ELF", "ONON", "BIRK",
+    "APP", "ALAB", "ASTS", "LUNR", "SOUN", "BBAI", "TEM", "RXRX", "SMR", "OKLO",
+    "NU", "MELI", "SE", "GRAB", "PAGS", "STNE", "ALLY", "SOFI", "LC", "OPEN",
+
+    # NYSE / Finanza / Consumi / Industriali / Energia / Materiali / Small-Mid Cap
     "BRK-B", "JPM", "BAC", "WFC", "C", "GS", "MS", "BLK", "SCHW", "AXP",
-    "V", "MA", "COF", "NU", "MELI", "SE", "GRAB", "PAGS", "STNE", "ALLY",
-    "JNJ", "UNH", "LLY", "ABBV", "MRK", "PFE", "TMO", "ABT", "AMGN", "GILD",
-    "BMY", "CVS", "CI", "ELV", "HUM", "MDT", "SYK", "ISRG", "BSX", "EW",
-    "WMT", "COST", "HD", "LOW", "TGT", "DG", "DLTR", "MCD", "SBUX", "CMG",
-    "KO", "PEP", "PG", "CL", "KMB", "MO", "PM", "BTI", "DE", "CAT",
-    "HON", "GE", "RTX", "LMT", "NOC", "GD", "BA", "EMR", "ETN", "PH",
-    "ROK", "ITW", "WM", "RSG", "UNP", "CSX", "NSC", "UPS", "FDX", "DAL",
-    "UAL", "AAL", "LUV", "MAR", "HLT", "CCL", "RCL", "NCLH", "DECK", "NKE",
-    "LULU", "TJX", "ROST", "GPS", "ANF", "AEO", "BURL", "FIVE", "W", "CHWY",
-    "XOM", "CVX", "COP", "SLB", "HAL", "OXY", "DVN", "FANG", "MPC", "VLO",
-    "PSX", "EQT", "KMI", "WMB", "ET", "EPD", "NEE", "DUK", "SO", "AEP",
-    "EXC", "SRE", "CEG", "VST", "NRG", "FCX", "NEM", "GOLD", "AA", "NUE",
-    "STLD", "CLF", "ALB", "MP", "LAC", "RIVN", "LCID", "F", "GM", "TM",
+    "V", "MA", "COF", "JNJ", "UNH", "LLY", "ABBV", "MRK", "PFE", "TMO",
+    "ABT", "AMGN", "GILD", "BMY", "CVS", "CI", "ELV", "HUM", "MDT", "SYK",
+    "ISRG", "BSX", "EW", "WMT", "COST", "HD", "LOW", "TGT", "DG", "DLTR",
+    "MCD", "SBUX", "CMG", "KO", "PEP", "PG", "CL", "KMB", "MO", "PM",
+    "BTI", "DE", "CAT", "HON", "GE", "RTX", "LMT", "NOC", "GD", "BA",
+    "EMR", "ETN", "PH", "ROK", "ITW", "WM", "RSG", "UNP", "CSX", "NSC",
+    "UPS", "FDX", "DAL", "UAL", "AAL", "LUV", "MAR", "HLT", "CCL", "RCL",
+    "NCLH", "DECK", "NKE", "LULU", "TJX", "ROST", "GPS", "ANF", "AEO", "BURL",
+    "FIVE", "W", "CHWY", "XOM", "CVX", "COP", "SLB", "HAL", "OXY", "DVN",
+    "FANG", "MPC", "VLO", "PSX", "EQT", "KMI", "WMB", "ET", "EPD", "NEE",
+    "DUK", "SO", "AEP", "EXC", "SRE", "CEG", "VST", "NRG", "FCX", "NEM",
+    "GOLD", "AA", "NUE", "STLD", "CLF", "ALB", "MP", "LAC", "RIVN", "LCID",
+    "F", "GM", "TM", "HMC", "STLA", "SNAP", "PINS", "LYFT", "ZG", "Z",
+
+    # Biotech & Pharma Mid / Small Cap
     "VRTX", "REGN", "BIIB", "MRNA", "BNTX", "ALNY", "EXAS", "NTRA", "ROIV", "ARWR",
     "IONS", "SRPT", "PCVX", "IMVT", "RYTM", "KRYS", "MDGL", "VKTX", "INSM", "TGTX",
     "RVMD", "KURA", "HALO", "NBIX", "JAZZ", "UTHR", "INCY", "TECH", "BIO", "ILMN",
     "PACB", "TWST", "TXG", "CGEM", "CRNX", "CYTK", "ACLX", "KYMR", "DAWN", "PRTA",
+    "ACAD", "AKRO", "ALKS", "AMRX", "ANAB", "APLS", "ARCT", "ASND", "AUPH", "AVXL",
+    "BEAM", "BLUE", "BPMC", "CARA", "CERE", "CGON", "CLDX", "CMPS", "CNTA", "CPRX",
+    "CRSP", "CVAC", "DCTH", "DNLI", "DVAX", "EDIT", "EOLS", "ERAS", "ETNB", "EVEX",
 
-    # Europa (Italia + principali borse europee)
+    # Europa (Italia + principali mercati UE / UK / Svizzera)
     "ENEL.MI", "ISP.MI", "UCG.MI", "ENI.MI", "RACE.MI", "STLAM.MI", "STM.MI",
     "LDO.MI", "PRY.MI", "MB.MI", "G.MI", "MONC.MI", "BAMI.MI", "BMPS.MI", "NEXI.MI",
     "TEN.MI", "SRG.MI", "TRN.MI", "A2A.MI", "ERG.MI", "INW.MI", "AMP.MI", "DIA.MI",
+    "BPE.MI", "FBK.MI", "PST.MI", "TIT.MI", "CVAL.MI", "UNIP.MI", "BZU.MI", "LOTT.MI",
     "ASML.AS", "ASM.AS", "AD.AS", "INGA.AS", "ABN.AS", "PHIA.AS", "WKL.AS", "HEIA.AS",
     "MC.PA", "OR.PA", "SAN.PA", "TTE.PA", "AIR.PA", "SU.PA", "BNP.PA", "ACA.PA",
     "SAP.DE", "SIE.DE", "ALV.DE", "DTE.DE", "MBG.DE", "BMW.DE", "BAS.DE", "MUV2.DE",
@@ -50,42 +59,56 @@ SEED_TICKERS = [
 ]
 
 
-def fetch_html(url):
+def fetch_url(url):
     req = urllib.request.Request(
         url,
         headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
     )
-    with urllib.request.urlopen(req, timeout=12) as resp:
+    with urllib.request.urlopen(req, timeout=15) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
 
-def discover_market_tickers():
-    found = list(SEED_TICKERS)
-    wiki_sources = [
-        ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", "us"),
-        ("https://en.wikipedia.org/wiki/Nasdaq-100", "us"),
-        ("https://en.wikipedia.org/wiki/FTSE_MIB", "mi"),
-        ("https://en.wikipedia.org/wiki/DAX", "de"),
-        ("https://en.wikipedia.org/wiki/CAC_40", "pa"),
+def load_existing_tickers():
+    path = "public/azioni.json"
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return [item["t"] for item in data.get("azioni", []) if item.get("t")]
+    except Exception:
+        return []
+
+
+def discover_tickers():
+    combined = list(EXTRA_TICKERS) + load_existing_tickers()
+
+    wiki_pages = [
+        ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", ""),
+        ("https://en.wikipedia.org/wiki/Nasdaq-100", ""),
+        ("https://en.wikipedia.org/wiki/List_of_S%26P_400_companies", ""),
+        ("https://en.wikipedia.org/wiki/List_of_S%26P_600_companies", ""),
+        ("https://en.wikipedia.org/wiki/FTSE_MIB", ".MI"),
+        ("https://en.wikipedia.org/wiki/DAX", ".DE"),
+        ("https://en.wikipedia.org/wiki/CAC_40", ".PA"),
+        ("https://en.wikipedia.org/wiki/IBEX_35", ".MC"),
+        ("https://en.wikipedia.org/wiki/AEX_index", ".AS"),
     ]
-    for url, mode in wiki_sources:
+
+    for url, suffix in wiki_pages:
         try:
-            html = fetch_html(url)
-            for m in re.findall(r"<td>\s*([A-Za-z0-9\.\-]{1,10})\s*</td>", html):
-                tk = m.strip().upper().replace(".", "-")
+            html = fetch_url(url)
+            for raw in re.findall(r"<td>\s*([A-Za-z0-9\.\-]{1,10})\s*</td>", html):
+                tk = raw.strip().upper().replace(".", "-")
                 if not re.match(r"^[A-Z0-9\-]{1,7}$", tk):
                     continue
-                if mode == "mi" and not tk.endswith(".MI"):
-                    tk = f"{tk}.MI"
-                elif mode == "de" and not tk.endswith(".DE"):
-                    tk = f"{tk}.DE"
-                elif mode == "pa" and not tk.endswith(".PA"):
-                    tk = f"{tk}.PA"
-                found.append(tk)
+                if suffix and not tk.endswith(suffix):
+                    tk = f"{tk}{suffix}"
+                combined.append(tk)
         except Exception:
             pass
 
-    return list(dict.fromkeys(found))[:650]
+    return list(dict.fromkeys(combined))[:1400]
 
 
 def clamp_score(val):
@@ -303,16 +326,16 @@ def save_json(results):
 
 
 def main():
-    tickers = discover_market_tickers()
+    tickers = discover_tickers()
     results = []
 
-    with ThreadPoolExecutor(max_workers=16) as pool:
+    with ThreadPoolExecutor(max_workers=20) as pool:
         futures = {pool.submit(fetch_one, tk): tk for tk in tickers}
         for idx, fut in enumerate(as_completed(futures), start=1):
             item = fut.result()
             if item:
                 results.append(item)
-            if idx % 100 == 0 and results:
+            if idx % 150 == 0 and results:
                 save_json(results)
 
     save_json(results)
@@ -321,4 +344,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
