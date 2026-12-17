@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T21:37:16.137637+00:00",
+  "updatedAt": "2026-12-17T22:32:22.007218+00:00",
   "azioni": [
     {
       "t": "CRDO",
@@ -8342,8 +8342,8 @@
         "trailingPE": 10.408244,
         "forwardPE": 8.523312,
         "netIncome": 3307000000.0,
-        "totalRevenue": 6941000000.0,
-        "profitMargin": 0.4764,
+        "totalRevenue": 6902000000.0,
+        "profitMargin": 0.4791,
         "operatingMargin": 0.63804,
         "freeCashflow": null,
         "roe": 0.0446,
@@ -28813,8 +28813,8 @@
         "trailingPE": 3.5096157,
         "forwardPE": 4.043461,
         "netIncome": 6400248.0,
-        "totalRevenue": 8193371.0,
-        "profitMargin": 0.7811,
+        "totalRevenue": 8565440.0,
+        "profitMargin": 0.7472,
         "operatingMargin": 0.37893,
         "freeCashflow": 7977090.0,
         "roe": 0.0334,
@@ -32619,8 +32619,8 @@
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -1375091.0,
-        "totalRevenue": 380216.0,
-        "profitMargin": -3.6166,
+        "totalRevenue": 730571.0,
+        "profitMargin": -1.8822,
         "operatingMargin": -2.49213,
         "freeCashflow": -919929.0,
         "roe": -2.2498,
@@ -33584,8 +33584,8 @@
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -2106922.0,
-        "totalRevenue": 2401500.0,
-        "profitMargin": -0.8773,
+        "totalRevenue": 2197188.0,
+        "profitMargin": -0.9589,
         "operatingMargin": 0.0,
         "freeCashflow": -7788212.0,
         "roe": -0.0422,
@@ -55083,8 +55083,8 @@
         "trailingPE": 14.733333,
         "forwardPE": 9.032917,
         "netIncome": 319000000.0,
-        "totalRevenue": 365000000.0,
-        "profitMargin": 0.874,
+        "totalRevenue": 763000000.0,
+        "profitMargin": 0.4181,
         "operatingMargin": 0.76126,
         "freeCashflow": 1052000000.0,
         "roe": 0.0229,
@@ -57076,8 +57076,8 @@
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -347000.0,
-        "totalRevenue": 40309000.0,
-        "profitMargin": -0.0086,
+        "totalRevenue": 38302000.0,
+        "profitMargin": -0.0091,
         "operatingMargin": -0.0156,
         "freeCashflow": -1434000.0,
         "roe": -0.011,
@@ -59948,8 +59948,8 @@
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -1268142.0,
-        "totalRevenue": 63104.0,
-        "profitMargin": -20.0961,
+        "totalRevenue": 29270000.0,
+        "profitMargin": -0.0433,
         "operatingMargin": -0.20718999,
         "freeCashflow": -2115674.0,
         "roe": -0.1079,
@@ -61712,8 +61712,8 @@
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -1399000.0,
-        "totalRevenue": 49847000.0,
-        "profitMargin": -0.0281,
+        "totalRevenue": 51920000.0,
+        "profitMargin": -0.0269,
         "operatingMargin": 0.023670001,
         "freeCashflow": 2912000.0,
         "roe": null,
@@ -61766,8 +61766,8 @@
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -1399000.0,
-        "totalRevenue": 49847000.0,
-        "profitMargin": -0.0281,
+        "totalRevenue": 51920000.0,
+        "profitMargin": -0.0269,
         "operatingMargin": 0.023670001,
         "freeCashflow": 2912000.0,
         "roe": null,
@@ -64679,8 +64679,8 @@
         "trailingPE": 7.273171,
         "forwardPE": 5.2738805,
         "netIncome": 95350000.0,
-        "totalRevenue": 209041000.0,
-        "profitMargin": 0.4561,
+        "totalRevenue": 744314000.0,
+        "profitMargin": 0.1281,
         "operatingMargin": 0.30628002,
         "freeCashflow": 253151000.0,
         "roe": 0.1174,
@@ -64733,8 +64733,8 @@
         "trailingPE": 2.5364697,
         "forwardPE": null,
         "netIncome": 95350000.0,
-        "totalRevenue": 209041000.0,
-        "profitMargin": 0.4561,
+        "totalRevenue": 744314000.0,
+        "profitMargin": 0.1281,
         "operatingMargin": 0.30628002,
         "freeCashflow": 253151000.0,
         "roe": 0.1174,
@@ -67133,8 +67133,8 @@
         "trailingPE": 10.924369,
         "forwardPE": null,
         "netIncome": 2523000.0,
-        "totalRevenue": 8988000.0,
-        "profitMargin": 0.2807,
+        "totalRevenue": 8401000.0,
+        "profitMargin": 0.3003,
         "operatingMargin": 0.33521,
         "freeCashflow": 3896000.0,
         "roe": 0.0282,
@@ -67826,8 +67826,8 @@
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -4079350.0,
-        "totalRevenue": 279155.0,
-        "profitMargin": -14.6132,
+        "totalRevenue": 263155.0,
+        "profitMargin": -15.5017,
         "operatingMargin": -9.620831,
         "freeCashflow": -716549.0,
         "roe": -4.1403203,
@@ -73666,8 +73666,8 @@
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -6637416.0,
-        "totalRevenue": 2662887.0,
-        "profitMargin": -2.4926,
+        "totalRevenue": 1872271.0,
+        "profitMargin": -3.5451,
         "operatingMargin": -3.20973,
         "freeCashflow": -8576384.0,
         "roe": -10.13032,
@@ -79021,8 +79021,8 @@
         "trailingPE": 4.2851152,
         "forwardPE": 4.1509433,
         "netIncome": -13487000.0,
-        "totalRevenue": -10566000.0,
-        "profitMargin": 1.2765,
+        "totalRevenue": 13890000.0,
+        "profitMargin": -0.971,
         "operatingMargin": 0.75241,
         "freeCashflow": 6228000.0,
         "roe": -0.0829,
@@ -82414,9 +82414,9 @@
         "quarter": "2026-09-30",
         "ebitda": -32755000.0,
         "netIncome": -36548000.0,
-        "totalRevenue": 51825000.0,
+        "totalRevenue": 54702000.0,
         "freeCashflow": 86335000.0,
-        "profitMargin": -0.7052,
+        "profitMargin": -0.6681,
         "roe": -1.5069,
         "quarterlyHistory": [
           {
@@ -83496,9 +83496,9 @@
         "ebitda": -236050.0,
         "evEbitda": 0.362,
         "netIncome": -286451.0,
-        "totalRevenue": 76156.0,
+        "totalRevenue": 47917.0,
         "freeCashflow": -422741.0,
-        "profitMargin": -3.7614,
+        "profitMargin": -5.9781,
         "roe": -0.0368,
         "quarterlyHistory": [
           {
@@ -84902,9 +84902,9 @@
         "quarter": "2026-09-30",
         "ebitda": -3449024.0,
         "netIncome": -5277023.0,
-        "totalRevenue": 1070219.0,
+        "totalRevenue": 1070280.0,
         "freeCashflow": -3949921.0,
-        "profitMargin": -4.9308,
+        "profitMargin": -4.9305,
         "roe": -1.348,
         "quarterlyHistory": [
           {
@@ -91469,9 +91469,9 @@
         "quarter": "2026-09-30",
         "ebitda": -326581.0,
         "netIncome": -1257228.0,
-        "totalRevenue": 1964199.0,
+        "totalRevenue": 104311.0,
         "freeCashflow": -1378665.0,
-        "profitMargin": -0.6401,
+        "profitMargin": -12.0527,
         "roe": -0.0625,
         "quarterlyHistory": [
           {
@@ -91809,9 +91809,9 @@
         "ebitda": -389486.0,
         "evEbitda": -1.025,
         "netIncome": -3675603.0,
-        "totalRevenue": 878779.0,
+        "totalRevenue": 44948.0,
         "freeCashflow": -806644.0,
-        "profitMargin": -4.1826,
+        "profitMargin": -81.7746,
         "roe": -0.1752,
         "quarterlyHistory": [
           {
@@ -92378,9 +92378,9 @@
         "ebitda": -1358452.0,
         "evEbitda": -5.759,
         "netIncome": -1708749.0,
-        "totalRevenue": 1340021.0,
+        "totalRevenue": 4458271.0,
         "freeCashflow": -3528657.0,
-        "profitMargin": -1.2752,
+        "profitMargin": -0.3833,
         "roe": -0.2912,
         "quarterlyHistory": [
           {
@@ -95892,9 +95892,9 @@
         "ebitda": -1675105.0,
         "evEbitda": -8.414,
         "netIncome": -3512418.0,
-        "totalRevenue": 7782208.0,
+        "totalRevenue": 7367783.0,
         "freeCashflow": -127285.0,
-        "profitMargin": -0.4513,
+        "profitMargin": -0.4767,
         "quarterlyHistory": [
           {
             "quarter": "2026-03-31",
@@ -95938,9 +95938,9 @@
         "quarter": "2026-03-31",
         "ebitda": -1675105.0,
         "netIncome": -3512418.0,
-        "totalRevenue": 7782208.0,
+        "totalRevenue": 7367783.0,
         "freeCashflow": -127285.0,
-        "profitMargin": -0.4513,
+        "profitMargin": -0.4767,
         "quarterlyHistory": [
           {
             "quarter": "2026-03-31",
@@ -99589,9 +99589,9 @@
         "ebitda": -3180159.0,
         "evEbitda": -7.249,
         "netIncome": -4113628.0,
-        "totalRevenue": 36890461.0,
+        "totalRevenue": 36925960.0,
         "freeCashflow": -2818005.0,
-        "profitMargin": -0.1115,
+        "profitMargin": -0.1114,
         "roe": -1.0543,
         "quarterlyHistory": [
           {
@@ -100337,8 +100337,8 @@
         "quarter": "2026-09-30",
         "ebitda": 64779430.0,
         "netIncome": 31226697.0,
-        "totalRevenue": 207800666.0,
-        "profitMargin": 0.1503,
+        "totalRevenue": 218717429.0,
+        "profitMargin": 0.1428,
         "roe": 0.0264,
         "quarterlyHistory": [
           {
@@ -105946,9 +105946,9 @@
         "ebitda": 642000.0,
         "evEbitda": -18.673,
         "netIncome": -632000.0,
-        "totalRevenue": 20138000.0,
+        "totalRevenue": 19956000.0,
         "freeCashflow": 421000.0,
-        "profitMargin": -0.0314,
+        "profitMargin": -0.0317,
         "roe": -0.0468,
         "quarterlyHistory": [
           {
@@ -107901,9 +107901,9 @@
         "trailingPE": 15.986207,
         "evEbitda": 4.842,
         "netIncome": 10574000.0,
-        "totalRevenue": 52485000.0,
+        "totalRevenue": 52696000.0,
         "freeCashflow": 2661000.0,
-        "profitMargin": 0.2015,
+        "profitMargin": 0.2007,
         "roe": 0.0468,
         "quarterlyHistory": [
           {
@@ -116853,9 +116853,9 @@
         "ebitda": -3848023.0,
         "evEbitda": -0.832,
         "netIncome": -10568792.0,
-        "totalRevenue": 6141878.0,
+        "totalRevenue": 2663357.0,
         "freeCashflow": -2800880.0,
-        "profitMargin": -1.7208,
+        "profitMargin": -3.9682,
         "roe": -0.3114,
         "quarterlyHistory": [
           {
@@ -119053,9 +119053,9 @@
         "ebitda": -699715.0,
         "evEbitda": -6.898,
         "netIncome": -1072880.0,
-        "totalRevenue": 371936.0,
+        "totalRevenue": 604896.0,
         "freeCashflow": -828085.0,
-        "profitMargin": -2.8846,
+        "profitMargin": -1.7737,
         "roe": -0.1791,
         "quarterlyHistory": [
           {
@@ -120100,9 +120100,9 @@
         "pe": 38.873684,
         "trailingPE": 38.873684,
         "netIncome": -7700000.0,
-        "totalRevenue": 414200000.0,
+        "totalRevenue": 334100000.0,
         "freeCashflow": 605100000.0,
-        "profitMargin": -0.0186,
+        "profitMargin": -0.023,
         "roe": -0.0015,
         "quarterlyHistory": [
           {
@@ -120337,9 +120337,9 @@
         "pe": 21.039215,
         "trailingPE": 21.039215,
         "netIncome": 23775000.0,
-        "totalRevenue": 26993000.0,
+        "totalRevenue": 63203000.0,
         "freeCashflow": 36208000.0,
-        "profitMargin": 0.8808,
+        "profitMargin": 0.3762,
         "roe": 0.0221,
         "quarterlyHistory": [
           {
@@ -123586,9 +123586,9 @@
         "quarter": "2026-09-30",
         "ebitda": -2077266.0,
         "netIncome": -3628411.0,
-        "totalRevenue": 0.0,
+        "totalRevenue": 350099.0,
         "freeCashflow": -1166573.0,
-        "profitMargin": -10.363957052148107,
+        "profitMargin": -10.364,
         "roe": -0.4482,
         "quarterlyHistory": [
           {
@@ -125639,9 +125639,9 @@
         "quarter": "2026-09-30",
         "ebitda": 5687000000.0,
         "netIncome": -2397000000.0,
-        "totalRevenue": 13870000000.0,
+        "totalRevenue": 14922000000.0,
         "freeCashflow": 1000000000.0,
-        "profitMargin": -0.1728,
+        "profitMargin": -0.1606,
         "roe": -0.2182,
         "quarterlyHistory": [
           {
@@ -126899,9 +126899,9 @@
         "quarter": "2026-07-31",
         "ebitda": -1868550.0,
         "netIncome": -1754690.0,
-        "totalRevenue": 2090807.0,
+        "totalRevenue": 1606336.0,
         "freeCashflow": -512233.0,
-        "profitMargin": -0.8392,
+        "profitMargin": -1.0924,
         "roe": -0.3111,
         "quarterlyHistory": [
           {
@@ -130547,9 +130547,9 @@
         "quarter": "2026-06-30",
         "ebitda": -132482000.0,
         "netIncome": -239842000.0,
-        "totalRevenue": 138006000.0,
+        "totalRevenue": 120940000.0,
         "freeCashflow": -118433000.0,
-        "profitMargin": -1.7379,
+        "profitMargin": -1.9831,
         "roe": -0.315,
         "quarterlyHistory": [
           {
@@ -132952,9 +132952,9 @@
         "ebitda": -4311000000.0,
         "evEbitda": 3.191,
         "netIncome": -4136000000.0,
-        "totalRevenue": 74383000000.0,
+        "totalRevenue": 75516000000.0,
         "freeCashflow": -1311000000.0,
-        "profitMargin": -0.0556,
+        "profitMargin": -0.0548,
         "roe": -0.1536,
         "quarterlyHistory": [
           {
@@ -132999,9 +132999,9 @@
         "quarter": "2026-09-30",
         "ebitda": -4311000000.0,
         "netIncome": -4136000000.0,
-        "totalRevenue": 74383000000.0,
+        "totalRevenue": 75516000000.0,
         "freeCashflow": -1311000000.0,
-        "profitMargin": -0.0556,
+        "profitMargin": -0.0548,
         "roe": -0.1536,
         "quarterlyHistory": [
           {
@@ -135758,7 +135758,34 @@
           ]
         ]
       },
-      "fund": {}
+      "fund": {
+        "quarter": "2026-09-30",
+        "pe": 8.498637,
+        "trailingPE": 8.498637,
+        "netIncome": 14545000.0,
+        "totalRevenue": 45190000.0,
+        "freeCashflow": 14572000.0,
+        "profitMargin": 0.3219,
+        "roe": 0.031,
+        "quarterlyHistory": [
+          {
+            "quarter": "2026-09-30",
+            "netIncome": 14545000.0
+          },
+          {
+            "quarter": "2026-06-30",
+            "netIncome": 12463000.0
+          },
+          {
+            "quarter": "2026-03-31",
+            "netIncome": 13704000.0
+          },
+          {
+            "quarter": "2025-12-31",
+            "netIncome": 13867000.0
+          }
+        ]
+      }
     },
     {
       "t": "COGT",
