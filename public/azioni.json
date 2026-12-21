@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T22:30:58.187157+00:00",
+  "updatedAt": "2026-12-21T08:56:36.544065+00:00",
   "azioni": [
     {
       "t": "CRDO",
@@ -3085,12 +3085,12 @@
       "n": "ASML Holding NV",
       "sec": "Semiconductors",
       "m": "Europa",
-      "p": 1322.6,
+      "p": 1318.0,
       "cur": "EUR",
       "dcf": 860.0,
-      "up": -35.0,
-      "dmin": 53.6,
-      "smax": 23.8,
+      "up": -34.7,
+      "dmin": 48.5,
+      "smax": 24.1,
       "s": [
         4,
         5,
@@ -3301,12 +3301,12 @@
       "n": "STMicroelectronics NV",
       "sec": "Semiconductors",
       "m": "Europa",
-      "p": 43.4,
+      "p": 44.38,
       "cur": "EUR",
       "dcf": 30.0,
-      "up": -30.9,
-      "dmin": 101.8,
-      "smax": 38.5,
+      "up": -32.4,
+      "dmin": 103.5,
+      "smax": 37.1,
       "s": [
         5,
         4,
@@ -3356,12 +3356,12 @@
       "n": "Infineon Technologies AG",
       "sec": "Semiconductors",
       "m": "Europa",
-      "p": 50.0,
+      "p": 51.17,
       "cur": "EUR",
       "dcf": 36.5,
-      "up": -27.0,
-      "dmin": 44.8,
-      "smax": 43.7,
+      "up": -28.7,
+      "dmin": 43.0,
+      "smax": 42.4,
       "s": [
         5,
         4,
@@ -3572,12 +3572,12 @@
       "n": "BE Semiconductor Industries",
       "sec": "Semiconductors",
       "m": "Europa",
-      "p": 145.8,
+      "p": 145.4,
       "cur": "EUR",
       "dcf": 138.0,
-      "up": -5.3,
-      "dmin": 14.2,
-      "smax": 55.6,
+      "up": -5.1,
+      "dmin": 12.2,
+      "smax": 55.7,
       "s": [
         4,
         5,
@@ -5985,7 +5985,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 12.761326,
+        "trailingPE": 12.6236515,
         "forwardPE": 11.299306,
         "netIncome": 15305000000.0,
         "totalRevenue": 50172000000.0,
@@ -5997,7 +5997,7 @@
         "revenueGrowth": 0.102,
         "targetMean": 372.91666,
         "quarter": "2026-09-30",
-        "pe": 12.761326,
+        "pe": 12.6236515,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -6671,12 +6671,12 @@
       "n": "SAP SE",
       "sec": "Technology",
       "m": "Europa",
-      "p": 187.2,
+      "p": 189.7,
       "cur": "EUR",
       "dcf": 265.0,
-      "up": 41.6,
-      "dmin": 46.8,
-      "smax": 14.8,
+      "up": 39.7,
+      "dmin": 48.8,
+      "smax": 13.6,
       "s": [
         4,
         5,
@@ -6887,12 +6887,12 @@
       "n": "LVMH Moet Hennessy",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 368.05,
+      "p": 373.35,
       "cur": "EUR",
       "dcf": 720.0,
-      "up": 95.6,
-      "dmin": 3.1,
-      "smax": 42.0,
+      "up": 92.8,
+      "dmin": 4.5,
+      "smax": 41.2,
       "s": [
         4,
         4,
@@ -7063,8 +7063,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 10.248,
-        "trailingPE": 16.775295,
+        "evEbitda": 10.373,
+        "trailingPE": 17.013195,
         "forwardPE": 15.393312,
         "netIncome": 10876999680,
         "totalRevenue": 79641001984,
@@ -7075,7 +7075,7 @@
         "debtToEquity": 53.306,
         "revenueGrowth": -0.029,
         "targetMean": 475.3185,
-        "pe": 16.775295
+        "pe": 17.013195
       }
     },
     {
@@ -7083,12 +7083,12 @@
       "n": "Siemens AG",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 255.75,
+      "p": 260.1,
       "cur": "EUR",
       "dcf": 215.0,
-      "up": -15.9,
-      "dmin": 29.2,
-      "smax": 12.3,
+      "up": -17.3,
+      "dmin": 31.4,
+      "smax": 10.8,
       "s": [
         4,
         4,
@@ -7299,12 +7299,12 @@
       "n": "Allianz SE",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 463.1,
+      "p": 463.9,
       "cur": "EUR",
       "dcf": 325.0,
-      "up": -29.8,
-      "dmin": 43.0,
-      "smax": 3.3,
+      "up": -29.9,
+      "dmin": 43.2,
+      "smax": 3.2,
       "s": [
         5,
         4,
@@ -7515,12 +7515,12 @@
       "n": "TotalEnergies SE",
       "sec": "Energy",
       "m": "Europa",
-      "p": 76.57,
+      "p": 76.96,
       "cur": "EUR",
       "dcf": 66.0,
-      "up": -13.8,
-      "dmin": 48.7,
-      "smax": 10.9,
+      "up": -14.2,
+      "dmin": 49.5,
+      "smax": 10.4,
       "s": [
         5,
         3,
@@ -7735,7 +7735,7 @@
       "cur": "EUR",
       "dcf": 7.8,
       "up": -20.7,
-      "dmin": 20.6,
+      "dmin": 20.0,
       "smax": 2.6,
       "s": [
         5,
@@ -7947,12 +7947,12 @@
       "n": "Intesa Sanpaolo SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 5.61,
+      "p": 5.64,
       "cur": "EUR",
       "dcf": 4.3,
-      "up": -23.4,
-      "dmin": 25.2,
-      "smax": 16.0,
+      "up": -23.8,
+      "dmin": 25.9,
+      "smax": 15.5,
       "s": [
         5,
         3,
@@ -8124,7 +8124,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 9.84386,
+        "trailingPE": 9.9087715,
         "forwardPE": 8.287149,
         "netIncome": 2645000000.0,
         "totalRevenue": 7131000000.0,
@@ -8136,7 +8136,7 @@
         "revenueGrowth": 0.055,
         "targetMean": 7.49769,
         "quarter": "2026-09-30",
-        "pe": 9.84386,
+        "pe": 9.9087715,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -8162,12 +8162,12 @@
       "n": "UniCredit SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 79.22,
+      "p": 79.8,
       "cur": "EUR",
       "dcf": 45.0,
-      "up": -43.2,
-      "dmin": 47.1,
-      "smax": 4.7,
+      "up": -43.6,
+      "dmin": 48.2,
+      "smax": 4.0,
       "s": [
         5,
         4,
@@ -8339,7 +8339,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 10.328553,
+        "trailingPE": 10.619681,
         "forwardPE": 8.523312,
         "netIncome": 3307000000.0,
         "totalRevenue": 6902000000.0,
@@ -8351,7 +8351,7 @@
         "revenueGrowth": 0.116,
         "targetMean": 100.75737,
         "quarter": "2026-09-30",
-        "pe": 10.328553,
+        "pe": 10.619681,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -8377,12 +8377,12 @@
       "n": "Ferrari NV",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 371.75,
+      "p": 373.15,
       "cur": "EUR",
       "dcf": 465.0,
-      "up": 25.1,
-      "dmin": 39.8,
-      "smax": 4.9,
+      "up": 24.6,
+      "dmin": 40.3,
+      "smax": 4.5,
       "s": [
         3,
         5,
@@ -8593,12 +8593,12 @@
       "n": "Leonardo SpA",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 56.94,
+      "p": 58.43,
       "cur": "EUR",
       "dcf": 30.0,
-      "up": -47.3,
-      "dmin": 28.7,
-      "smax": 13.0,
+      "up": -48.7,
+      "dmin": 32.0,
+      "smax": 10.7,
       "s": [
         4,
         5,
@@ -8809,12 +8809,12 @@
       "n": "Prysmian SpA",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 104.45,
+      "p": 104.5,
       "cur": "EUR",
       "dcf": 72.0,
       "up": -31.1,
-      "dmin": 29.0,
-      "smax": 33.6,
+      "dmin": 24.4,
+      "smax": 33.5,
       "s": [
         4,
         5,
@@ -9025,12 +9025,12 @@
       "n": "Stellantis NV",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 2.7,
+      "p": 2.77,
       "cur": "EUR",
       "dcf": 14.5,
-      "up": 437.0,
-      "dmin": 12.4,
-      "smax": 73.2,
+      "up": 423.5,
+      "dmin": 15.4,
+      "smax": 72.1,
       "s": [
         5,
         3,
@@ -9241,12 +9241,12 @@
       "n": "Hermes International",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 1172.0,
+      "p": 1195.5,
       "cur": "EUR",
       "dcf": 2350.0,
-      "up": 100.5,
-      "dmin": 1.5,
-      "smax": 48.5,
+      "up": 96.6,
+      "dmin": 3.6,
+      "smax": 47.5,
       "s": [
         3,
         5,
@@ -9256,8 +9256,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 15.858,
-        "trailingPE": 27.50528,
+        "evEbitda": 15.976,
+        "trailingPE": 27.88372,
         "forwardPE": 24.539165,
         "netIncome": 4515999744,
         "totalRevenue": 16131000320,
@@ -9268,7 +9268,7 @@
         "debtToEquity": 11.984,
         "revenueGrowth": 0.016,
         "targetMean": 1447.0125,
-        "pe": 27.50528
+        "pe": 27.88372
       }
     },
     {
@@ -9276,12 +9276,12 @@
       "n": "L'Oreal SA",
       "sec": "Consumer Defensive",
       "m": "Europa",
-      "p": 451.65,
+      "p": 449.05,
       "cur": "EUR",
       "dcf": 390.0,
-      "up": -13.6,
-      "dmin": 35.9,
-      "smax": 3.8,
+      "up": -13.1,
+      "dmin": 35.1,
+      "smax": 4.4,
       "s": [
         3,
         4,
@@ -9452,8 +9452,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 24.233,
-        "trailingPE": 38.34041,
+        "evEbitda": 24.462,
+        "trailingPE": 38.170628,
         "forwardPE": 29.725391,
         "netIncome": 6306299904,
         "totalRevenue": 45354799104,
@@ -9464,7 +9464,7 @@
         "debtToEquity": 49.316,
         "revenueGrowth": 0.058,
         "targetMean": 459.41666,
-        "pe": 38.34041
+        "pe": 38.170628
       }
     },
     {
@@ -9472,12 +9472,12 @@
       "n": "Iberdrola SA",
       "sec": "Utilities",
       "m": "Europa",
-      "p": 23.48,
+      "p": 23.36,
       "cur": "EUR",
       "dcf": 14.8,
-      "up": -37.0,
-      "dmin": 36.0,
-      "smax": 2.9,
+      "up": -36.6,
+      "dmin": 34.7,
+      "smax": 3.4,
       "s": [
         4,
         4,
@@ -9688,12 +9688,12 @@
       "n": "Terna SpA",
       "sec": "Utilities",
       "m": "Europa",
-      "p": 9.42,
+      "p": 9.36,
       "cur": "EUR",
       "dcf": 8.4,
-      "up": -10.8,
-      "dmin": 10.8,
-      "smax": 8.3,
+      "up": -10.3,
+      "dmin": 10.0,
+      "smax": 8.9,
       "s": [
         4,
         3,
@@ -9904,12 +9904,12 @@
       "n": "Snam SpA",
       "sec": "Utilities",
       "m": "Europa",
-      "p": 5.93,
+      "p": 5.91,
       "cur": "EUR",
       "dcf": 4.9,
-      "up": -17.4,
-      "dmin": 12.0,
-      "smax": 11.2,
+      "up": -17.1,
+      "dmin": 11.5,
+      "smax": 11.5,
       "s": [
         5,
         3,
@@ -10120,12 +10120,12 @@
       "n": "Airbus SE",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 199.48,
+      "p": 203.25,
       "cur": "EUR",
       "dcf": 227.91,
-      "up": 14.3,
-      "dmin": 29.1,
-      "smax": 8.2,
+      "up": 12.1,
+      "dmin": 31.5,
+      "smax": 6.5,
       "s": [
         3,
         4,
@@ -10336,12 +10336,12 @@
       "n": "Sanofi SA",
       "sec": "Healthcare",
       "m": "Europa",
-      "p": 96.92,
+      "p": 96.27,
       "cur": "EUR",
       "dcf": 112.91,
-      "up": 16.5,
-      "dmin": 39.0,
-      "smax": 5.3,
+      "up": 17.3,
+      "dmin": 38.0,
+      "smax": 5.9,
       "s": [
         3,
         4,
@@ -10552,12 +10552,12 @@
       "n": "Schneider Electric SE",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 230.8,
+      "p": 233.65,
       "cur": "EUR",
       "dcf": 255.24,
-      "up": 10.6,
-      "dmin": 7.1,
-      "smax": 26.1,
+      "up": 9.2,
+      "dmin": 8.4,
+      "smax": 25.2,
       "s": [
         3,
         4,
@@ -10728,8 +10728,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 17.099,
-        "trailingPE": 27.740385,
+        "evEbitda": 17.175,
+        "trailingPE": 27.996412,
         "forwardPE": 17.681793,
         "netIncome": 4737999872,
         "totalRevenue": 42041999360,
@@ -10740,7 +10740,7 @@
         "debtToEquity": 84.124,
         "revenueGrowth": 0.098,
         "targetMean": 315.18042,
-        "pe": 27.740385
+        "pe": 27.996412
       }
     },
     {
@@ -10748,12 +10748,12 @@
       "n": "BNP Paribas SA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 92.29,
+      "p": 92.82,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 24.6,
-      "smax": 16.2,
+      "dmin": 25.3,
+      "smax": 15.7,
       "s": [
         3,
         4,
@@ -10925,7 +10925,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 8.074366,
+        "trailingPE": 8.003446,
         "forwardPE": 6.8840904,
         "netIncome": 3456000000.0,
         "totalRevenue": 13757000000.0,
@@ -10937,7 +10937,7 @@
         "revenueGrowth": 0.097,
         "targetMean": 121.49789,
         "quarter": "2026-09-30",
-        "pe": 8.074366,
+        "pe": 8.003446,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -10963,12 +10963,12 @@
       "n": "Deutsche Telekom AG",
       "sec": "Communication Services",
       "m": "Europa",
-      "p": 27.95,
+      "p": 28.15,
       "cur": "EUR",
       "dcf": 31.29,
-      "up": 11.9,
-      "dmin": 18.8,
-      "smax": 16.0,
+      "up": 11.2,
+      "dmin": 19.6,
+      "smax": 15.4,
       "s": [
         3,
         4,
@@ -11179,12 +11179,12 @@
       "n": "Munich Re",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 578.2,
+      "p": 575.0,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 32.2,
-      "smax": 4.1,
+      "dmin": 31.5,
+      "smax": 4.6,
       "s": [
         3,
         4,
@@ -11395,12 +11395,12 @@
       "n": "Adidas AG",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 162.7,
+      "p": 163.4,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 27.6,
-      "smax": 13.8,
+      "dmin": 28.1,
+      "smax": 13.5,
       "s": [
         3,
         4,
@@ -11450,12 +11450,12 @@
       "n": "Mercedes-Benz Group AG",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 36.87,
+      "p": 37.29,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.6,
-      "smax": 36.7,
+      "dmin": 3.8,
+      "smax": 36.0,
       "s": [
         3,
         4,
@@ -11666,12 +11666,12 @@
       "n": "Bayerische Motoren Werke AG",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 58.54,
+      "p": 59.02,
       "cur": "EUR",
       "dcf": 68.01,
-      "up": 16.2,
-      "dmin": 12.6,
-      "smax": 36.4,
+      "up": 15.2,
+      "dmin": 13.5,
+      "smax": 35.8,
       "s": [
         3,
         4,
@@ -11882,11 +11882,11 @@
       "n": "BASF SE",
       "sec": "Basic Materials",
       "m": "Europa",
-      "p": 49.44,
+      "p": 49.42,
       "cur": "EUR",
       "dcf": 56.55,
       "up": 14.4,
-      "dmin": 19.0,
+      "dmin": 18.9,
       "smax": 12.6,
       "s": [
         3,
@@ -12098,12 +12098,12 @@
       "n": "Bouygues SA",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 46.84,
+      "p": 46.94,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.9,
-      "smax": 12.0,
+      "dmin": 18.1,
+      "smax": 11.8,
       "s": [
         3,
         4,
@@ -12153,12 +12153,12 @@
       "n": "Capgemini SE",
       "sec": "Technology",
       "m": "Europa",
-      "p": 127.9,
+      "p": 128.75,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 49.4,
-      "smax": 13.6,
+      "dmin": 50.4,
+      "smax": 13.0,
       "s": [
         3,
         4,
@@ -12168,8 +12168,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 9.3,
-        "trailingPE": 16.251589,
+        "evEbitda": 9.556,
+        "trailingPE": 16.359594,
         "forwardPE": 8.528868,
         "netIncome": 1375000064,
         "totalRevenue": 23439998976,
@@ -12180,7 +12180,7 @@
         "debtToEquity": 87.509,
         "revenueGrowth": 0.088,
         "targetMean": 151.11472,
-        "pe": 16.251589
+        "pe": 16.359594
       }
     },
     {
@@ -12188,12 +12188,12 @@
       "n": "Kering SA",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 149.96,
+      "p": 154.3,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.2,
-      "smax": 52.6,
+      "dmin": 3.1,
+      "smax": 51.2,
       "s": [
         3,
         4,
@@ -12203,8 +12203,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 11.524,
-        "trailingPE": 17.518017,
+        "evEbitda": 11.4,
+        "trailingPE": 18.074068,
         "forwardPE": 18.038265,
         "netIncome": -322000000,
         "totalRevenue": 14456000512,
@@ -12215,7 +12215,7 @@
         "debtToEquity": 116.567,
         "revenueGrowth": -0.029,
         "targetMean": 228.49231,
-        "pe": 17.518017
+        "pe": 18.074068
       }
     },
     {
@@ -12223,12 +12223,12 @@
       "n": "Pernod Ricard SA",
       "sec": "Consumer Defensive",
       "m": "Europa",
-      "p": 68.4,
+      "p": 67.54,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 25.2,
-      "smax": 16.3,
+      "dmin": 23.6,
+      "smax": 17.4,
       "s": [
         3,
         4,
@@ -12238,8 +12238,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 11.034,
-        "trailingPE": 14.339623,
+        "evEbitda": 11.029,
+        "trailingPE": 14.155135,
         "forwardPE": 11.879959,
         "netIncome": 1203000064,
         "totalRevenue": 9404000256,
@@ -12250,7 +12250,7 @@
         "debtToEquity": 76.644,
         "revenueGrowth": -0.132,
         "targetMean": 80.07895,
-        "pe": 14.339623
+        "pe": 14.155135
       }
     },
     {
@@ -12258,12 +12258,12 @@
       "n": "A2A SpA",
       "sec": "Utilities",
       "m": "Europa",
-      "p": 2.12,
+      "p": 2.13,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.3,
-      "smax": 15.1,
+      "dmin": 3.7,
+      "smax": 14.8,
       "s": [
         3,
         4,
@@ -12434,8 +12434,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 6.523,
-        "trailingPE": 9.645454,
+        "evEbitda": 6.365,
+        "trailingPE": 10.12381,
         "forwardPE": 10.9854355,
         "netIncome": 655000000,
         "totalRevenue": 17592000512,
@@ -12446,7 +12446,7 @@
         "debtToEquity": 118.56,
         "revenueGrowth": null,
         "targetMean": 2.6375,
-        "pe": 9.645454
+        "pe": 10.12381
       }
     },
     {
@@ -12454,12 +12454,12 @@
       "n": "Unipol Gruppo SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 27.45,
+      "p": 27.72,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 57.8,
-      "smax": 6.8,
+      "dmin": 59.3,
+      "smax": 5.8,
       "s": [
         3,
         4,
@@ -12469,8 +12469,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 6.609,
-        "trailingPE": 11.831897,
+        "evEbitda": 6.758,
+        "trailingPE": 11.956897,
         "forwardPE": 12.520029,
         "netIncome": 1696999936,
         "totalRevenue": 11680000000,
@@ -12481,7 +12481,7 @@
         "debtToEquity": 40.819,
         "revenueGrowth": 0.057,
         "targetMean": 31.57143,
-        "pe": 11.831897
+        "pe": 11.956897
       }
     },
     {
@@ -12489,12 +12489,12 @@
       "n": "Assicurazioni Generali SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 44.62,
+      "p": 44.71,
       "cur": "EUR",
       "dcf": 50.32,
-      "up": 12.8,
-      "dmin": 45.3,
-      "smax": 3.5,
+      "up": 12.5,
+      "dmin": 45.6,
+      "smax": 3.3,
       "s": [
         3,
         4,
@@ -12665,8 +12665,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 12.769,
-        "trailingPE": 15.125423,
+        "evEbitda": 12.882,
+        "trailingPE": 15.162711,
         "forwardPE": 12.718193,
         "netIncome": 4526000128,
         "totalRevenue": 59320000512,
@@ -12677,7 +12677,7 @@
         "debtToEquity": 118.93,
         "revenueGrowth": 0.054,
         "targetMean": 44.775,
-        "pe": 15.125423
+        "pe": 15.162711
       }
     },
     {
@@ -12685,12 +12685,12 @@
       "n": "Mediobanca SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 25.83,
+      "p": 25.97,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 77.9,
-      "smax": 11.6,
+      "dmin": 78.8,
+      "smax": 11.1,
       "s": [
         3,
         4,
@@ -12862,7 +12862,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 16.043478,
+        "trailingPE": 16.149069,
         "forwardPE": 13.259399,
         "netIncome": 388500000.0,
         "totalRevenue": 1014400000.0,
@@ -12874,7 +12874,7 @@
         "revenueGrowth": 0.148,
         "targetMean": 26.4,
         "quarter": "2026-06-30",
-        "pe": 16.043478,
+        "pe": 16.149069,
         "quarterlyHistory": [
           {
             "quarter": "2026-06-30",
@@ -12888,12 +12888,12 @@
       "n": "Banca Mediolanum SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 20.85,
+      "p": 20.9,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 37.7,
-      "smax": 14.2,
+      "dmin": 38.1,
+      "smax": 14.0,
       "s": [
         3,
         4,
@@ -12904,7 +12904,7 @@
       "chk": {},
       "fund": {
         "evEbitda": null,
-        "trailingPE": 11.779661,
+        "trailingPE": 11.824859,
         "forwardPE": 12.294479,
         "netIncome": 511859000.0,
         "totalRevenue": 801598000.0,
@@ -12916,7 +12916,7 @@
         "revenueGrowth": 0.106,
         "targetMean": 26.225,
         "quarter": "2025-12-31",
-        "pe": 11.779661,
+        "pe": 11.824859,
         "quarterlyHistory": [
           {
             "quarter": "2025-12-31",
@@ -12997,12 +12997,12 @@
       "n": "Amplifon SpA",
       "sec": "Healthcare",
       "m": "Europa",
-      "p": 12.81,
+      "p": 12.88,
       "cur": "EUR",
       "dcf": 14.52,
-      "up": 13.3,
-      "dmin": 68.0,
-      "smax": 8.5,
+      "up": 12.7,
+      "dmin": 68.8,
+      "smax": 8.1,
       "s": [
         3,
         4,
@@ -13213,12 +13213,12 @@
       "n": "Moncler SpA",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 35.61,
+      "p": 36.0,
       "cur": "EUR",
       "dcf": 40.85,
-      "up": 14.7,
-      "dmin": 3.0,
-      "smax": 38.3,
+      "up": 13.5,
+      "dmin": 4.2,
+      "smax": 37.6,
       "s": [
         3,
         4,
@@ -13389,8 +13389,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 10.603,
-        "trailingPE": 15.1531925,
+        "evEbitda": 10.744,
+        "trailingPE": 15.3404255,
         "forwardPE": 14.093648,
         "netIncome": 637921984,
         "totalRevenue": 3196375040,
@@ -13401,7 +13401,7 @@
         "debtToEquity": 33.88,
         "revenueGrowth": 0.052,
         "targetMean": 54.128,
-        "pe": 15.1531925
+        "pe": 15.3404255
       }
     },
     {
@@ -13409,12 +13409,12 @@
       "n": "Buzzi SpA",
       "sec": "Basic Materials",
       "m": "Europa",
-      "p": 43.24,
+      "p": 43.63,
       "cur": "EUR",
       "dcf": 48.9,
-      "up": 13.1,
-      "dmin": 21.7,
-      "smax": 19.8,
+      "up": 12.1,
+      "dmin": 22.8,
+      "smax": 19.0,
       "s": [
         3,
         4,
@@ -13585,8 +13585,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 5.983,
-        "trailingPE": 9.084034,
+        "evEbitda": 6.062,
+        "trailingPE": 9.072614,
         "forwardPE": 8.80845,
         "netIncome": 859011008,
         "totalRevenue": 4529731072,
@@ -13597,7 +13597,7 @@
         "debtToEquity": 6.827,
         "revenueGrowth": 0.001,
         "targetMean": 47.73529,
-        "pe": 9.084034
+        "pe": 9.072614
       }
     },
     {
@@ -13605,12 +13605,12 @@
       "n": "Nexi SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 4.3,
+      "p": 4.33,
       "cur": "EUR",
       "dcf": 4.83,
-      "up": 12.3,
-      "dmin": 76.9,
-      "smax": 9.2,
+      "up": 11.5,
+      "dmin": 78.4,
+      "smax": 8.4,
       "s": [
         3,
         4,
@@ -13781,8 +13781,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 7.368,
-        "trailingPE": 6.502884,
+        "evEbitda": 7.444,
+        "trailingPE": 6.5785694,
         "forwardPE": 6.3394036,
         "netIncome": -3364000000,
         "totalRevenue": 6321999872,
@@ -13793,7 +13793,7 @@
         "debtToEquity": 86.669,
         "revenueGrowth": 0.016,
         "targetMean": 4.31235,
-        "pe": 6.502884
+        "pe": 6.5785694
       }
     },
     {
@@ -13861,7 +13861,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 4.4,
-      "smax": 0.0,
+      "smax": 0.4,
       "s": [
         3,
         4,
@@ -15513,7 +15513,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -1.264,
+        "evEbitda": -1.315,
         "trailingPE": -25.059666,
         "forwardPE": -23.035557,
         "netIncome": -1468695040,
@@ -15603,7 +15603,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -4.441,
+        "evEbitda": -5.251,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -2744184.0,
@@ -15646,7 +15646,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 27.6,
+      "dmin": 27.7,
       "smax": 84.7,
       "s": [
         3,
@@ -16144,7 +16144,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -642.891,
+        "evEbitda": -619.587,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -1636195,
@@ -16413,11 +16413,11 @@
       "n": "Acumen Pharmaceuticals, Inc. - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.21,
+      "p": 0.2,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 28.2,
+      "dmin": 28.1,
       "smax": 94.3,
       "s": [
         3,
@@ -16915,7 +16915,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 17.535,
+        "evEbitda": 17.534,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -2224876.0,
@@ -18186,7 +18186,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 85.453,
+        "evEbitda": 86.021,
         "trailingPE": 95.5,
         "forwardPE": null,
         "netIncome": 286445,
@@ -21635,7 +21635,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.3,
+      "dmin": 17.2,
       "smax": 89.1,
       "s": [
         3,
@@ -22122,7 +22122,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 18.9,
+      "dmin": 19.0,
       "smax": 97.1,
       "s": [
         3,
@@ -22549,7 +22549,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 0.727,
+        "evEbitda": 0.85,
         "trailingPE": -2.3035715,
         "forwardPE": -2.1428573,
         "netIncome": -20511004,
@@ -23401,8 +23401,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 40.0,
-      "smax": 99.3,
+      "dmin": 42.9,
+      "smax": 99.2,
       "s": [
         3,
         4,
@@ -24979,7 +24979,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -19.838,
+        "evEbitda": -20.548,
         "trailingPE": 13.830755,
         "forwardPE": 13.588111,
         "netIncome": -82449000,
@@ -26622,8 +26622,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.368,
-        "trailingPE": 0.00025985308,
+        "evEbitda": -0.359,
+        "trailingPE": 0.00027231177,
         "forwardPE": null,
         "netIncome": -13542330,
         "totalRevenue": 62274980,
@@ -26634,7 +26634,7 @@
         "debtToEquity": 11.412,
         "revenueGrowth": -0.386,
         "targetMean": null,
-        "pe": 0.00025985308
+        "pe": 0.00027231177
       }
     },
     {
@@ -27404,8 +27404,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 37.2,
-      "smax": 1.8,
+      "dmin": 39.7,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -27676,7 +27676,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 335.6,
-      "smax": 3.9,
+      "smax": 4.6,
       "s": [
         3,
         4,
@@ -28776,7 +28776,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 3.4471157,
+        "trailingPE": 3.514706,
         "forwardPE": 4.043461,
         "netIncome": 6400248.0,
         "totalRevenue": 8565440.0,
@@ -28788,7 +28788,7 @@
         "revenueGrowth": null,
         "targetMean": 8.0,
         "quarter": "2026-09-30",
-        "pe": 3.4471157,
+        "pe": 3.514706,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -28990,7 +28990,7 @@
         ]
       },
       "fund": {
-        "evEbitda": 281.713,
+        "evEbitda": 281.871,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -13205000,
@@ -29009,12 +29009,12 @@
       "n": "Forafric Global PLC - Warrants",
       "sec": "Mercato",
       "m": "USA",
-      "p": 1.77,
+      "p": 1.83,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
-      "smax": 6.8,
+      "dmin": 3.1,
+      "smax": 3.9,
       "s": [
         3,
         4,
@@ -29651,8 +29651,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 261.583,
-        "trailingPE": 195.3,
+        "evEbitda": 274.606,
+        "trailingPE": 244.12502,
         "forwardPE": null,
         "netIncome": 609382,
         "totalRevenue": 6206178,
@@ -29663,7 +29663,7 @@
         "debtToEquity": 169.577,
         "revenueGrowth": 2.741,
         "targetMean": null,
-        "pe": 195.3
+        "pe": 244.12502
       }
     },
     {
@@ -30560,8 +30560,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.885,
-        "trailingPE": 1.6272726,
+        "evEbitda": -0.876,
+        "trailingPE": 1.678125,
         "forwardPE": null,
         "netIncome": 577826,
         "totalRevenue": 30561200,
@@ -30572,7 +30572,7 @@
         "debtToEquity": 6.408,
         "revenueGrowth": -0.637,
         "targetMean": null,
-        "pe": 1.6272726
+        "pe": 1.678125
       }
     },
     {
@@ -31562,8 +31562,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 0.863,
-        "trailingPE": 0.68456376,
+        "evEbitda": 0.847,
+        "trailingPE": 0.7338129,
         "forwardPE": null,
         "netIncome": 6583003,
         "totalRevenue": 73130664,
@@ -31574,7 +31574,7 @@
         "debtToEquity": 26.727,
         "revenueGrowth": 0.307,
         "targetMean": null,
-        "pe": 0.68456376
+        "pe": 0.7338129
       }
     },
     {
@@ -31758,7 +31758,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -5.099,
+        "evEbitda": -4.963,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -2222000.0,
@@ -32278,7 +32278,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -223.719,
+        "evEbitda": -239.293,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -267971,
@@ -32301,7 +32301,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 46.1,
+      "dmin": 46.7,
       "smax": 97.8,
       "s": [
         3,
@@ -32527,7 +32527,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -7.468,
+        "evEbitda": -7.628,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -26464717.0,
@@ -32581,7 +32581,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.199,
+        "evEbitda": -0.14,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -1375091.0,
@@ -32635,7 +32635,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.297,
+        "evEbitda": -0.364,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -1702049.0,
@@ -32689,7 +32689,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -3.089,
+        "evEbitda": -3.284,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -18175000.0,
@@ -32732,8 +32732,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 60.5,
-      "smax": 68.4,
+      "dmin": 61.3,
+      "smax": 68.3,
       "s": [
         3,
         4,
@@ -32743,7 +32743,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.874,
+        "evEbitda": -0.985,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -1479000.0,
@@ -32797,7 +32797,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.111,
+        "evEbitda": -0.12,
         "trailingPE": 26.648148,
         "forwardPE": 21.648146,
         "netIncome": -1761394048,
@@ -32993,7 +32993,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -0.371,
+        "evEbitda": -0.354,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -206052992,
@@ -33277,7 +33277,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -2.327,
+        "evEbitda": -2.312,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -1886074.0,
@@ -34635,7 +34635,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 80.7,
+      "dmin": 80.8,
       "smax": 83.9,
       "s": [
         3,
@@ -35243,7 +35243,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.586,
+        "evEbitda": -0.587,
         "trailingPE": -2.8888886,
         "forwardPE": -2.9074073,
         "netIncome": -84134200,
@@ -35494,7 +35494,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -2.228,
+        "evEbitda": -2.216,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -50953816,
@@ -35517,7 +35517,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 8.3,
+      "dmin": 8.4,
       "smax": 81.3,
       "s": [
         3,
@@ -38437,7 +38437,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 35.8,
+      "dmin": 36.2,
       "smax": 82.3,
       "s": [
         3,
@@ -42872,7 +42872,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 10.125306,
+        "trailingPE": 10.3025,
         "forwardPE": 8.74928,
         "netIncome": 36434000.0,
         "totalRevenue": 101515000.0,
@@ -42884,7 +42884,7 @@
         "revenueGrowth": 0.221,
         "targetMean": 56.0,
         "quarter": "2026-09-30",
-        "pe": 10.125306,
+        "pe": 10.3025,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -43341,7 +43341,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 20.1,
+      "dmin": 20.2,
       "smax": 77.0,
       "s": [
         3,
@@ -43396,7 +43396,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 41.8,
+      "dmin": 41.9,
       "smax": 92.3,
       "s": [
         3,
@@ -44369,7 +44369,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 47.9,
+      "dmin": 48.7,
       "smax": 99.9,
       "s": [
         3,
@@ -46143,8 +46143,8 @@
         ]
       },
       "fund": {
-        "evEbitda": 4.115,
-        "trailingPE": 7.916279,
+        "evEbitda": 4.268,
+        "trailingPE": 7.736364,
         "forwardPE": 8.634561,
         "netIncome": 7196000.0,
         "totalRevenue": 79812000.0,
@@ -46156,7 +46156,7 @@
         "revenueGrowth": -0.026,
         "targetMean": 31.0,
         "quarter": "2026-09-30",
-        "pe": 7.916279,
+        "pe": 7.736364,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -46186,7 +46186,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.1,
+      "dmin": 18.2,
       "smax": 99.2,
       "s": [
         3,
@@ -46241,7 +46241,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.1,
+      "dmin": 3.2,
       "smax": 84.6,
       "s": [
         3,
@@ -46252,7 +46252,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.332,
+        "evEbitda": -0.328,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -774395.0,
@@ -46793,7 +46793,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.127,
+        "evEbitda": -0.133,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -89469672,
@@ -48068,7 +48068,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -22.693,
+        "evEbitda": -23.169,
         "trailingPE": -37.344116,
         "forwardPE": -35.84899,
         "netIncome": -22529000,
@@ -48308,8 +48308,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.1,
-      "smax": 2.7,
+      "dmin": 5.3,
+      "smax": 2.5,
       "s": [
         3,
         4,
@@ -51323,7 +51323,7 @@
       "n": "AmperCap Acquisition Company - Ordinary Shares",
       "sec": "Financial Services",
       "m": "USA",
-      "p": 10.07,
+      "p": 10.08,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -53227,12 +53227,12 @@
       "n": "Aptevo Therapeutics Inc. - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.27,
+      "p": 2.45,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 12.9,
-      "smax": 98.6,
+      "dmin": 885.9,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -53341,7 +53341,7 @@
       "cur": "USD",
       "dcf": 7.92,
       "up": 130.2,
-      "dmin": 11.0,
+      "dmin": 11.3,
       "smax": 61.3,
       "s": [
         3,
@@ -54153,7 +54153,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.1,
+      "dmin": 5.0,
       "smax": 93.4,
       "s": [
         3,
@@ -54435,7 +54435,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.341,
+        "evEbitda": -0.396,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -3669200.0,
@@ -54544,7 +54544,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 4.815,
+        "evEbitda": 4.818,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -83836912,
@@ -54567,7 +54567,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 18.6,
+      "dmin": 18.5,
       "smax": 82.1,
       "s": [
         3,
@@ -54633,8 +54633,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -2.478,
-        "trailingPE": 0.2112676,
+        "evEbitda": -2.592,
+        "trailingPE": 0.20114942,
         "forwardPE": -3.5444,
         "netIncome": 5084000,
         "totalRevenue": 15521000,
@@ -54645,7 +54645,7 @@
         "debtToEquity": 27.171,
         "revenueGrowth": -0.552,
         "targetMean": null,
-        "pe": 0.2112676
+        "pe": 0.20114942
       }
     },
     {
@@ -57038,7 +57038,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -66.198,
+        "evEbitda": -66.145,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -347000.0,
@@ -57901,7 +57901,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -4.732,
+        "evEbitda": -8.882,
         "trailingPE": -19.981133,
         "forwardPE": -13.64151,
         "netIncome": -48978000,
@@ -59153,7 +59153,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 24.713,
+        "evEbitda": 25.102,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -139720.0,
@@ -62700,7 +62700,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 0.502,
+        "evEbitda": 0.539,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -2917889.0,
@@ -64356,7 +64356,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -1.625,
+        "evEbitda": -1.752,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -74816840,
@@ -64390,7 +64390,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 0.373,
+        "evEbitda": 0.355,
         "trailingPE": -1.8551764,
         "forwardPE": -1.7973669,
         "netIncome": -23400948,
@@ -65801,12 +65801,12 @@
       "n": "Atossa Therapeutics, Inc. - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 1.54,
+      "p": 1.55,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.4,
-      "smax": 86.3,
+      "dmin": 4.7,
+      "smax": 86.2,
       "s": [
         3,
         4,
@@ -65871,7 +65871,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 8.078,
+        "evEbitda": 8.102,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -83684.0,
@@ -66789,8 +66789,8 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -2.433,
-        "trailingPE": 3.3804345,
+        "evEbitda": -2.475,
+        "trailingPE": 3.5340908,
         "forwardPE": null,
         "netIncome": 16690575,
         "totalRevenue": 142629088,
@@ -66801,7 +66801,7 @@
         "debtToEquity": 11.232,
         "revenueGrowth": 1.96,
         "targetMean": null,
-        "pe": 3.3804345
+        "pe": 3.5340908
       }
     },
     {
@@ -67096,7 +67096,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 10.799196,
+        "trailingPE": 11.298319,
         "forwardPE": null,
         "netIncome": 2523000.0,
         "totalRevenue": 8401000.0,
@@ -67108,7 +67108,7 @@
         "revenueGrowth": 0.044,
         "targetMean": null,
         "quarter": "2026-09-30",
-        "pe": 10.799196,
+        "pe": 11.298319,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -67310,7 +67310,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -205.28,
+        "evEbitda": -173.722,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -738427.0,
@@ -67788,7 +67788,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.631,
+        "evEbitda": -0.632,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -4079350.0,
@@ -68475,11 +68475,11 @@
       "n": "Aurelion Inc.  - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.9,
+      "p": 0.89,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 148.7,
+      "dmin": 148.6,
       "smax": 79.0,
       "s": [
         3,
@@ -68533,7 +68533,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.4,
+      "dmin": 17.5,
       "smax": 65.9,
       "s": [
         3,
@@ -68859,7 +68859,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 246.5,
+      "dmin": 246.7,
       "smax": 90.7,
       "s": [
         3,
@@ -69303,7 +69303,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 9.176811,
+        "trailingPE": 8.968839,
         "forwardPE": 7.8887744,
         "netIncome": 10184000.0,
         "totalRevenue": 30370000.0,
@@ -69315,7 +69315,7 @@
         "revenueGrowth": null,
         "targetMean": 41.0,
         "quarter": "2026-09-30",
-        "pe": 9.176811,
+        "pe": 8.968839,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -70857,8 +70857,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 1706.5,
-      "smax": 3.4,
+      "dmin": 502.2,
+      "smax": 36.3,
       "s": [
         3,
         4,
@@ -71380,7 +71380,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.1,
+      "dmin": 17.2,
       "smax": 88.4,
       "s": [
         3,
@@ -71596,7 +71596,7 @@
       "cur": "USD",
       "dcf": 17.0,
       "up": 158.0,
-      "dmin": 0.0,
+      "dmin": 1669.3,
       "smax": 16.6,
       "s": [
         3,
@@ -71768,7 +71768,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -4.918,
+        "evEbitda": -4.991,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -17625000.0,
@@ -71804,7 +71804,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 13.4,
-      "smax": 57.2,
+      "smax": 57.1,
       "s": [
         3,
         4,
@@ -72425,7 +72425,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.36,
+        "evEbitda": -0.396,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -10314672,
@@ -73573,7 +73573,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.573,
+        "evEbitda": -0.588,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -6637416.0,
@@ -73616,8 +73616,8 @@
       "cur": "USD",
       "dcf": 9.8,
       "up": 90.7,
-      "dmin": 292.0,
-      "smax": 28.7,
+      "dmin": 292.4,
+      "smax": 28.6,
       "s": [
         3,
         4,
@@ -74354,7 +74354,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 67.3,
+      "dmin": 67.5,
       "smax": 94.0,
       "s": [
         3,
@@ -75049,7 +75049,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 13.318725,
+        "trailingPE": 13.336436,
         "forwardPE": 12.456171,
         "netIncome": 67254000.0,
         "totalRevenue": 187385000.0,
@@ -75061,7 +75061,7 @@
         "revenueGrowth": 0.077,
         "targetMean": 122.33333,
         "quarter": "2026-09-30",
-        "pe": 13.318725,
+        "pe": 13.336436,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -75138,7 +75138,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -11.323,
+        "evEbitda": -10.323,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -490626,
@@ -75550,7 +75550,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 17.028036,
+        "trailingPE": 16.715595,
         "forwardPE": 7.7444935,
         "netIncome": 13457693,
         "totalRevenue": 26503580,
@@ -75561,7 +75561,7 @@
         "debtToEquity": 20.05,
         "revenueGrowth": -0.002,
         "targetMean": null,
-        "pe": 17.028036
+        "pe": 16.715595
       }
     },
     {
@@ -75573,7 +75573,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 32.5,
+      "dmin": 32.7,
       "smax": 96.2,
       "s": [
         3,
@@ -75584,7 +75584,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.258,
+        "evEbitda": -0.263,
         "trailingPE": null,
         "forwardPE": null,
         "netIncome": -27067488,
@@ -76035,11 +76035,11 @@
       "n": "Bradbury Capital Inc. - Ordinary Shares",
       "sec": "Technology",
       "m": "USA",
-      "p": 4.07,
+      "p": 4.08,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 270.5,
+      "dmin": 270.9,
       "smax": 73.7,
       "s": [
         3,
@@ -76234,8 +76234,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 24.0,
-      "smax": 43.6,
+      "dmin": 20.0,
+      "smax": 45.5,
       "s": [
         3,
         4,
@@ -76268,8 +76268,8 @@
       "cur": "USD",
       "dcf": 12.0,
       "up": 29.4,
-      "dmin": 69.1,
-      "smax": 22.9,
+      "dmin": 71.5,
+      "smax": 21.8,
       "s": [
         3,
         4,
@@ -76751,11 +76751,11 @@
       "n": "Bone Biologics Corp - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.27,
+      "p": 0.26,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.3,
+      "dmin": 13.2,
       "smax": 88.9,
       "s": [
         3,
@@ -78591,8 +78591,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.3,
-      "smax": 67.0,
+      "dmin": 5.4,
+      "smax": 67.2,
       "s": [
         3,
         4,
@@ -79964,7 +79964,7 @@
       "fund": {
         "pe": 0.0116830645,
         "trailingPE": 0.0116830645,
-        "evEbitda": 13.052,
+        "evEbitda": 12.914,
         "roe": -0.00685
       }
     },
@@ -79978,7 +79978,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 3.1,
-      "smax": 0.2,
+      "smax": 0.3,
       "s": [
         3,
         4,
@@ -80295,7 +80295,7 @@
       "fund": {
         "pe": 0.71428573,
         "trailingPE": 0.71428573,
-        "evEbitda": -1.605,
+        "evEbitda": -1.615,
         "roe": -0.46030998
       }
     },
@@ -80344,7 +80344,7 @@
       "fund": {
         "pe": 0.0044519403,
         "trailingPE": 0.0044519403,
-        "evEbitda": 0.355,
+        "evEbitda": 0.341,
         "roe": -0.41997
       }
     },
@@ -81274,8 +81274,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.0,
-      "smax": 92.4,
+      "dmin": 3.9,
+      "smax": 92.5,
       "s": [
         3,
         4,
@@ -81323,7 +81323,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.9,
+      "dmin": 31.0,
       "smax": 76.6,
       "s": [
         3,
@@ -82006,7 +82006,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 56.1,
+      "dmin": 56.2,
       "smax": 93.7,
       "s": [
         3,
@@ -82664,7 +82664,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 35.4,
+      "dmin": 35.5,
       "smax": 66.0,
       "s": [
         3,
@@ -82922,7 +82922,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 25.3,
+      "dmin": 25.4,
       "smax": 16.8,
       "s": [
         3,
@@ -83354,7 +83354,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -6.431,
+        "evEbitda": -7.512,
         "roe": -1.61931
       }
     },
@@ -83367,7 +83367,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.4,
+      "dmin": 2.5,
       "smax": 99.8,
       "s": [
         3,
@@ -83378,9 +83378,9 @@
       ],
       "chk": {},
       "fund": {
-        "pe": 0.072525,
-        "trailingPE": 0.072525,
-        "evEbitda": -0.463
+        "pe": 1.4505,
+        "trailingPE": 1.4505,
+        "evEbitda": -0.457
       }
     },
     {
@@ -83405,7 +83405,7 @@
       "fund": {
         "quarter": "2026-06-30",
         "ebitda": -236050.0,
-        "evEbitda": 0.316,
+        "evEbitda": -0.351,
         "netIncome": -286451.0,
         "totalRevenue": 47917.0,
         "freeCashflow": -422741.0,
@@ -83481,12 +83481,12 @@
       "n": "Bio Green Med Solution, Inc. - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.7,
+      "p": 0.71,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 60.2,
-      "smax": 74.8,
+      "dmin": 61.4,
+      "smax": 74.6,
       "s": [
         3,
         4,
@@ -83498,7 +83498,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -517000.0,
-        "evEbitda": -0.354,
+        "evEbitda": -0.385,
         "netIncome": -449000.0,
         "totalRevenue": 454000.0,
         "freeCashflow": -288000.0,
@@ -85649,7 +85649,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 35.8,
+      "dmin": 38.5,
       "smax": 99.6,
       "s": [
         3,
@@ -85660,7 +85660,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 29.212
+        "evEbitda": 30.442
       }
     },
     {
@@ -86142,8 +86142,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 12.5,
-      "smax": 72.9,
+      "dmin": 13.0,
+      "smax": 72.8,
       "s": [
         3,
         4,
@@ -86179,9 +86179,9 @@
       ],
       "chk": {},
       "fund": {
-        "pe": 0.03065825,
-        "trailingPE": 0.03065825,
-        "evEbitda": -1.019,
+        "pe": 0.033915214,
+        "trailingPE": 0.033915214,
+        "evEbitda": -0.947,
         "roe": -0.30751
       }
     },
@@ -87620,9 +87620,9 @@
       ],
       "chk": {},
       "fund": {
-        "pe": 24.599998,
-        "trailingPE": 24.599998,
-        "evEbitda": -9.847,
+        "pe": 28.384617,
+        "trailingPE": 28.384617,
+        "evEbitda": -10.926,
         "roe": -0.32841
       }
     },
@@ -88649,7 +88649,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.1,
+      "dmin": 1.8,
       "smax": 85.8,
       "s": [
         3,
@@ -90188,12 +90188,12 @@
       "n": "Basel Medical Group Ltd - ordinary shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.31,
+      "p": 3.05,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 23.0,
-      "smax": 97.2,
+      "dmin": 1072.6,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -90203,7 +90203,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -2.86,
+        "evEbitda": -17.899,
         "roe": -0.28661
       }
     },
@@ -90625,7 +90625,7 @@
       "fund": {
         "quarter": "2026-06-30",
         "ebitda": -349433.0,
-        "evEbitda": -148.117,
+        "evEbitda": -148.794,
         "netIncome": -348179.0,
         "totalRevenue": 0.0,
         "freeCashflow": -1298085.0,
@@ -90659,7 +90659,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 15.9,
+      "dmin": 15.8,
       "smax": 61.0,
       "s": [
         3,
@@ -90672,7 +90672,7 @@
       "fund": {
         "pe": -2.3170269,
         "trailingPE": -2.3170269,
-        "evEbitda": -0.948,
+        "evEbitda": -0.771,
         "roe": -0.48400003
       }
     },
@@ -91655,8 +91655,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.2,
-      "smax": 59.0,
+      "dmin": 16.7,
+      "smax": 59.2,
       "s": [
         3,
         4,
@@ -91718,7 +91718,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -389486.0,
-        "evEbitda": -1.525,
+        "evEbitda": -1.241,
         "netIncome": -3675603.0,
         "totalRevenue": 44948.0,
         "freeCashflow": -806644.0,
@@ -92287,7 +92287,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -1358452.0,
-        "evEbitda": -5.786,
+        "evEbitda": -5.84,
         "netIncome": -1708749.0,
         "totalRevenue": 4458271.0,
         "freeCashflow": -3528657.0,
@@ -92495,8 +92495,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 10.011775,
-        "trailingPE": 10.011775,
+        "pe": 9.939748,
+        "trailingPE": 9.939748,
         "netIncome": 159853000.0,
         "totalRevenue": 550782000.0,
         "freeCashflow": 279990000.0,
@@ -92524,15 +92524,15 @@
     },
     {
       "t": "BOLD",
-      "n": "Boundless Bio, Inc. - Common Stock",
+      "n": "Serapha Bio, Inc. - Common Stock",
       "sec": "Healthcare",
       "m": "USA",
       "p": 2.66,
       "cur": "USD",
       "dcf": 4.0,
       "up": 50.4,
-      "dmin": 176.8,
-      "smax": 15.9,
+      "dmin": 6.4,
+      "smax": 0.6,
       "s": [
         3,
         4,
@@ -92802,7 +92802,7 @@
       "fund": {
         "pe": 1.9308621,
         "trailingPE": 1.9308621,
-        "evEbitda": -1.957,
+        "evEbitda": -1.944,
         "roe": -0.2176
       }
     },
@@ -93442,8 +93442,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 8.218518,
-        "trailingPE": 8.218518,
+        "pe": 8.634242,
+        "trailingPE": 8.634242,
         "netIncome": 3321000.0,
         "totalRevenue": 13673000.0,
         "freeCashflow": 6247000.0,
@@ -93478,7 +93478,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 26.5,
+      "dmin": 26.2,
       "smax": 99.4,
       "s": [
         3,
@@ -94064,8 +94064,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 13.113712,
-        "trailingPE": 13.113712,
+        "pe": 13.157718,
+        "trailingPE": 13.157718,
         "netIncome": 1019000.0,
         "totalRevenue": 22468000.0,
         "freeCashflow": 5462000.0,
@@ -94271,7 +94271,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.1,
+      "dmin": 17.2,
       "smax": 84.6,
       "s": [
         3,
@@ -94493,7 +94493,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -11.472,
+        "evEbitda": -13.609,
         "roe": -0.23911
       }
     },
@@ -95220,7 +95220,7 @@
       "fund": {
         "quarter": "2026-07-31",
         "ebitda": -2022000.0,
-        "evEbitda": -3.855,
+        "evEbitda": -3.94,
         "netIncome": -2008000.0,
         "totalRevenue": 47015000.0,
         "freeCashflow": -2352000.0,
@@ -95753,7 +95753,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": 182300000.0,
-        "evEbitda": 121.683,
+        "evEbitda": 123.616,
         "netIncome": -111800000.0,
         "totalRevenue": 874000000.0,
         "freeCashflow": 96700000.0,
@@ -95801,7 +95801,7 @@
       "fund": {
         "quarter": "2026-03-31",
         "ebitda": -1675105.0,
-        "evEbitda": -8.159,
+        "evEbitda": -8.235,
         "netIncome": -3512418.0,
         "totalRevenue": 7367783.0,
         "freeCashflow": -127285.0,
@@ -96092,7 +96092,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 69.8,
+      "dmin": 69.7,
       "smax": 99.9,
       "s": [
         3,
@@ -96103,7 +96103,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 0.012,
+        "evEbitda": 0.011,
         "roe": -4.33385
       }
     },
@@ -97685,7 +97685,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.5,
+      "dmin": 9.6,
       "smax": 93.3,
       "s": [
         3,
@@ -98541,8 +98541,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.137306,
-        "trailingPE": 9.137306,
+        "pe": 9.184896,
+        "trailingPE": 9.184896,
         "netIncome": 15281000.0,
         "totalRevenue": 38109000.0,
         "freeCashflow": 20725000.0,
@@ -98750,8 +98750,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 11.813952,
-        "trailingPE": 11.813952,
+        "pe": 11.841492,
+        "trailingPE": 11.841492,
         "netIncome": 10203000.0,
         "totalRevenue": 23370000.0,
         "freeCashflow": 14413000.0,
@@ -99010,7 +99010,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -215983.0,
-        "evEbitda": 56.679,
+        "evEbitda": 60.616,
         "netIncome": -145397.0,
         "totalRevenue": 3774196.0,
         "freeCashflow": 211793.0,
@@ -99041,7 +99041,7 @@
       "n": "Bit Digital, Inc. - Ordinary Share",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.57,
+      "p": 0.56,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -99145,7 +99145,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.0,
+      "dmin": 20.9,
       "smax": 81.1,
       "s": [
         3,
@@ -99401,7 +99401,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -1489682.0,
-        "evEbitda": -0.864,
+        "evEbitda": -0.848,
         "netIncome": -1436789.0,
         "totalRevenue": 0.0,
         "freeCashflow": -1345663.0,
@@ -99436,7 +99436,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 25.3,
+      "dmin": 25.2,
       "smax": 73.1,
       "s": [
         3,
@@ -99498,7 +99498,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -3180159.0,
-        "evEbitda": -7.262,
+        "evEbitda": -7.223,
         "netIncome": -4113628.0,
         "totalRevenue": 36925960.0,
         "freeCashflow": -2818005.0,
@@ -100000,12 +100000,12 @@
       "n": "Black Titan Corp - Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.22,
+      "p": 2.42,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.7,
-      "smax": 93.4,
+      "dmin": 1051.2,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -100453,8 +100453,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.971429,
-        "trailingPE": 9.971429,
+        "pe": 10.012295,
+        "trailingPE": 10.012295,
         "netIncome": 55845000.0,
         "totalRevenue": 193547000.0,
         "freeCashflow": 69333000.0,
@@ -100548,7 +100548,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -126.6,
+        "evEbitda": -106.718,
         "roe": -1.45004
       }
     },
@@ -100572,9 +100572,9 @@
       ],
       "chk": {},
       "fund": {
-        "pe": 8.073171,
-        "trailingPE": 8.073171,
-        "evEbitda": -13.349,
+        "pe": 10.030302,
+        "trailingPE": 10.030302,
+        "evEbitda": -7.533,
         "roe": 0.28795
       }
     },
@@ -101391,8 +101391,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.343589,
-        "trailingPE": 9.343589,
+        "pe": 9.391752,
+        "trailingPE": 9.391752,
         "netIncome": 15028000.0,
         "totalRevenue": 42947000.0,
         "freeCashflow": 45540000.0,
@@ -101698,8 +101698,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 11.137324,
-        "trailingPE": 11.137324,
+        "pe": 11.276292,
+        "trailingPE": 11.276292,
         "netIncome": 12735000.0,
         "totalRevenue": 35327000.0,
         "freeCashflow": 12232000.0,
@@ -101945,7 +101945,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.4,
+      "dmin": 5.2,
       "smax": 96.7,
       "s": [
         3,
@@ -101958,7 +101958,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": 432000.0,
-        "evEbitda": -4.584,
+        "evEbitda": -3.698,
         "netIncome": -18673000.0,
         "totalRevenue": 578000.0,
         "freeCashflow": -9079000.0,
@@ -102004,7 +102004,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 0.914,
+        "evEbitda": 0.907,
         "roe": -1.13036
       }
     },
@@ -102432,11 +102432,11 @@
       "n": "Byrna Technologies, Inc. - Common Stock",
       "sec": "Technology",
       "m": "USA",
-      "p": 2.71,
+      "p": 2.72,
       "cur": "USD",
       "dcf": 6.33,
-      "up": 133.6,
-      "dmin": 29.3,
+      "up": 132.7,
+      "dmin": 29.5,
       "smax": 85.1,
       "s": [
         3,
@@ -102746,7 +102746,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 198.2,
+      "dmin": 198.8,
       "smax": 91.2,
       "s": [
         3,
@@ -102843,7 +102843,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 82.6,
+      "dmin": 82.7,
       "smax": 71.4,
       "s": [
         3,
@@ -103041,7 +103041,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 32.8,
+      "dmin": 32.9,
       "smax": 64.6,
       "s": [
         3,
@@ -103054,7 +103054,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -701166.0,
-        "evEbitda": -0.084,
+        "evEbitda": 0.047,
         "netIncome": -700978.0,
         "totalRevenue": 0.0,
         "freeCashflow": -1146480.0,
@@ -103262,8 +103262,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.959108,
-        "trailingPE": 9.959108,
+        "pe": 10.090396,
+        "trailingPE": 10.090396,
         "netIncome": 22821000.0,
         "totalRevenue": 66888000.0,
         "freeCashflow": 33309000.0,
@@ -105855,7 +105855,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": 642000.0,
-        "evEbitda": -18.682,
+        "evEbitda": -18.69,
         "netIncome": -632000.0,
         "totalRevenue": 19956000.0,
         "freeCashflow": 421000.0,
@@ -105891,7 +105891,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 4.1,
-      "smax": 0.0,
+      "smax": 1.1,
       "s": [
         3,
         4,
@@ -106546,8 +106546,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 4.343486,
-        "trailingPE": 4.343486,
+        "pe": 4.380546,
+        "trailingPE": 4.380546,
         "netIncome": 7761000.0,
         "totalRevenue": 44911000.0,
         "freeCashflow": -5000.0,
@@ -107631,7 +107631,7 @@
       "n": "Cass Information Systems, Inc - Common Stock",
       "sec": "Industrials",
       "m": "USA",
-      "p": 46.81,
+      "p": 46.82,
       "cur": "USD",
       "dcf": 61.0,
       "up": 30.3,
@@ -107808,9 +107808,9 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 16.143103,
-        "trailingPE": 16.143103,
-        "evEbitda": 4.797,
+        "pe": 15.977815,
+        "trailingPE": 15.977815,
+        "evEbitda": 4.879,
         "netIncome": 10574000.0,
         "totalRevenue": 52696000.0,
         "freeCashflow": 2661000.0,
@@ -107845,7 +107845,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 52.8,
+      "dmin": 52.0,
       "smax": 97.7,
       "s": [
         3,
@@ -108550,8 +108550,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.955719,
-        "trailingPE": 9.955719,
+        "pe": 10.258554,
+        "trailingPE": 10.258554,
         "netIncome": 95174000.0,
         "totalRevenue": 254648000.0,
         "freeCashflow": 80727000.0,
@@ -108586,8 +108586,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 81.5,
-      "smax": 46.1,
+      "dmin": 80.4,
+      "smax": 46.5,
       "s": [
         3,
         4,
@@ -109438,8 +109438,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.949153,
-        "trailingPE": 9.949153,
+        "pe": 9.982993,
+        "trailingPE": 9.982993,
         "netIncome": 10868147.0,
         "totalRevenue": 25186392.0,
         "freeCashflow": 8970069.0,
@@ -110527,7 +110527,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 16.2,
-      "smax": 85.2,
+      "smax": 85.3,
       "s": [
         3,
         4,
@@ -111449,8 +111449,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 12.270492,
-        "trailingPE": 12.270492,
+        "pe": 12.30411,
+        "trailingPE": 12.30411,
         "netIncome": 16940000.0,
         "totalRevenue": 61881000.0,
         "freeCashflow": 29156000.0,
@@ -112365,8 +112365,8 @@
         ]
       },
       "fund": {
-        "pe": 2.4130177,
-        "trailingPE": 2.4130177
+        "pe": 2.29876,
+        "trailingPE": 2.29876
       }
     },
     {
@@ -112761,9 +112761,9 @@
         ]
       },
       "fund": {
-        "pe": 22.409267,
-        "trailingPE": 22.409267,
-        "evEbitda": 17.692,
+        "pe": 22.110477,
+        "trailingPE": 22.110477,
+        "evEbitda": 17.594,
         "roe": 0.23544
       }
     },
@@ -112789,7 +112789,7 @@
       "fund": {
         "pe": -22.290262,
         "trailingPE": -22.290262,
-        "evEbitda": -1.32,
+        "evEbitda": -1.266,
         "roe": -0.11229
       }
     },
@@ -113550,7 +113550,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.8,
+      "dmin": 4.1,
       "smax": 8.2,
       "s": [
         3,
@@ -114030,7 +114030,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": 0.199,
+        "evEbitda": 0.256,
         "roe": -0.41042
       }
     },
@@ -115204,9 +115204,9 @@
         ]
       },
       "fund": {
-        "pe": 30.000002,
-        "trailingPE": 30.000002,
-        "evEbitda": 34.45,
+        "pe": 28.88889,
+        "trailingPE": 28.88889,
+        "evEbitda": 36.125,
         "roe": 0.34046
       }
     },
@@ -115219,7 +115219,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 22.4,
+      "dmin": 26.7,
       "smax": 100.0,
       "s": [
         3,
@@ -115268,7 +115268,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 22.4,
+      "dmin": 22.3,
       "smax": 94.1,
       "s": [
         3,
@@ -115279,7 +115279,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.844,
+        "evEbitda": -0.832,
         "roe": -0.27618
       }
     },
@@ -115938,7 +115938,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -8782000.0,
-        "evEbitda": -54.007,
+        "evEbitda": -54.658,
         "netIncome": -14309000.0,
         "totalRevenue": 1572000.0,
         "freeCashflow": -8099000.0,
@@ -116605,8 +116605,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.1,
-      "smax": 80.1,
+      "dmin": 21.2,
+      "smax": 80.0,
       "s": [
         3,
         4,
@@ -116716,7 +116716,7 @@
       "fund": {
         "quarter": "2026-06-30",
         "ebitda": -3848023.0,
-        "evEbitda": -0.846,
+        "evEbitda": -0.715,
         "netIncome": -10568792.0,
         "totalRevenue": 2663357.0,
         "freeCashflow": -2800880.0,
@@ -118916,7 +118916,7 @@
       "fund": {
         "quarter": "2026-06-30",
         "ebitda": -699715.0,
-        "evEbitda": -7.233,
+        "evEbitda": -7.289,
         "netIncome": -1072880.0,
         "totalRevenue": 604896.0,
         "freeCashflow": -828085.0,
@@ -119335,8 +119335,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.077809,
-        "trailingPE": 9.077809,
+        "pe": 9.156977,
+        "trailingPE": 9.156977,
         "netIncome": 6033000.0,
         "totalRevenue": 16507000.0,
         "freeCashflow": 8397000.0,
@@ -119962,8 +119962,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 39.23158,
-        "trailingPE": 39.23158,
+        "pe": 38.822918,
+        "trailingPE": 38.822918,
         "netIncome": -7700000.0,
         "totalRevenue": 334100000.0,
         "freeCashflow": 605100000.0,
@@ -120199,8 +120199,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 20.673079,
-        "trailingPE": 20.673079,
+        "pe": 21.078432,
+        "trailingPE": 21.078432,
         "netIncome": 23775000.0,
         "totalRevenue": 63203000.0,
         "freeCashflow": 36208000.0,
@@ -120236,7 +120236,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 10.3,
-      "smax": 77.3,
+      "smax": 77.4,
       "s": [
         3,
         4,
@@ -121564,8 +121564,8 @@
         ]
       },
       "fund": {
-        "pe": 2.4809844,
-        "trailingPE": 2.4809844,
+        "pe": 2.4481235,
+        "trailingPE": 2.4481235,
         "roe": 0.35322
       }
     },
@@ -121800,7 +121800,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -0.512,
+        "evEbitda": -0.777,
         "roe": -0.21338
       }
     },
@@ -121912,7 +121912,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 51.1,
+      "dmin": 51.2,
       "smax": 3.0,
       "s": [
         3,
@@ -122008,7 +122008,7 @@
       "n": "Charlton Aria Acquisition Corporation - Class A Ordinary Shares",
       "sec": "Financial Services",
       "m": "USA",
-      "p": 11.04,
+      "p": 11.05,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -122680,8 +122680,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 13.542577,
-        "trailingPE": 13.542577,
+        "pe": 13.631868,
+        "trailingPE": 13.631868,
         "netIncome": 34609000.0,
         "totalRevenue": 81656000.0,
         "freeCashflow": 35105000.0,
@@ -123473,7 +123473,7 @@
             "netIncome": -2065999.0
           }
         ],
-        "evEbitda": -2.768
+        "evEbitda": -2.755
       }
     },
     {
@@ -123657,8 +123657,8 @@
         ]
       },
       "fund": {
-        "pe": 2.7005494,
-        "trailingPE": 2.7005494,
+        "pe": 2.6353886,
+        "trailingPE": 2.6353886,
         "roe": 0.35838002
       }
     },
@@ -124055,8 +124055,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 8.757842,
-        "trailingPE": 8.757842,
+        "pe": 8.8354435,
+        "trailingPE": 8.8354435,
         "netIncome": 12707000.0,
         "totalRevenue": 31695000.0,
         "freeCashflow": 10747000.0,
@@ -124091,8 +124091,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 8.2,
-      "smax": 46.3,
+      "dmin": 8.3,
+      "smax": 46.2,
       "s": [
         3,
         4,
@@ -124102,7 +124102,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -1.007,
+        "evEbitda": -1.043,
         "roe": -0.0141199995
       }
     },
@@ -124400,8 +124400,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 42.2,
-      "smax": 77.0,
+      "dmin": 42.7,
+      "smax": 76.9,
       "s": [
         3,
         4,
@@ -124848,7 +124848,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 68.0,
+      "dmin": 68.2,
       "smax": 78.6,
       "s": [
         3,
@@ -125266,7 +125266,7 @@
       "fund": {
         "pe": 0.00010597302,
         "trailingPE": 0.00010597302,
-        "evEbitda": 7.524,
+        "evEbitda": 7.527,
         "roe": 0.043899998
       }
     },
@@ -125709,8 +125709,8 @@
         ]
       },
       "fund": {
-        "pe": 2.4280703,
-        "trailingPE": 2.4280703,
+        "pe": 2.41115,
+        "trailingPE": 2.41115,
         "roe": 0.34390998
       }
     },
@@ -125734,7 +125734,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -48.184,
+        "evEbitda": -49.696,
         "roe": -0.31499
       }
     },
@@ -125919,8 +125919,8 @@
         ]
       },
       "fund": {
-        "pe": 2.538835,
-        "trailingPE": 2.538835,
+        "pe": 2.4904764,
+        "trailingPE": 2.4904764,
         "roe": 0.36298
       }
     },
@@ -126737,7 +126737,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -3.839,
+        "evEbitda": -3.475,
         "roe": -5.1016903
       }
     },
@@ -127231,7 +127231,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -68674586.0,
-        "evEbitda": -8.902,
+        "evEbitda": -8.93,
         "netIncome": -97744346.0,
         "totalRevenue": 321688351.0,
         "freeCashflow": -5440403.0,
@@ -127265,8 +127265,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.5,
-      "smax": 81.3,
+      "dmin": 5.9,
+      "smax": 81.2,
       "s": [
         3,
         4,
@@ -127574,7 +127574,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 15.7,
+      "dmin": 15.6,
       "smax": 95.2,
       "s": [
         3,
@@ -127587,7 +127587,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -2194326.0,
-        "evEbitda": -0.565,
+        "evEbitda": -0.577,
         "netIncome": -2644128.0,
         "totalRevenue": 1146699.0,
         "freeCashflow": -1957462.0,
@@ -128675,8 +128675,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 24.5,
-      "smax": 92.0,
+      "dmin": 24.6,
+      "smax": 91.9,
       "s": [
         3,
         4,
@@ -128686,9 +128686,9 @@
       ],
       "chk": {},
       "fund": {
-        "pe": 2.2880955,
-        "trailingPE": 2.2880955,
-        "evEbitda": 5.512,
+        "pe": 2.0891304,
+        "trailingPE": 2.0891304,
+        "evEbitda": 5.568,
         "roe": 0.08217
       }
     },
@@ -129865,7 +129865,7 @@
       ],
       "chk": {},
       "fund": {
-        "evEbitda": -4.567,
+        "evEbitda": -5.025,
         "roe": -0.24679
       }
     },
@@ -131852,7 +131852,7 @@
             "netIncome": -687842.0
           }
         ],
-        "evEbitda": 1.443
+        "evEbitda": 1.424
       }
     },
     {
@@ -132543,7 +132543,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 8.0,
+      "dmin": 8.1,
       "smax": 85.0,
       "s": [
         3,
@@ -132815,7 +132815,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -4311000000.0,
-        "evEbitda": 3.196,
+        "evEbitda": 3.193,
         "netIncome": -4136000000.0,
         "totalRevenue": 75516000000.0,
         "freeCashflow": -1311000000.0,
@@ -132897,8 +132897,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.7,
-      "smax": 64.4,
+      "dmin": 7.6,
+      "smax": 64.5,
       "s": [
         3,
         4,
@@ -132960,7 +132960,7 @@
       "fund": {
         "quarter": "2026-09-30",
         "ebitda": -125000.0,
-        "evEbitda": -4.222,
+        "evEbitda": -3.655,
         "netIncome": -182000.0,
         "totalRevenue": 370000.0,
         "freeCashflow": -272000.0,
@@ -133402,8 +133402,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.148275,
-        "trailingPE": 9.148275,
+        "pe": 9.211805,
+        "trailingPE": 9.211805,
         "netIncome": 31399000.0,
         "totalRevenue": 102800000.0,
         "freeCashflow": 84903000.0,
@@ -133535,7 +133535,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 41.3,
+      "dmin": 41.9,
       "smax": 96.0,
       "s": [
         3,
@@ -133845,7 +133845,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 16.9,
+      "dmin": 17.3,
       "smax": 95.9,
       "s": [
         3,
@@ -133894,8 +133894,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 156.4,
-      "smax": 70.2,
+      "dmin": 155.0,
+      "smax": 70.3,
       "s": [
         3,
         4,
@@ -135625,8 +135625,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 8.441417,
-        "trailingPE": 8.441417,
+        "pe": 8.487671,
+        "trailingPE": 8.487671,
         "netIncome": 14545000.0,
         "totalRevenue": 45190000.0,
         "freeCashflow": 14572000.0,
@@ -137117,7 +137117,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 58.3,
+      "dmin": 6605.9,
       "smax": 13.6,
       "s": [
         3,
@@ -138678,8 +138678,8 @@
       "cur": "USD",
       "dcf": 6.0,
       "up": 69.0,
-      "dmin": 18.2,
-      "smax": 75.4,
+      "dmin": 18.3,
+      "smax": 75.3,
       "s": [
         3,
         4,
@@ -140323,7 +140323,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.1,
+      "dmin": 1.7,
       "smax": 81.9,
       "s": [
         3,
@@ -143284,7 +143284,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 185.5,
+      "dmin": 185.4,
       "smax": 97.2,
       "s": [
         3,
@@ -144600,8 +144600,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.0,
-      "smax": 96.5,
+      "dmin": 7.7,
+      "smax": 96.4,
       "s": [
         3,
         4,
@@ -146787,11 +146787,11 @@
       "n": "CTW - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.9,
+      "p": 0.89,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 39.9,
+      "dmin": 39.8,
       "smax": 71.1,
       "s": [
         3,
@@ -146812,7 +146812,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 43.6,
+      "dmin": 43.5,
       "smax": 55.0,
       "s": [
         3,
@@ -147422,7 +147422,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 64.4,
-      "smax": 0.4,
+      "smax": 0.9,
       "s": [
         3,
         4,
@@ -149759,7 +149759,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 53.8,
+      "dmin": 53.7,
       "smax": 90.9,
       "s": [
         3,
@@ -151299,7 +151299,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 22.3,
+      "dmin": 22.4,
       "smax": 98.8,
       "s": [
         3,
@@ -151900,6 +151900,27 @@
       "fund": {}
     },
     {
+      "t": "DAVEW",
+      "n": "Dave Inc.  - Warrants",
+      "sec": "Mercato",
+      "m": "USA",
+      "p": 0.01,
+      "cur": "USD",
+      "dcf": 0.0,
+      "up": 0.0,
+      "dmin": 190.5,
+      "smax": 0.0,
+      "s": [
+        3,
+        4,
+        3,
+        4,
+        0
+      ],
+      "chk": {},
+      "fund": {}
+    },
+    {
       "t": "DAVI",
       "n": "Davion Healthcare Plc - Ordinary Shares",
       "sec": "Mercato",
@@ -151908,7 +151929,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.6,
+      "dmin": 11.1,
       "smax": 97.6,
       "s": [
         3,
@@ -152153,7 +152174,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.6,
+      "dmin": 3.5,
       "smax": 100.0,
       "s": [
         3,
@@ -152539,7 +152560,7 @@
       "dcf": 37.45,
       "up": 2.2,
       "dmin": 175.3,
-      "smax": 0.4,
+      "smax": 0.5,
       "s": [
         3,
         4,
@@ -152945,7 +152966,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 9.3,
-      "smax": 18.2,
+      "smax": 100.0,
       "s": [
         3,
         4,
@@ -153329,7 +153350,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.6,
+      "dmin": 9.7,
       "smax": 79.4,
       "s": [
         3,
@@ -153735,7 +153756,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 65.7,
+      "dmin": 65.0,
       "smax": 95.8,
       "s": [
         3,
@@ -156374,8 +156395,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 28.2,
-      "smax": 47.9,
+      "dmin": 27.6,
+      "smax": 48.1,
       "s": [
         3,
         4,
@@ -157390,7 +157411,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 6.9,
-      "smax": 1.5,
+      "smax": 1.8,
       "s": [
         3,
         4,
@@ -158341,8 +158362,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 38.2,
-      "smax": 62.6,
+      "dmin": 38.0,
+      "smax": 62.7,
       "s": [
         3,
         4,
@@ -158929,7 +158950,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.3,
+      "dmin": 30.2,
       "smax": 81.8,
       "s": [
         3,
@@ -159699,8 +159720,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5312.8,
-      "smax": 5.0,
+      "dmin": 76.6,
+      "smax": 86.3,
       "s": [
         3,
         4,
@@ -161323,7 +161344,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 14.8,
+      "dmin": 15.7,
       "smax": 91.0,
       "s": [
         3,
@@ -162485,7 +162506,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 11.0,
+      "dmin": 11.1,
       "smax": 79.4,
       "s": [
         3,
@@ -163094,8 +163115,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.5,
-      "smax": 59.9,
+      "dmin": 21.2,
+      "smax": 60.0,
       "s": [
         3,
         4,
@@ -163339,8 +163360,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 39.4,
-      "smax": 83.4,
+      "dmin": 36.8,
+      "smax": 83.8,
       "s": [
         3,
         4,
@@ -164130,8 +164151,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 38.5,
-      "smax": 71.7,
+      "dmin": 38.6,
+      "smax": 71.6,
       "s": [
         3,
         4,
@@ -164718,7 +164739,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 58.1,
+      "dmin": 58.2,
       "smax": 68.7,
       "s": [
         3,
@@ -164739,8 +164760,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.0,
-      "smax": 31.6,
+      "dmin": 1.3,
+      "smax": 32.0,
       "s": [
         3,
         4,
@@ -164760,7 +164781,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.5,
+      "dmin": 10.3,
       "smax": 100.0,
       "s": [
         3,
@@ -164782,7 +164803,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 0.0,
-      "smax": 0.0,
+      "smax": 23.6,
       "s": [
         3,
         4,
@@ -166916,7 +166937,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 33.7,
+      "dmin": 33.9,
       "smax": 99.1,
       "s": [
         3,
@@ -168582,7 +168603,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 14.2,
+      "dmin": 14.1,
       "smax": 97.4,
       "s": [
         3,
@@ -169394,7 +169415,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.4,
+      "dmin": 13.3,
       "smax": 95.7,
       "s": [
         3,
@@ -169597,7 +169618,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 109.4,
+      "dmin": 109.5,
       "smax": 98.2,
       "s": [
         3,
@@ -169800,7 +169821,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 18.9,
+      "dmin": 18.5,
       "smax": 99.1,
       "s": [
         3,
@@ -169842,7 +169863,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 52.8,
+      "dmin": 52.6,
       "smax": 71.7,
       "s": [
         3,
@@ -174987,8 +175008,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.9,
-      "smax": 88.7,
+      "dmin": 20.6,
+      "smax": 88.9,
       "s": [
         3,
         4,
@@ -175029,8 +175050,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 37.0,
-      "smax": 1.6,
+      "dmin": 39.3,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -175498,8 +175519,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 10.3,
-      "smax": 77.8,
+      "dmin": 12.0,
+      "smax": 77.4,
       "s": [
         3,
         4,
@@ -176471,7 +176492,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.9,
+      "dmin": 31.0,
       "smax": 97.8,
       "s": [
         3,
@@ -178397,7 +178418,7 @@
       "dcf": 32.15,
       "up": -4.0,
       "dmin": 148.4,
-      "smax": 2.3,
+      "smax": 2.4,
       "s": [
         3,
         4,
@@ -178578,8 +178599,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.6,
-      "smax": 89.4,
+      "dmin": 22.2,
+      "smax": 89.3,
       "s": [
         3,
         4,
@@ -178599,7 +178620,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 99.8,
+      "dmin": 100.0,
       "smax": 93.1,
       "s": [
         3,
@@ -179495,8 +179516,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 229.4,
-      "smax": 88.3,
+      "dmin": 225.0,
+      "smax": 88.4,
       "s": [
         3,
         4,
@@ -180853,7 +180874,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 18.5,
+      "dmin": 18.2,
       "smax": 99.6,
       "s": [
         3,
@@ -181910,7 +181931,7 @@
       "cur": "USD",
       "dcf": 21.1,
       "up": 201.0,
-      "dmin": 13.3,
+      "dmin": 13.4,
       "smax": 81.5,
       "s": [
         3,
@@ -183555,8 +183576,8 @@
       "cur": "USD",
       "dcf": 21.6,
       "up": 18.4,
-      "dmin": 14.8,
-      "smax": 9.9,
+      "dmin": 18.3,
+      "smax": 7.2,
       "s": [
         3,
         4,
@@ -184773,7 +184794,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.6,
+      "dmin": 4.3,
       "smax": 100.0,
       "s": [
         3,
@@ -185340,7 +185361,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 6.2,
+      "dmin": 6.9,
       "smax": 5.9,
       "s": [
         3,
@@ -185361,7 +185382,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 81.6,
+      "dmin": 81.5,
       "smax": 81.2,
       "s": [
         3,
@@ -185382,7 +185403,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 16.0,
+      "dmin": 16.2,
       "smax": 99.2,
       "s": [
         3,
@@ -185914,7 +185935,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 106.2,
+      "dmin": 106.4,
       "smax": 100.0,
       "s": [
         3,
@@ -188385,8 +188406,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 33.5,
-      "smax": 21.5,
+      "dmin": 30.0,
+      "smax": 23.5,
       "s": [
         3,
         4,
@@ -188875,8 +188896,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 37.9,
-      "smax": 91.0,
+      "dmin": 36.4,
+      "smax": 91.1,
       "s": [
         3,
         4,
@@ -190842,7 +190863,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.7,
+      "dmin": 30.8,
       "smax": 97.9,
       "s": [
         3,
@@ -191045,7 +191066,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 14.9,
+      "dmin": 16.8,
       "smax": 90.4,
       "s": [
         3,
@@ -191066,7 +191087,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.0,
+      "dmin": 3.9,
       "smax": 89.6,
       "s": [
         3,
@@ -192221,7 +192242,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 23.0,
+      "dmin": 23.2,
       "smax": 97.9,
       "s": [
         3,
@@ -194286,7 +194307,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 24.8,
+      "dmin": 26.6,
       "smax": 99.8,
       "s": [
         3,
@@ -196008,8 +196029,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 61.5,
-      "smax": 91.3,
+      "dmin": 63.6,
+      "smax": 91.2,
       "s": [
         3,
         4,
@@ -198237,11 +198258,11 @@
       "n": "FitLife Brands, Inc. - Common Stock",
       "sec": "Consumer Defensive",
       "m": "USA",
-      "p": 6.18,
+      "p": 6.19,
       "cur": "USD",
       "dcf": 14.0,
-      "up": 126.5,
-      "dmin": 3.6,
+      "up": 126.2,
+      "dmin": 3.7,
       "smax": 65.4,
       "s": [
         3,
@@ -198787,7 +198808,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 51.7,
+      "dmin": 51.8,
       "smax": 72.0,
       "s": [
         3,
@@ -199028,10 +199049,10 @@
       "n": "First United Corporation - Common Stock",
       "sec": "Financial Services",
       "m": "USA",
-      "p": 38.74,
+      "p": 38.75,
       "cur": "USD",
       "dcf": 50.0,
-      "up": 29.1,
+      "up": 29.0,
       "dmin": 12.8,
       "smax": 19.4,
       "s": [
@@ -199578,7 +199599,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 29.3,
+      "dmin": 28.9,
       "smax": 96.0,
       "s": [
         3,
@@ -201933,12 +201954,12 @@
       "n": "Galectin Therapeutics Inc. - Common Stock",
       "sec": "Healthcare",
       "m": "USA",
-      "p": 2.38,
+      "p": 2.39,
       "cur": "USD",
       "dcf": 11.0,
-      "up": 362.2,
-      "dmin": 17.5,
-      "smax": 57.0,
+      "up": 360.3,
+      "dmin": 17.7,
+      "smax": 56.9,
       "s": [
         3,
         4,
@@ -202136,7 +202157,7 @@
       "n": "Gain Therapeutics, Inc. - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.85,
+      "p": 0.86,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -202910,8 +202931,8 @@
       "cur": "USD",
       "dcf": 47.0,
       "up": 115.8,
-      "dmin": 19.2,
-      "smax": 27.7,
+      "dmin": 21.1,
+      "smax": 26.5,
       "s": [
         3,
         4,
@@ -203680,8 +203701,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 116.7,
-      "smax": 36.3,
+      "dmin": 99.3,
+      "smax": 41.4,
       "s": [
         3,
         4,
@@ -204268,7 +204289,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
+      "dmin": 1.1,
       "smax": 99.9,
       "s": [
         3,
@@ -205325,7 +205346,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 11.3,
+      "dmin": 11.4,
       "smax": 88.8,
       "s": [
         3,
@@ -205955,8 +205976,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.1,
-      "smax": 51.1,
+      "dmin": 16.7,
+      "smax": 51.2,
       "s": [
         3,
         4,
@@ -207127,12 +207148,12 @@
       "n": "Gores Holdings XI, Inc. - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 9.91,
+      "p": 9.92,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 0.6,
-      "smax": 8.9,
+      "smax": 8.8,
       "s": [
         3,
         4,
@@ -207824,7 +207845,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 40.4,
+      "dmin": 40.8,
       "smax": 98.0,
       "s": [
         3,
@@ -210645,7 +210666,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 19.0,
+      "dmin": 19.1,
       "smax": 100.0,
       "s": [
         3,
@@ -211478,7 +211499,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 49.9,
+      "dmin": 50.0,
       "smax": 97.0,
       "s": [
         3,
@@ -212514,7 +212535,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 71.9,
+      "dmin": 72.0,
       "smax": 92.3,
       "s": [
         3,
@@ -213025,7 +213046,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.2,
+      "dmin": 3.1,
       "smax": 77.6,
       "s": [
         3,
@@ -214285,8 +214306,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 19.3,
-      "smax": 25.0,
+      "dmin": 15.7,
+      "smax": 27.2,
       "s": [
         3,
         4,
@@ -215098,7 +215119,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 22.5,
-      "smax": 0.0,
+      "smax": 2.4,
       "s": [
         3,
         4,
@@ -215650,7 +215671,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 24.7,
+      "dmin": 24.5,
       "smax": 90.8,
       "s": [
         3,
@@ -216917,7 +216938,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 24.8,
+      "dmin": 24.9,
       "smax": 88.6,
       "s": [
         3,
@@ -217141,8 +217162,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 8.9,
-      "smax": 87.7,
+      "dmin": 9.1,
+      "smax": 87.6,
       "s": [
         3,
         4,
@@ -217162,7 +217183,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 10.8,
+      "dmin": 9.5,
       "smax": 99.3,
       "s": [
         3,
@@ -217183,7 +217204,7 @@
       "cur": "USD",
       "dcf": 18.0,
       "up": 434.1,
-      "dmin": 2.7,
+      "dmin": 3.7,
       "smax": 63.1,
       "s": [
         3,
@@ -217631,8 +217652,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 137.0,
-      "smax": 95.2,
+      "dmin": 133.3,
+      "smax": 95.3,
       "s": [
         3,
         4,
@@ -218282,8 +218303,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.5,
-      "smax": 30.0,
+      "dmin": 6.8,
+      "smax": 29.2,
       "s": [
         3,
         4,
@@ -219584,7 +219605,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.7,
+      "dmin": 2.8,
       "smax": 0.0,
       "s": [
         3,
@@ -220053,7 +220074,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
+      "dmin": 29.0,
       "smax": 0.0,
       "s": [
         3,
@@ -220459,7 +220480,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 27.4,
+      "dmin": 27.2,
       "smax": 98.1,
       "s": [
         3,
@@ -222041,8 +222062,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 64.9,
-      "smax": 55.2,
+      "dmin": 66.1,
+      "smax": 54.9,
       "s": [
         3,
         4,
@@ -222265,8 +222286,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 72.9,
-      "smax": 85.8,
+      "dmin": 72.7,
+      "smax": 85.9,
       "s": [
         3,
         4,
@@ -224533,8 +224554,8 @@
       "cur": "USD",
       "dcf": 16.5,
       "up": 30.8,
-      "dmin": 24.0,
-      "smax": 29.7,
+      "dmin": 25.2,
+      "smax": 29.1,
       "s": [
         3,
         4,
@@ -226906,8 +226927,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 12.5,
-      "smax": 83.6,
+      "dmin": 13.0,
+      "smax": 83.5,
       "s": [
         3,
         4,
@@ -228712,7 +228733,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 65.4,
+      "dmin": 65.3,
       "smax": 79.5,
       "s": [
         3,
@@ -228775,7 +228796,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.2,
+      "dmin": 21.0,
       "smax": 100.0,
       "s": [
         3,
@@ -229223,7 +229244,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 16.5,
+      "dmin": 16.7,
       "smax": 98.8,
       "s": [
         3,
@@ -229265,8 +229286,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 32.4,
-      "smax": 70.7,
+      "dmin": 32.3,
+      "smax": 70.8,
       "s": [
         3,
         4,
@@ -231092,7 +231113,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 40.5,
+      "dmin": 40.4,
       "smax": 67.3,
       "s": [
         3,
@@ -231317,7 +231338,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 2.7,
-      "smax": 4.5,
+      "smax": 7.7,
       "s": [
         3,
         4,
@@ -233388,7 +233409,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 14.7,
+      "dmin": 14.8,
       "smax": 80.4,
       "s": [
         3,
@@ -235159,7 +235180,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 46.6,
+      "dmin": 46.8,
       "smax": 94.4,
       "s": [
         3,
@@ -235930,7 +235951,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 3.5,
-      "smax": 2.4,
+      "smax": 4.5,
       "s": [
         3,
         4,
@@ -238302,8 +238323,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.7,
-      "smax": 74.5,
+      "dmin": 10.2,
+      "smax": 3.4,
       "s": [
         3,
         4,
@@ -242215,7 +242236,7 @@
       "cur": "USD",
       "dcf": 33.22,
       "up": 35.4,
-      "dmin": 0.0,
+      "dmin": 0.2,
       "smax": 52.8,
       "s": [
         3,
@@ -242803,8 +242824,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.2,
-      "smax": 90.7,
+      "dmin": 7.7,
+      "smax": 90.8,
       "s": [
         3,
         4,
@@ -244322,7 +244343,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 71.1,
+      "dmin": 71.2,
       "smax": 98.6,
       "s": [
         3,
@@ -244521,7 +244542,7 @@
       "n": "Innate Pharma S.A. - American Depositary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.7,
+      "p": 0.69,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -244588,8 +244609,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 25.8,
-      "smax": 58.1,
+      "dmin": 24.0,
+      "smax": 58.7,
       "s": [
         3,
         4,
@@ -245120,7 +245141,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 16.3,
+      "dmin": 16.4,
       "smax": 78.6,
       "s": [
         3,
@@ -245344,7 +245365,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 20.3,
+      "dmin": 20.4,
       "smax": 84.7,
       "s": [
         3,
@@ -245792,8 +245813,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.6,
-      "smax": 73.2,
+      "dmin": 12.8,
+      "smax": 73.3,
       "s": [
         3,
         4,
@@ -248347,7 +248368,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 76.8,
+      "dmin": 76.9,
       "smax": 91.0,
       "s": [
         3,
@@ -248368,8 +248389,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 16.3,
-      "smax": 83.5,
+      "dmin": 18.8,
+      "smax": 83.2,
       "s": [
         3,
         4,
@@ -248431,7 +248452,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.6,
+      "dmin": 30.5,
       "smax": 82.1,
       "s": [
         3,
@@ -248490,12 +248511,12 @@
       "n": "ICZOOM Group Inc. - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 1.45,
+      "p": 2.9,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 457.7,
-      "smax": 89.4,
+      "dmin": 101.4,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -251868,7 +251889,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 15.9,
+      "dmin": 26.0,
       "smax": 74.7,
       "s": [
         3,
@@ -251910,7 +251931,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.6,
+      "dmin": 21.4,
       "smax": 96.6,
       "s": [
         3,
@@ -252134,7 +252155,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.2,
+      "dmin": 30.3,
       "smax": 70.6,
       "s": [
         3,
@@ -253233,7 +253254,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 33.4,
+      "dmin": 33.3,
       "smax": 92.3,
       "s": [
         3,
@@ -254878,7 +254899,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 31.8,
+      "dmin": 31.9,
       "smax": 100.0,
       "s": [
         3,
@@ -255123,8 +255144,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
-      "smax": 5.3,
+      "dmin": 5.6,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -255711,7 +255732,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 16.1,
+      "dmin": 16.0,
       "smax": 80.7,
       "s": [
         3,
@@ -257090,7 +257111,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.6,
+      "dmin": 7.7,
       "smax": 58.6,
       "s": [
         3,
@@ -258749,7 +258770,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 41.4,
+      "dmin": 41.3,
       "smax": 92.9,
       "s": [
         3,
@@ -261020,7 +261041,7 @@
       "n": "Lamar Advertising Company - Class A Common Stock",
       "sec": "Real Estate",
       "m": "USA",
-      "p": 150.62,
+      "p": 150.63,
       "cur": "USD",
       "dcf": 171.58,
       "up": 13.9,
@@ -262073,27 +262094,6 @@
       "fund": {}
     },
     {
-      "t": "LAWR",
-      "n": "Robot Consulting Co., Ltd. - ADS",
-      "sec": "Mercato",
-      "m": "USA",
-      "p": 3.75,
-      "cur": "USD",
-      "dcf": 0.0,
-      "up": 0.0,
-      "dmin": 0.0,
-      "smax": 0.0,
-      "s": [
-        3,
-        4,
-        3,
-        4,
-        0
-      ],
-      "chk": {},
-      "fund": {}
-    },
-    {
       "t": "LBGJ",
       "n": "Li Bang International Corporation Inc. - Class A Ordinary Shares",
       "sec": "Mercato",
@@ -262914,7 +262914,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.1,
+      "dmin": 0.2,
       "smax": 90.6,
       "s": [
         3,
@@ -262931,12 +262931,12 @@
       "n": "Locafy Limited - Warrant",
       "sec": "Mercato",
       "m": "USA",
-      "p": 9.11,
+      "p": 9.0,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 1.2,
-      "smax": 0.0,
+      "dmin": 0.0,
+      "smax": 1.2,
       "s": [
         3,
         4,
@@ -266344,8 +266344,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 23.2,
-      "smax": 88.5,
+      "dmin": 22.2,
+      "smax": 88.6,
       "s": [
         3,
         4,
@@ -268780,8 +268780,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 58.6,
-      "smax": 52.9,
+      "dmin": 59.2,
+      "smax": 52.7,
       "s": [
         3,
         4,
@@ -270705,7 +270705,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.7,
+      "dmin": 13.8,
       "smax": 99.9,
       "s": [
         3,
@@ -271944,7 +271944,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.9,
+      "dmin": 18.0,
       "smax": 87.0,
       "s": [
         3,
@@ -272295,7 +272295,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 3.7,
-      "smax": 8.4,
+      "smax": 10.2,
       "s": [
         3,
         4,
@@ -272316,7 +272316,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 5.8,
-      "smax": 10.3,
+      "smax": 11.8,
       "s": [
         3,
         4,
@@ -273158,27 +273158,6 @@
           ]
         ]
       },
-      "fund": {}
-    },
-    {
-      "t": "LRE",
-      "n": "Lead Real Estate Co., Ltd - American Depositary Shares",
-      "sec": "Mercato",
-      "m": "USA",
-      "p": 0.55,
-      "cur": "USD",
-      "dcf": 0.0,
-      "up": 0.0,
-      "dmin": 21.1,
-      "smax": 70.1,
-      "s": [
-        3,
-        4,
-        3,
-        4,
-        0
-      ],
-      "chk": {},
       "fund": {}
     },
     {
@@ -274814,8 +274793,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 19.1,
-      "smax": 89.1,
+      "dmin": 18.2,
+      "smax": 89.2,
       "s": [
         3,
         4,
@@ -276032,7 +276011,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 116.5,
+      "dmin": 116.6,
       "smax": 69.3,
       "s": [
         3,
@@ -277775,7 +277754,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 47.8,
+      "dmin": 47.7,
       "smax": 82.6,
       "s": [
         3,
@@ -278363,7 +278342,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 16.9,
+      "dmin": 23.9,
       "smax": 97.2,
       "s": [
         3,
@@ -279619,11 +279598,11 @@
       "n": "Mustang Bio, Inc. - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.24,
+      "p": 0.23,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 14.8,
+      "dmin": 14.6,
       "smax": 80.4,
       "s": [
         3,
@@ -279847,8 +279826,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 20.7,
-      "smax": 81.4,
+      "dmin": 20.5,
+      "smax": 81.5,
       "s": [
         3,
         4,
@@ -281618,8 +281597,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.1,
-      "smax": 0.0,
+      "dmin": 0.0,
+      "smax": 0.1,
       "s": [
         3,
         4,
@@ -281859,12 +281838,12 @@
       "n": "Medicus Pharma Ltd. - Warrant",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.13,
+      "p": 0.15,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
-      "smax": 13.3,
+      "dmin": 15.4,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -283035,7 +283014,7 @@
       "n": "DataMeds AI, Inc. - Common Stock",
       "sec": "Technology",
       "m": "USA",
-      "p": 0.91,
+      "p": 0.9,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -283623,7 +283602,7 @@
       "n": "Meshflow Acquisition Corp. - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 10.23,
+      "p": 10.24,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -286126,7 +286105,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 49.1,
+      "dmin": 49.2,
       "smax": 67.1,
       "s": [
         3,
@@ -287001,7 +286980,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 987.9,
+      "dmin": 988.0,
       "smax": 93.7,
       "s": [
         3,
@@ -287430,188 +287409,6 @@
             "Coperto da Free Cash Flow",
             "Flussi di cassa a sostegno del dividendo.",
             true
-          ],
-          [
-            "Profilo cedolare solido",
-            "Affidabilità complessiva sul dividendo.",
-            true
-          ]
-        ]
-      },
-      "fund": {}
-    },
-    {
-      "t": "MKTX",
-      "n": "MarketAxess Holdings, Inc. - Common Stock",
-      "sec": "Financial Services",
-      "m": "USA",
-      "p": 167.12,
-      "cur": "USD",
-      "dcf": 0.0,
-      "up": 0.0,
-      "dmin": 55.1,
-      "smax": 13.4,
-      "s": [
-        3,
-        4,
-        3,
-        4,
-        0
-      ],
-      "chk": {
-        "Valore": [
-          [
-            "Sotto il Fair Value (>15%)",
-            "Stima DCF superiore al prezzo attuale con margine.",
-            false
-          ],
-          [
-            "Sotto il Fair Value (Modesto)",
-            "Prezzo inferiore alla stima DCF.",
-            false
-          ],
-          [
-            "Rapporto P/E contenuto (< 22x)",
-            "Multiplo utili/prezzo sotto soglia 22x.",
-            true
-          ],
-          [
-            "PEG Ratio attrattivo (< 1.5x)",
-            "Crescita ben prezzata rispetto ai multipli.",
-            false
-          ],
-          [
-            "Price / Book equilibrato (< 3x)",
-            "Rapporto prezzo/patrimonio netto contenuto.",
-            false
-          ],
-          [
-            "Multiplo competitivo",
-            "Valutazione generale allineata al mercato.",
-            false
-          ]
-        ],
-        "Futuro": [
-          [
-            "Crescita ricavi > 15%",
-            "Espansione forte del fatturato.",
-            false
-          ],
-          [
-            "Crescita ricavi positiva (> 5%)",
-            "Trend di crescita sano dei ricavi.",
-            false
-          ],
-          [
-            "Crescita utili > 15%",
-            "Accelerazione degli utili netti.",
-            false
-          ],
-          [
-            "Crescita utili positiva",
-            "Utili in espansione.",
-            false
-          ],
-          [
-            "Free Cash Flow positivo",
-            "Generazione di cassa libera attiva.",
-            false
-          ],
-          [
-            "Prospettive solide",
-            "Profilo di crescita sopra la media.",
-            false
-          ]
-        ],
-        "Passato": [
-          [
-            "ROE elevato (> 15%)",
-            "Elevata redditività del capitale proprio.",
-            true
-          ],
-          [
-            "ROE positivo (> 8%)",
-            "Ritorno sul capitale solido.",
-            true
-          ],
-          [
-            "Margini netti solidi (> 12%)",
-            "Buona conversione dei ricavi in utile.",
-            true
-          ],
-          [
-            "ROA solido (> 6%)",
-            "Uso efficiente degli attivi aziendali.",
-            true
-          ],
-          [
-            "Storico utili in crescita",
-            "Continuità nella crescita degli utili.",
-            false
-          ],
-          [
-            "Track record affidabile",
-            "Storia operativa positiva.",
-            true
-          ]
-        ],
-        "Salute": [
-          [
-            "Debito contenuto (D/E < 50%)",
-            "Leva finanziaria bassa e gestibile.",
-            true
-          ],
-          [
-            "Debito moderato (D/E < 120%)",
-            "Livello di indebitamento sotto controllo.",
-            true
-          ],
-          [
-            "Liquidità corrente ≥ 1.5x",
-            "Buona copertura delle passività a breve.",
-            true
-          ],
-          [
-            "Free Cash Flow positivo",
-            "Cassa libera a supporto della struttura.",
-            false
-          ],
-          [
-            "Basso rischio solvibilità",
-            "Bilancio patrimoniale equilibrato.",
-            true
-          ],
-          [
-            "Resilienza finanziaria",
-            "Capacità di assorbire imprevisti.",
-            true
-          ]
-        ],
-        "Dividendo": [
-          [
-            "Paga dividendo",
-            "Distribuzione attiva di cedole.",
-            true
-          ],
-          [
-            "Rendimento ≥ 2.5%",
-            "Dividend yield interessante.",
-            true
-          ],
-          [
-            "Payout sostenibile (< 65%)",
-            "Margine ampio rispetto agli utili.",
-            true
-          ],
-          [
-            "Payout sotto controllo (< 90%)",
-            "Cedola non eccessivamente tirata.",
-            true
-          ],
-          [
-            "Coperto da Free Cash Flow",
-            "Flussi di cassa a sostegno del dividendo.",
-            false
           ],
           [
             "Profilo cedolare solido",
@@ -289339,7 +289136,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 56.1,
+      "dmin": 56.0,
       "smax": 93.3,
       "s": [
         3,
@@ -290655,7 +290452,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 24.3,
+      "dmin": 24.4,
       "smax": 72.6,
       "s": [
         3,
@@ -290698,7 +290495,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 37.6,
-      "smax": 66.4,
+      "smax": 66.5,
       "s": [
         3,
         4,
@@ -290756,12 +290553,12 @@
       "n": "Mobilicom Limited - Warrants",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.08,
+      "p": 0.06,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 0.0,
-      "smax": 0.0,
+      "smax": 17.1,
       "s": [
         3,
         4,
@@ -293133,7 +292930,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.4,
+      "dmin": 30.5,
       "smax": 88.9,
       "s": [
         3,
@@ -293987,8 +293784,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 20.7,
-      "smax": 1.0,
+      "dmin": 22.0,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -295061,12 +294858,33 @@
       "n": "Maris-Tech Ltd. - ordinary shares",
       "sec": "Technology",
       "m": "USA",
-      "p": 0.11,
+      "p": 1.65,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.6,
-      "smax": 96.1,
+      "dmin": 1468.6,
+      "smax": 0.0,
+      "s": [
+        3,
+        4,
+        3,
+        4,
+        0
+      ],
+      "chk": {},
+      "fund": {}
+    },
+    {
+      "t": "MTEKW",
+      "n": "Maris-Tech Ltd. - Warrants",
+      "sec": "Technology",
+      "m": "USA",
+      "p": 0.05,
+      "cur": "USD",
+      "dcf": 0.0,
+      "up": 0.0,
+      "dmin": 1400.0,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -295856,7 +295674,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.6,
+      "dmin": 13.7,
       "smax": 93.2,
       "s": [
         3,
@@ -295878,7 +295696,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 3.1,
-      "smax": 0.2,
+      "smax": 0.3,
       "s": [
         3,
         4,
@@ -296122,7 +295940,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 22.8,
+      "dmin": 22.7,
       "smax": 94.0,
       "s": [
         3,
@@ -296346,8 +296164,8 @@
       "cur": "USD",
       "dcf": 30.37,
       "up": 4.2,
-      "dmin": 43.5,
-      "smax": 39.8,
+      "dmin": 48.7,
+      "smax": 37.6,
       "s": [
         3,
         4,
@@ -296528,7 +296346,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 164.1,
+      "dmin": 164.2,
       "smax": 77.4,
       "s": [
         3,
@@ -298257,7 +298075,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.4,
+      "dmin": 17.5,
       "smax": 92.7,
       "s": [
         3,
@@ -298278,7 +298096,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 157.5,
+      "dmin": 156.9,
       "smax": 69.6,
       "s": [
         3,
@@ -300525,7 +300343,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.9,
+      "dmin": 10.0,
       "smax": 84.1,
       "s": [
         3,
@@ -301218,7 +301036,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.9,
+      "dmin": 5.8,
       "smax": 86.1,
       "s": [
         3,
@@ -301526,8 +301344,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
-      "smax": 10.7,
+      "dmin": 11.9,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -302744,8 +302562,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.2,
-      "smax": 79.0,
+      "dmin": 7.3,
+      "smax": 78.9,
       "s": [
         3,
         4,
@@ -302943,12 +302761,12 @@
       "n": "NeoVolta Inc. - Warrant",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.3,
+      "p": 0.21,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 42.3,
-      "smax": 14.3,
+      "dmin": 0.0,
+      "smax": 39.8,
       "s": [
         3,
         4,
@@ -303661,7 +303479,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.2,
+      "dmin": 13.3,
       "smax": 86.6,
       "s": [
         3,
@@ -305082,8 +304900,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 34.9,
-      "smax": 85.3,
+      "dmin": 34.1,
+      "smax": 85.4,
       "s": [
         3,
         4,
@@ -305544,14 +305362,14 @@
     },
     {
       "t": "NIVF",
-      "n": "NewGenIvf Group Limited - Class A Ordinary Shares",
+      "n": "NewGen Global Limited - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
       "p": 0.02,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.2,
+      "dmin": 13.3,
       "smax": 100.0,
       "s": [
         3,
@@ -305565,7 +305383,7 @@
     },
     {
       "t": "NIVFW",
-      "n": "NewGenIvf Group Limited - Warrants",
+      "n": "NewGen Global Limited - Warrants",
       "sec": "Mercato",
       "m": "USA",
       "p": 0.01,
@@ -305978,7 +305796,7 @@
       "cur": "USD",
       "dcf": 131.85,
       "up": 360.2,
-      "dmin": 7.9,
+      "dmin": 8.0,
       "smax": 73.7,
       "s": [
         3,
@@ -308127,7 +307945,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 39.4,
+      "dmin": 39.2,
       "smax": 92.8,
       "s": [
         3,
@@ -308393,7 +308211,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
+      "dmin": 19.4,
       "smax": 0.0,
       "s": [
         3,
@@ -309814,7 +309632,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.8,
+      "dmin": 4.5,
       "smax": 96.9,
       "s": [
         3,
@@ -310080,8 +309898,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 15.0,
-      "smax": 61.7,
+      "dmin": 0.0,
+      "smax": 66.7,
       "s": [
         3,
         4,
@@ -310486,8 +310304,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.7,
-      "smax": 80.5,
+      "dmin": 0.0,
+      "smax": 80.6,
       "s": [
         3,
         4,
@@ -310892,7 +310710,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.5,
+      "dmin": 7.4,
       "smax": 0.0,
       "s": [
         3,
@@ -310913,7 +310731,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.9,
+      "dmin": 0.0,
       "smax": 4.3,
       "s": [
         3,
@@ -312678,7 +312496,7 @@
       "dcf": 40.14,
       "up": 2.2,
       "dmin": 412.6,
-      "smax": 1.8,
+      "smax": 3.6,
       "s": [
         3,
         4,
@@ -313349,7 +313167,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.7,
+      "dmin": 6.3,
       "smax": 97.8,
       "s": [
         3,
@@ -316632,7 +316450,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 10.3,
+      "dmin": 10.4,
       "smax": 96.1,
       "s": [
         3,
@@ -317913,7 +317731,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 11.6,
+      "dmin": 14.3,
       "smax": 100.0,
       "s": [
         3,
@@ -317955,7 +317773,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
+      "dmin": 11.0,
       "smax": 0.0,
       "s": [
         3,
@@ -320797,8 +320615,8 @@
       "cur": "USD",
       "dcf": 25.13,
       "up": 21.1,
-      "dmin": 1.7,
-      "smax": 43.3,
+      "dmin": 2.9,
+      "smax": 42.4,
       "s": [
         3,
         4,
@@ -320979,8 +320797,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 29.7,
-      "smax": 29.4,
+      "dmin": 36.6,
+      "smax": 25.6,
       "s": [
         3,
         4,
@@ -321059,12 +320877,12 @@
       "n": "Organigram Global Inc. - Common Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.58,
+      "p": 0.57,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 10.2,
-      "smax": 73.2,
+      "smax": 73.3,
       "s": [
         3,
         4,
@@ -322708,7 +322526,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 79.1,
+      "dmin": 78.9,
       "smax": 99.4,
       "s": [
         3,
@@ -323821,7 +323639,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.9,
+      "dmin": 18.0,
       "smax": 99.5,
       "s": [
         3,
@@ -324514,7 +324332,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.7,
+      "dmin": 5.0,
       "smax": 83.8,
       "s": [
         3,
@@ -324739,7 +324557,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 19.0,
-      "smax": 96.1,
+      "smax": 96.0,
       "s": [
         3,
         4,
@@ -324941,7 +324759,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.5,
+      "dmin": 30.4,
       "smax": 99.7,
       "s": [
         3,
@@ -324962,8 +324780,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.2,
-      "smax": 0.0,
+      "dmin": 15.5,
+      "smax": 1.5,
       "s": [
         3,
         4,
@@ -325025,7 +324843,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 50.8,
+      "dmin": 50.9,
       "smax": 87.8,
       "s": [
         3,
@@ -325046,7 +324864,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 46.1,
+      "dmin": 46.2,
       "smax": 71.4,
       "s": [
         3,
@@ -326971,7 +326789,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 28.7,
+      "dmin": 28.8,
       "smax": 78.6,
       "s": [
         3,
@@ -330723,7 +330541,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.6,
+      "dmin": 5.7,
       "smax": 92.4,
       "s": [
         3,
@@ -331094,8 +330912,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 28.5,
-      "smax": 61.4,
+      "dmin": 29.0,
+      "smax": 61.3,
       "s": [
         3,
         4,
@@ -331178,8 +330996,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.7,
-      "smax": 81.9,
+      "dmin": 14.3,
+      "smax": 81.8,
       "s": [
         3,
         4,
@@ -332620,8 +332438,8 @@
       "cur": "USD",
       "dcf": 8.7,
       "up": 698.2,
-      "dmin": 29.2,
-      "smax": 62.1,
+      "dmin": 29.8,
+      "smax": 61.9,
       "s": [
         3,
         4,
@@ -335848,7 +335666,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 13.4,
-      "smax": 1.9,
+      "smax": 2.7,
       "s": [
         3,
         4,
@@ -335889,8 +335707,8 @@
       "cur": "USD",
       "dcf": 119.07,
       "up": 14.9,
-      "dmin": 3.9,
-      "smax": 25.1,
+      "dmin": 5.7,
+      "smax": 23.8,
       "s": [
         3,
         4,
@@ -337975,7 +337793,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 115.8,
+      "dmin": 115.9,
       "smax": 76.5,
       "s": [
         3,
@@ -340082,7 +339900,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 19.0,
+      "dmin": 18.7,
       "smax": 77.1,
       "s": [
         3,
@@ -341706,7 +341524,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
+      "dmin": 3.3,
       "smax": 0.0,
       "s": [
         3,
@@ -342091,7 +341909,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 12.7,
+      "dmin": 12.6,
       "smax": 72.9,
       "s": [
         3,
@@ -343991,7 +343809,7 @@
       "n": "Playboy, Inc. - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.7,
+      "p": 0.69,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -344507,7 +344325,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 5.7,
-      "smax": 59.6,
+      "smax": 59.7,
       "s": [
         3,
         4,
@@ -344751,7 +344569,7 @@
       "cur": "USD",
       "dcf": 4.24,
       "up": 135.6,
-      "dmin": 3.2,
+      "dmin": 3.7,
       "smax": 58.7,
       "s": [
         3,
@@ -345724,8 +345542,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 390.0,
-      "smax": 96.1,
+      "dmin": 22.5,
+      "smax": 99.0,
       "s": [
         3,
         4,
@@ -345766,7 +345584,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 59.9,
+      "dmin": 60.0,
       "smax": 65.5,
       "s": [
         3,
@@ -346257,7 +346075,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 0.0,
-      "smax": 67.4,
+      "smax": 67.5,
       "s": [
         3,
         4,
@@ -347047,8 +346865,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 60.7,
-      "smax": 92.7,
+      "dmin": 58.8,
+      "smax": 92.8,
       "s": [
         3,
         4,
@@ -348006,7 +347824,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 11.2,
+      "dmin": 11.3,
       "smax": 92.3,
       "s": [
         3,
@@ -351961,7 +351779,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 103.5,
+      "dmin": 103.8,
       "smax": 96.8,
       "s": [
         3,
@@ -354335,7 +354153,7 @@
       "dcf": 22.91,
       "up": -5.4,
       "dmin": 293.7,
-      "smax": 2.0,
+      "smax": 2.2,
       "s": [
         3,
         4,
@@ -355083,7 +354901,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 26.6,
+      "dmin": 26.5,
       "smax": 98.0,
       "s": [
         3,
@@ -358534,7 +358352,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 187.1,
+      "dmin": 187.3,
       "smax": 78.9,
       "s": [
         3,
@@ -359122,7 +358940,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 161.4,
+      "dmin": 161.3,
       "smax": 84.1,
       "s": [
         3,
@@ -361299,8 +361117,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.6,
-      "smax": 21.9,
+      "dmin": 22.4,
+      "smax": 21.4,
       "s": [
         3,
         4,
@@ -362776,7 +362594,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 14.9,
+      "dmin": 15.4,
       "smax": 99.8,
       "s": [
         3,
@@ -362944,7 +362762,7 @@
       "cur": "USD",
       "dcf": 14.75,
       "up": 29.4,
-      "dmin": 21.2,
+      "dmin": 21.3,
       "smax": 31.9,
       "s": [
         3,
@@ -365135,7 +364953,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.9,
+      "dmin": 6.0,
       "smax": 92.1,
       "s": [
         3,
@@ -365744,8 +365562,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 18.1,
-      "smax": 100.0,
+      "dmin": 1.1,
+      "smax": 8.1,
       "s": [
         3,
         4,
@@ -368145,7 +367963,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 16.4,
+      "dmin": 20.0,
       "smax": 99.7,
       "s": [
         3,
@@ -368936,7 +368754,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.8,
+      "dmin": 7.9,
       "smax": 90.0,
       "s": [
         3,
@@ -370315,7 +370133,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 32.7,
+      "dmin": 33.1,
       "smax": 95.9,
       "s": [
         3,
@@ -370336,8 +370154,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
-      "smax": 21.4,
+      "dmin": 27.2,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -373339,7 +373157,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 44.5,
+      "dmin": 44.4,
       "smax": 87.6,
       "s": [
         3,
@@ -374375,7 +374193,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 32.8,
+      "dmin": 33.3,
       "smax": 89.6,
       "s": [
         3,
@@ -374599,8 +374417,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 8.6,
-      "smax": 10.3,
+      "dmin": 8160.9,
+      "smax": 100.0,
       "s": [
         3,
         4,
@@ -376972,7 +376790,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.3,
+      "dmin": 4.0,
       "smax": 98.5,
       "s": [
         3,
@@ -377805,7 +377623,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.9,
+      "dmin": 3.0,
       "smax": 85.2,
       "s": [
         3,
@@ -378415,7 +378233,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 0.0,
-      "smax": 0.0,
+      "smax": 22.8,
       "s": [
         3,
         4,
@@ -379366,8 +379184,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 19.0,
-      "smax": 21.3,
+      "dmin": 19.1,
+      "smax": 21.2,
       "s": [
         3,
         4,
@@ -379590,7 +379408,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.8,
+      "dmin": 21.9,
       "smax": 21.2,
       "s": [
         3,
@@ -380559,12 +380377,12 @@
       "n": "Sunshine Biopharma Inc. - Warrant",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.05,
+      "p": 0.03,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 56.5,
-      "smax": 0.0,
+      "dmin": 0.0,
+      "smax": 36.1,
       "s": [
         3,
         4,
@@ -381375,8 +381193,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 1.2,
-      "smax": 82.5,
+      "dmin": 0.0,
+      "smax": 82.7,
       "s": [
         3,
         4,
@@ -381725,8 +381543,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.1,
-      "smax": 97.1,
+      "dmin": 0.0,
+      "smax": 3.4,
       "s": [
         3,
         4,
@@ -382118,7 +381936,7 @@
       "dcf": 57.0,
       "up": 338.1,
       "dmin": 20.1,
-      "smax": 67.2,
+      "smax": 67.1,
       "s": [
         3,
         4,
@@ -382523,8 +382341,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 134.8,
-      "smax": 87.5,
+      "dmin": 134.6,
+      "smax": 87.6,
       "s": [
         3,
         4,
@@ -383034,8 +382852,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 8.9,
-      "smax": 64.2,
+      "dmin": 9.8,
+      "smax": 63.9,
       "s": [
         3,
         4,
@@ -392155,7 +391973,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.4,
+      "dmin": 2.5,
       "smax": 84.9,
       "s": [
         3,
@@ -393128,7 +392946,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.2,
+      "dmin": 4.3,
       "smax": 47.9,
       "s": [
         3,
@@ -393306,7 +393124,7 @@
       "n": "SLM Corporation - Floating Rate Non-Cumulative Preferred Stock, Series",
       "sec": "Mercato",
       "m": "USA",
-      "p": 68.11,
+      "p": 68.12,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -394346,8 +394164,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
-      "smax": 22.2,
+      "dmin": 28.6,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -394748,11 +394566,11 @@
       "n": "Smith-Midland Corporation - Common Stock",
       "sec": "Basic Materials",
       "m": "USA",
-      "p": 29.68,
+      "p": 29.69,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 57.2,
+      "dmin": 57.3,
       "smax": 25.8,
       "s": [
         3,
@@ -396897,12 +396715,12 @@
       "n": "Soligenix, Inc. - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.22,
+      "p": 0.23,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.1,
-      "smax": 84.9,
+      "dmin": 9.5,
+      "smax": 84.6,
       "s": [
         3,
         4,
@@ -397167,8 +396985,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 104.9,
-      "smax": 96.1,
+      "dmin": 0.0,
+      "smax": 34.9,
       "s": [
         3,
         4,
@@ -398329,7 +398147,7 @@
       "cur": "USD",
       "dcf": 7.0,
       "up": 61.3,
-      "dmin": 16.2,
+      "dmin": 16.4,
       "smax": 42.0,
       "s": [
         3,
@@ -399631,7 +399449,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 22.0,
+      "dmin": 22.1,
       "smax": 71.1,
       "s": [
         3,
@@ -400604,7 +400422,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.5,
+      "dmin": 5.6,
       "smax": 91.3,
       "s": [
         3,
@@ -401213,7 +401031,7 @@
       "cur": "USD",
       "dcf": 15.29,
       "up": 10.8,
-      "dmin": 7.0,
+      "dmin": 7.1,
       "smax": 44.1,
       "s": [
         3,
@@ -401979,11 +401797,11 @@
       "n": "SPACSphere Acquisition Corp. - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 10.23,
+      "p": 10.24,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.9,
+      "dmin": 4.0,
       "smax": 0.4,
       "s": [
         3,
@@ -403810,7 +403628,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 11.0,
+      "dmin": 10.9,
       "smax": 94.9,
       "s": [
         3,
@@ -404440,7 +404258,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.0,
+      "dmin": 8.9,
       "smax": 96.9,
       "s": [
         3,
@@ -404461,7 +404279,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.5,
+      "dmin": 4.4,
       "smax": 73.4,
       "s": [
         3,
@@ -405392,8 +405210,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 41.5,
-      "smax": 3.8,
+      "dmin": 41.7,
+      "smax": 3.7,
       "s": [
         3,
         4,
@@ -407646,8 +407464,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 19.7,
-      "smax": 95.6,
+      "dmin": 20.8,
+      "smax": 95.5,
       "s": [
         3,
         4,
@@ -407710,7 +407528,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 47.4,
-      "smax": 0.0,
+      "smax": 7.9,
       "s": [
         3,
         4,
@@ -408360,7 +408178,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 177.5,
+      "dmin": 177.8,
       "smax": 88.6,
       "s": [
         3,
@@ -409819,12 +409637,12 @@
       "n": "China SXT Pharmaceuticals, Inc. - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.03,
+      "p": 0.63,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 26.0,
-      "smax": 100.0,
+      "dmin": 2725.1,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -411048,8 +410866,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.1,
-      "smax": 90.2,
+      "dmin": 33.3,
+      "smax": 89.9,
       "s": [
         3,
         4,
@@ -412428,7 +412246,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 0.6,
-      "smax": 11.8,
+      "smax": 11.7,
       "s": [
         3,
         4,
@@ -412854,7 +412672,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 22.1,
+      "dmin": 22.2,
       "smax": 94.2,
       "s": [
         3,
@@ -413827,7 +413645,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.7,
+      "dmin": 4.9,
       "smax": 92.7,
       "s": [
         3,
@@ -414401,8 +414219,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.9,
-      "smax": 90.9,
+      "dmin": 18.2,
+      "smax": 90.8,
       "s": [
         3,
         4,
@@ -414782,7 +414600,7 @@
       "n": "TELA Bio, Inc. - Common stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.72,
+      "p": 0.73,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -414807,7 +414625,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.2,
+      "dmin": 7.3,
       "smax": 85.1,
       "s": [
         3,
@@ -416410,7 +416228,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 6.1,
+      "dmin": 6.0,
       "smax": 91.8,
       "s": [
         3,
@@ -417936,8 +417754,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 20.5,
-      "smax": 45.4,
+      "dmin": 20.6,
+      "smax": 45.3,
       "s": [
         3,
         4,
@@ -418321,8 +418139,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 48.5,
-      "smax": 55.9,
+      "dmin": 49.1,
+      "smax": 55.7,
       "s": [
         3,
         4,
@@ -420554,7 +420372,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 27.7,
+      "dmin": 27.6,
       "smax": 79.9,
       "s": [
         3,
@@ -421772,8 +421590,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 75.0,
-      "smax": 92.4,
+      "dmin": 78.6,
+      "smax": 92.3,
       "s": [
         3,
         4,
@@ -423693,12 +423511,12 @@
       "n": "Interactive Strength Inc. - Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.08,
+      "p": 1.74,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 12.2,
-      "smax": 99.9,
+      "dmin": 2368.8,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -428807,7 +428625,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 28.0,
+      "dmin": 27.9,
       "smax": 82.6,
       "s": [
         3,
@@ -431201,7 +431019,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 97.2,
+      "dmin": 97.4,
       "smax": 86.6,
       "s": [
         3,
@@ -432174,7 +431992,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.6,
+      "dmin": 9.5,
       "smax": 97.7,
       "s": [
         3,
@@ -433854,7 +433672,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.2,
+      "dmin": 8.8,
       "smax": 91.2,
       "s": [
         3,
@@ -433875,7 +433693,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 25.8,
+      "dmin": 26.2,
       "smax": 92.5,
       "s": [
         3,
@@ -435779,7 +435597,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 267.3,
+      "dmin": 267.7,
       "smax": 73.0,
       "s": [
         3,
@@ -436003,7 +435821,7 @@
       "cur": "USD",
       "dcf": 40.5,
       "up": 1189.8,
-      "dmin": 0.6,
+      "dmin": 1.0,
       "smax": 82.5,
       "s": [
         3,
@@ -439184,7 +439002,7 @@
       "n": "VEON Ltd. - American Depositary Shares",
       "sec": "Communication Services",
       "m": "USA",
-      "p": 76.36,
+      "p": 76.37,
       "cur": "USD",
       "dcf": 83.64,
       "up": 9.5,
@@ -439552,7 +439370,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 54.9,
+      "dmin": 55.0,
       "smax": 95.1,
       "s": [
         3,
@@ -439772,7 +439590,7 @@
       "n": "Vesicor Therapeutics Holdings, Inc. - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.58,
+      "p": 0.57,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
@@ -440161,7 +439979,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 6.8,
+      "dmin": 7.3,
       "smax": 79.7,
       "s": [
         3,
@@ -441057,8 +440875,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.3,
-      "smax": 83.2,
+      "dmin": 16.7,
+      "smax": 83.3,
       "s": [
         3,
         4,
@@ -441256,12 +441074,12 @@
       "n": "Virco Manufacturing Corporation - Common Stock",
       "sec": "Consumer Cyclical",
       "m": "USA",
-      "p": 5.07,
+      "p": 5.08,
       "cur": "USD",
       "dcf": 6.0,
-      "up": 18.3,
-      "dmin": 9.1,
-      "smax": 27.8,
+      "up": 18.1,
+      "dmin": 9.8,
+      "smax": 27.4,
       "s": [
         3,
         4,
@@ -446349,7 +446167,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.9,
+      "dmin": 3.0,
       "smax": 96.3,
       "s": [
         3,
@@ -447120,7 +446938,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 0.0,
-      "smax": 81.9,
+      "smax": 82.1,
       "s": [
         3,
         4,
@@ -450773,8 +450591,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 20.0,
-      "smax": 33.1,
+      "dmin": 65.7,
+      "smax": 100.0,
       "s": [
         3,
         4,
@@ -451154,12 +450972,12 @@
       "n": "WhiteHorse Finance, Inc. - Closed End Fund",
       "sec": "Financial Services",
       "m": "USA",
-      "p": 8.24,
+      "p": 8.25,
       "cur": "USD",
       "dcf": 8.5,
-      "up": 3.2,
-      "dmin": 54.1,
-      "smax": 4.7,
+      "up": 3.0,
+      "dmin": 54.2,
+      "smax": 4.6,
       "s": [
         3,
         4,
@@ -451340,7 +451158,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 8.5,
+      "dmin": 8.4,
       "smax": 100.0,
       "s": [
         3,
@@ -454351,7 +454169,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 43.1,
-      "smax": 0.5,
+      "smax": 0.6,
       "s": [
         3,
         4,
@@ -455505,7 +455323,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.1,
+      "dmin": 7.0,
       "smax": 91.9,
       "s": [
         3,
@@ -456156,8 +455974,8 @@
       "cur": "USD",
       "dcf": 16.39,
       "up": 493.8,
-      "dmin": 8.0,
-      "smax": 85.9,
+      "dmin": 8.2,
+      "smax": 85.8,
       "s": [
         3,
         4,
@@ -456338,8 +456156,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 33.7,
-      "smax": 41.0,
+      "dmin": 34.0,
+      "smax": 40.9,
       "s": [
         3,
         4,
@@ -458858,7 +458676,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 16.3,
+      "dmin": 16.5,
       "smax": 97.4,
       "s": [
         3,
@@ -460755,8 +460573,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 68.6,
-      "smax": 68.8,
+      "dmin": 68.7,
+      "smax": 68.7,
       "s": [
         3,
         4,
@@ -460797,8 +460615,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 112.4,
-      "smax": 74.9,
+      "dmin": 111.5,
+      "smax": 75.0,
       "s": [
         3,
         4,
@@ -460818,7 +460636,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 11.0,
+      "dmin": 10.9,
       "smax": 100.0,
       "s": [
         3,
@@ -461287,8 +461105,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 31.2,
-      "smax": 57.3,
+      "dmin": 31.7,
+      "smax": 57.1,
       "s": [
         3,
         4,
@@ -461308,8 +461126,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 44.9,
-      "smax": 100.0,
+      "dmin": 1.5,
+      "smax": 4.0,
       "s": [
         3,
         4,
@@ -461721,7 +461539,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 58.0,
+      "dmin": 58.4,
       "smax": 93.2,
       "s": [
         3,
@@ -462148,7 +461966,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 45.7,
+      "dmin": 45.6,
       "smax": 97.0,
       "s": [
         3,
@@ -462372,7 +462190,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 34.8,
+      "dmin": 35.1,
       "smax": 99.8,
       "s": [
         3,
@@ -463425,11 +463243,11 @@
       "n": "ZJK Industrial Co., Ltd. - Class A Ordinary Shares",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.91,
+      "p": 0.92,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.1,
+      "dmin": 30.2,
       "smax": 75.6,
       "s": [
         3,
@@ -463758,8 +463576,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 12.5,
-      "smax": 20.3,
+      "dmin": 31.3,
+      "smax": 100.0,
       "s": [
         3,
         4,
@@ -464388,7 +464206,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 36.0,
+      "dmin": 36.2,
       "smax": 97.5,
       "s": [
         3,
@@ -465018,8 +464836,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 1.6,
-      "smax": 79.5,
+      "dmin": 1054.5,
+      "smax": 84.3,
       "s": [
         3,
         4,
@@ -467587,7 +467405,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 38.9,
+      "dmin": 39.7,
       "smax": 90.0,
       "s": [
         3,
@@ -473726,8 +473544,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.3,
-      "smax": 90.1,
+      "dmin": 17.8,
+      "smax": 90.0,
       "s": [
         3,
         4,
@@ -475203,7 +475021,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 22.0,
+      "dmin": 20.7,
       "smax": 94.4,
       "s": [
         3,
@@ -475609,8 +475427,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 38.5,
-      "smax": 92.4,
+      "dmin": 40.0,
+      "smax": 92.3,
       "s": [
         3,
         4,
@@ -477310,8 +477128,8 @@
       "cur": "USD",
       "dcf": 88.29,
       "up": 8.6,
-      "dmin": 6.5,
-      "smax": 63.0,
+      "dmin": 7.0,
+      "smax": 62.8,
       "s": [
         3,
         4,
@@ -494838,7 +494656,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 10.7,
+      "dmin": 11.1,
       "smax": 87.4,
       "s": [
         3,
@@ -503280,7 +503098,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 6.9,
+      "dmin": 7.1,
       "smax": 83.6,
       "s": [
         3,
@@ -507494,7 +507312,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.7,
+      "dmin": 2.5,
       "smax": 58.2,
       "s": [
         3,
@@ -507719,7 +507537,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 16.3,
-      "smax": 0.2,
+      "smax": 0.3,
       "s": [
         3,
         4,
@@ -508894,8 +508712,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 31.2,
-      "smax": 15.2,
+      "dmin": 31.3,
+      "smax": 15.1,
       "s": [
         3,
         4,
@@ -512114,7 +511932,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.0,
+      "dmin": 8.3,
       "smax": 80.3,
       "s": [
         3,
@@ -513269,8 +513087,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 26.1,
-      "smax": 2.4,
+      "dmin": 26.4,
+      "smax": 2.1,
       "s": [
         3,
         4,
@@ -524728,8 +524546,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 5.9,
-      "smax": 24.9,
+      "dmin": 6.3,
+      "smax": 24.6,
       "s": [
         3,
         4,
@@ -531955,12 +531773,12 @@
       "n": "Chegg, Inc. Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.47,
+      "p": 0.48,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 10.5,
-      "smax": 69.6,
+      "dmin": 11.6,
+      "smax": 69.2,
       "s": [
         3,
         4,
@@ -532148,188 +531966,6 @@
             "Profilo cedolare solido",
             "Affidabilità complessiva sul dividendo.",
             true
-          ]
-        ]
-      },
-      "fund": {}
-    },
-    {
-      "t": "CHMI",
-      "n": "Cherry Hill Mortgage Investment Corporation Common Stock",
-      "sec": "Real Estate",
-      "m": "USA",
-      "p": 2.18,
-      "cur": "USD",
-      "dcf": 2.25,
-      "up": 3.2,
-      "dmin": 16.0,
-      "smax": 20.4,
-      "s": [
-        3,
-        4,
-        3,
-        4,
-        0
-      ],
-      "chk": {
-        "Valore": [
-          [
-            "Target / Fair Value > +15%",
-            "Stima target/fair value sopra il prezzo attuale con margine.",
-            false
-          ],
-          [
-            "Sotto stima / target",
-            "Prezzo inferiore alla stima target/fair value.",
-            true
-          ],
-          [
-            "Rapporto P/E contenuto (< 22x)",
-            "Multiplo utili/prezzo sotto soglia 22x.",
-            false
-          ],
-          [
-            "PEG Ratio attrattivo (< 1.5x)",
-            "Crescita ben prezzata rispetto ai multipli.",
-            false
-          ],
-          [
-            "Price / Book equilibrato (< 3x)",
-            "Rapporto prezzo/patrimonio netto contenuto.",
-            true
-          ],
-          [
-            "Valutazione solida",
-            "Multiplo competitivo sull'asse Valore.",
-            true
-          ]
-        ],
-        "Futuro": [
-          [
-            "Crescita ricavi > 15%",
-            "Espansione forte del fatturato.",
-            false
-          ],
-          [
-            "Crescita ricavi positiva (> 5%)",
-            "Trend di crescita sano dei ricavi.",
-            false
-          ],
-          [
-            "Crescita utili > 15%",
-            "Accelerazione degli utili netti.",
-            false
-          ],
-          [
-            "Forward P/E in miglioramento",
-            "Multiplo prospettico in calo rispetto al passato.",
-            true
-          ],
-          [
-            "Free Cash Flow positivo",
-            "Generazione di cassa libera attiva.",
-            false
-          ],
-          [
-            "Forecast positivo",
-            "Profilo di crescita sopra la media.",
-            false
-          ]
-        ],
-        "Passato": [
-          [
-            "ROE elevato (> 15%)",
-            "Elevata redditività del capitale proprio.",
-            false
-          ],
-          [
-            "ROE positivo (> 8%)",
-            "Ritorno sul capitale solido.",
-            false
-          ],
-          [
-            "Margini netti solidi (> 12%)",
-            "Buona conversione dei ricavi in utile.",
-            true
-          ],
-          [
-            "ROA solido (> 6%)",
-            "Uso efficiente degli attivi aziendali.",
-            false
-          ],
-          [
-            "Storico utili in crescita",
-            "Continuità nella crescita degli utili.",
-            false
-          ],
-          [
-            "Track record affidabile",
-            "Storia operativa positiva.",
-            false
-          ]
-        ],
-        "Salute": [
-          [
-            "Debito contenuto (D/E < 50%)",
-            "Leva finanziaria bassa e gestibile.",
-            false
-          ],
-          [
-            "Debito moderato (D/E < 120%)",
-            "Livello di indebitamento sotto controllo.",
-            false
-          ],
-          [
-            "Liquidità corrente ≥ 1.5x",
-            "Buona copertura delle passività a breve.",
-            false
-          ],
-          [
-            "Free Cash Flow positivo",
-            "Cassa libera a supporto della struttura.",
-            false
-          ],
-          [
-            "Basso rischio solvibilità",
-            "Bilancio patrimoniale equilibrato.",
-            false
-          ],
-          [
-            "Resilienza finanziaria",
-            "Capacità di assorbire imprevisti.",
-            false
-          ]
-        ],
-        "Dividendo": [
-          [
-            "Paga dividendo",
-            "Distribuzione attiva di cedole.",
-            true
-          ],
-          [
-            "Rendimento ≥ 2.5%",
-            "Dividend yield interessante.",
-            true
-          ],
-          [
-            "Payout sostenibile (< 65%)",
-            "Margine ampio rispetto agli utili.",
-            false
-          ],
-          [
-            "Payout sotto controllo (< 90%)",
-            "Cedola non eccessivamente tirata.",
-            false
-          ],
-          [
-            "Coperto da Free Cash Flow",
-            "Flussi di cassa a sostegno del dividendo.",
-            false
-          ],
-          [
-            "Profilo cedolare solido",
-            "Affidabilità complessiva sul dividendo.",
-            false
           ]
         ]
       },
@@ -544797,7 +544433,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 23.5,
+      "dmin": 23.7,
       "smax": 97.6,
       "s": [
         3,
@@ -549592,8 +549228,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 49.3,
-      "smax": 57.0,
+      "dmin": 49.4,
+      "smax": 56.9,
       "s": [
         3,
         4,
@@ -563116,8 +562752,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.2,
-      "smax": 18.7,
+      "dmin": 6.1,
+      "smax": 17.2,
       "s": [
         3,
         4,
@@ -563767,8 +563403,8 @@
       "cur": "USD",
       "dcf": 22.5,
       "up": 11.0,
-      "dmin": 36.9,
-      "smax": 9.9,
+      "dmin": 37.6,
+      "smax": 9.4,
       "s": [
         3,
         4,
@@ -567820,8 +567456,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 128.3,
-      "smax": 89.4,
+      "dmin": 125.0,
+      "smax": 89.6,
       "s": [
         3,
         4,
@@ -568040,12 +567676,12 @@
       "n": "DB Gold Double Short ETN due February 15, 2038",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.82,
+      "p": 0.83,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 8.6,
-      "smax": 83.2,
+      "dmin": 9.2,
+      "smax": 83.1,
       "s": [
         3,
         4,
@@ -570739,8 +570375,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.5,
-      "smax": 18.1,
+      "dmin": 7.6,
+      "smax": 15.7,
       "s": [
         3,
         4,
@@ -577466,8 +577102,8 @@
       "cur": "USD",
       "dcf": 231.98,
       "up": 71.7,
-      "dmin": 10.2,
-      "smax": 44.5,
+      "dmin": 10.5,
+      "smax": 44.4,
       "s": [
         3,
         4,
@@ -578054,8 +577690,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 28.1,
-      "smax": 86.0,
+      "dmin": 28.3,
+      "smax": 85.9,
       "s": [
         3,
         4,
@@ -580280,8 +579916,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.7,
-      "smax": 77.4,
+      "dmin": 7.0,
+      "smax": 77.6,
       "s": [
         3,
         4,
@@ -582184,8 +581820,8 @@
       "cur": "USD",
       "dcf": 70.0,
       "up": 76.2,
-      "dmin": 8.7,
-      "smax": 45.8,
+      "dmin": 9.4,
+      "smax": 45.5,
       "s": [
         3,
         4,
@@ -586517,7 +586153,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 11.6,
+      "dmin": 11.4,
       "smax": 96.0,
       "s": [
         3,
@@ -593342,7 +592978,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.2,
+      "dmin": 9.3,
       "smax": 98.4,
       "s": [
         3,
@@ -595589,7 +595225,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.9,
+      "dmin": 5.0,
       "smax": 6.0,
       "s": [
         3,
@@ -597171,7 +596807,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.2,
+      "dmin": 0.5,
       "smax": 32.5,
       "s": [
         3,
@@ -599173,8 +598809,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.0,
-      "smax": 64.5,
+      "dmin": 16.7,
+      "smax": 64.6,
       "s": [
         3,
         4,
@@ -601420,7 +601056,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 6.2,
+      "dmin": 6.3,
       "smax": 65.1,
       "s": [
         3,
@@ -608974,7 +608610,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 6.6,
-      "smax": 0.5,
+      "smax": 0.8,
       "s": [
         3,
         4,
@@ -609540,8 +609176,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 6.5,
-      "smax": 73.7,
+      "dmin": 7.1,
+      "smax": 73.6,
       "s": [
         3,
         4,
@@ -611990,8 +611626,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 334.1,
-      "smax": 53.3,
+      "dmin": 334.5,
+      "smax": 53.2,
       "s": [
         3,
         4,
@@ -614440,8 +614076,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 20.5,
-      "smax": 95.3,
+      "dmin": 18.2,
+      "smax": 95.4,
       "s": [
         3,
         4,
@@ -615206,12 +614842,12 @@
       "n": "iPath Series B Carbon Exchange-Traded Notes",
       "sec": "Mercato",
       "m": "USA",
-      "p": 34.19,
+      "p": 34.39,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 36.7,
-      "smax": 6.2,
+      "dmin": 37.5,
+      "smax": 5.6,
       "s": [
         3,
         4,
@@ -615777,7 +615413,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 18.5,
+      "dmin": 18.6,
       "smax": 71.7,
       "s": [
         3,
@@ -628769,8 +628405,8 @@
       "cur": "USD",
       "dcf": 18.0,
       "up": 9.2,
-      "dmin": 117.0,
-      "smax": 13.1,
+      "dmin": 119.7,
+      "smax": 12.0,
       "s": [
         3,
         4,
@@ -634257,8 +633893,8 @@
       "cur": "USD",
       "dcf": 98.62,
       "up": 24.4,
-      "dmin": 25.1,
-      "smax": 16.8,
+      "dmin": 25.7,
+      "smax": 16.3,
       "s": [
         3,
         4,
@@ -635132,8 +634768,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.7,
-      "smax": 54.8,
+      "dmin": 4.9,
+      "smax": 54.7,
       "s": [
         3,
         4,
@@ -635153,8 +634789,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.8,
-      "smax": 10.1,
+      "dmin": 22.9,
+      "smax": 6.2,
       "s": [
         3,
         4,
@@ -639241,8 +638877,8 @@
       "cur": "USD",
       "dcf": 38.22,
       "up": 31.1,
-      "dmin": 3.7,
-      "smax": 39.0,
+      "dmin": 3.2,
+      "smax": 39.4,
       "s": [
         3,
         4,
@@ -642783,8 +642419,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 9.6,
-      "smax": 92.6,
+      "dmin": 10.8,
+      "smax": 92.5,
       "s": [
         3,
         4,
@@ -642804,7 +642440,7 @@
       "cur": "USD",
       "dcf": 36.6,
       "up": 1.5,
-      "dmin": 60.6,
+      "dmin": 60.9,
       "smax": 1.6,
       "s": [
         3,
@@ -648803,8 +648439,8 @@
       "cur": "USD",
       "dcf": 90.2,
       "up": 33.7,
-      "dmin": 17.2,
-      "smax": 22.4,
+      "dmin": 18.1,
+      "smax": 21.7,
       "s": [
         3,
         4,
@@ -654935,7 +654571,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.8,
+      "dmin": 4.9,
       "smax": 1.6,
       "s": [
         3,
@@ -657910,8 +657546,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.9,
-      "smax": 60.4,
+      "dmin": 8.2,
+      "smax": 60.3,
       "s": [
         3,
         4,
@@ -657931,7 +657567,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 10.6,
+      "dmin": 10.5,
       "smax": 89.3,
       "s": [
         3,
@@ -665057,7 +664693,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 56.7,
+      "dmin": 56.9,
       "smax": 95.9,
       "s": [
         3,
@@ -667444,8 +667080,8 @@
       "cur": "USD",
       "dcf": 60.62,
       "up": 5.5,
-      "dmin": 22.7,
-      "smax": 5.7,
+      "dmin": 23.4,
+      "smax": 5.2,
       "s": [
         3,
         4,
@@ -675704,7 +675340,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 69.9,
+      "dmin": 70.0,
       "smax": 98.5,
       "s": [
         3,
@@ -678175,8 +677811,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 55.5,
-      "smax": 41.0,
+      "dmin": 54.5,
+      "smax": 41.4,
       "s": [
         3,
         4,
@@ -678196,7 +677832,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 39.3,
+      "dmin": 39.5,
       "smax": 79.4,
       "s": [
         3,
@@ -681234,7 +680870,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 361.4,
+      "dmin": 361.9,
       "smax": 76.7,
       "s": [
         3,
@@ -683096,8 +682732,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.2,
-      "smax": 15.2,
+      "dmin": 0.9,
+      "smax": 12.7,
       "s": [
         3,
         4,
@@ -683503,7 +683139,7 @@
       "dcf": 298.33,
       "up": 0.1,
       "dmin": 69.4,
-      "smax": 4.0,
+      "smax": 4.1,
       "s": [
         3,
         4,
@@ -684230,8 +683866,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 6.9,
-      "smax": 55.3,
+      "dmin": 8.7,
+      "smax": 54.5,
       "s": [
         3,
         4,
@@ -688381,8 +688017,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.5,
-      "smax": 24.8,
+      "dmin": 6.8,
+      "smax": 11.5,
       "s": [
         3,
         4,
@@ -690292,7 +689928,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.2,
+      "dmin": 2.3,
       "smax": 17.2,
       "s": [
         3,
@@ -696487,7 +696123,7 @@
       "cur": "USD",
       "dcf": 9.75,
       "up": 19.5,
-      "dmin": 1.2,
+      "dmin": 1.4,
       "smax": 22.5,
       "s": [
         3,
@@ -699833,7 +699469,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.4,
+      "dmin": 3.7,
       "smax": 81.1,
       "s": [
         3,
@@ -701373,7 +701009,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.5,
+      "dmin": 5.0,
       "smax": 80.2,
       "s": [
         3,
@@ -702153,6 +701789,27 @@
           ]
         ]
       },
+      "fund": {}
+    },
+    {
+      "t": "NTZ",
+      "n": "Natuzzi S.p.A. American Depositary Shares (each representing five Ordi",
+      "sec": "Mercato",
+      "m": "USA",
+      "p": 1.0,
+      "cur": "USD",
+      "dcf": 0.0,
+      "up": 0.0,
+      "dmin": 0.0,
+      "smax": 11.5,
+      "s": [
+        3,
+        4,
+        3,
+        4,
+        0
+      ],
+      "chk": {},
       "fund": {}
     },
     {
@@ -704978,7 +704635,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 20.3,
+      "dmin": 20.4,
       "smax": 78.0,
       "s": [
         3,
@@ -710039,8 +709696,8 @@
       "cur": "USD",
       "dcf": 103.67,
       "up": 20.1,
-      "dmin": 34.2,
-      "smax": 10.7,
+      "dmin": 35.4,
+      "smax": 9.8,
       "s": [
         3,
         4,
@@ -711495,8 +711152,8 @@
       "cur": "USD",
       "dcf": 11.54,
       "up": 101.7,
-      "dmin": 6.7,
-      "smax": 51.1,
+      "dmin": 12.5,
+      "smax": 48.4,
       "s": [
         3,
         4,
@@ -712058,11 +711715,11 @@
       "n": "Ocean Power Technologies, Inc. Common Stock",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.19,
+      "p": 0.2,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 14.7,
+      "dmin": 17.6,
       "smax": 99.9,
       "s": [
         3,
@@ -712083,7 +711740,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 25.9,
+      "dmin": 25.8,
       "smax": 75.1,
       "s": [
         3,
@@ -715786,8 +715443,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 22.6,
-      "smax": 91.2,
+      "dmin": 21.9,
+      "smax": 91.3,
       "s": [
         3,
         4,
@@ -725166,7 +724823,7 @@
       "cur": "USD",
       "dcf": 164.8,
       "up": 27.7,
-      "dmin": 3.0,
+      "dmin": 3.1,
       "smax": 33.6,
       "s": [
         3,
@@ -726461,7 +726118,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 11.8,
+      "dmin": 12.1,
       "smax": 81.7,
       "s": [
         3,
@@ -727050,7 +726707,7 @@
       "dcf": 9.08,
       "up": 147.4,
       "dmin": 113.4,
-      "smax": 2.8,
+      "smax": 2.9,
       "s": [
         3,
         4,
@@ -734098,7 +733755,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 72.8,
+      "dmin": 73.0,
       "smax": 88.0,
       "s": [
         3,
@@ -738151,8 +737808,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 14.5,
-      "smax": 18.7,
+      "dmin": 15.5,
+      "smax": 18.0,
       "s": [
         3,
         4,
@@ -740013,8 +739670,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 17.5,
-      "smax": 50.6,
+      "dmin": 17.9,
+      "smax": 50.5,
       "s": [
         3,
         4,
@@ -746712,8 +746369,8 @@
       "cur": "USD",
       "dcf": 46.71,
       "up": 40.4,
-      "dmin": 2.7,
-      "smax": 24.9,
+      "dmin": 3.5,
+      "smax": 24.3,
       "s": [
         3,
         4,
@@ -750051,8 +749708,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 19.9,
-      "smax": 24.3,
+      "dmin": 20.8,
+      "smax": 23.8,
       "s": [
         3,
         4,
@@ -756218,7 +755875,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 42.9,
+      "dmin": 43.5,
       "smax": 99.3,
       "s": [
         3,
@@ -756421,7 +756078,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.9,
+      "dmin": 5.1,
       "smax": 8.9,
       "s": [
         3,
@@ -759963,8 +759620,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 12.3,
-      "smax": 77.5,
+      "dmin": 11.4,
+      "smax": 77.7,
       "s": [
         3,
         4,
@@ -765325,7 +764982,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 128.8,
+      "dmin": 129.0,
       "smax": 96.0,
       "s": [
         3,
@@ -767348,7 +767005,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 33.9,
+      "dmin": 33.3,
       "smax": 93.6,
       "s": [
         3,
@@ -767733,7 +767390,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 86.4,
+      "dmin": 86.5,
       "smax": 82.8,
       "s": [
         3,
@@ -767936,7 +767593,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 25.1,
+      "dmin": 25.2,
       "smax": 97.3,
       "s": [
         3,
@@ -768811,8 +768468,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 10.5,
-      "smax": 93.6,
+      "dmin": 4.8,
+      "smax": 4.1,
       "s": [
         3,
         4,
@@ -770659,7 +770316,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.3,
+      "dmin": 2.0,
       "smax": 65.9,
       "s": [
         3,
@@ -770682,6 +770339,69 @@
       "up": 0.0,
       "dmin": 5.6,
       "smax": 15.4,
+      "s": [
+        3,
+        4,
+        3,
+        4,
+        0
+      ],
+      "chk": {},
+      "fund": {}
+    },
+    {
+      "t": "SRE",
+      "n": "DBA Sempra Common Stock",
+      "sec": "Mercato",
+      "m": "USA",
+      "p": 78.0,
+      "cur": "USD",
+      "dcf": 0.0,
+      "up": 0.0,
+      "dmin": 3.5,
+      "smax": 21.0,
+      "s": [
+        3,
+        4,
+        3,
+        4,
+        0
+      ],
+      "chk": {},
+      "fund": {}
+    },
+    {
+      "t": "SREA",
+      "n": "DBA Sempra 5.750% Junior Subordinated Notes due 2079",
+      "sec": "Mercato",
+      "m": "USA",
+      "p": 17.8,
+      "cur": "USD",
+      "dcf": 0.0,
+      "up": 0.0,
+      "dmin": 4.0,
+      "smax": 17.7,
+      "s": [
+        3,
+        4,
+        3,
+        4,
+        0
+      ],
+      "chk": {},
+      "fund": {}
+    },
+    {
+      "t": "SRFM",
+      "n": "Surf Air Mobility Inc. Common Stock",
+      "sec": "Mercato",
+      "m": "USA",
+      "p": 0.46,
+      "cur": "USD",
+      "dcf": 0.0,
+      "up": 0.0,
+      "dmin": 79.2,
+      "smax": 86.7,
       "s": [
         3,
         4,
