@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T21:32:45.841355+00:00",
+  "updatedAt": "2026-12-22T22:38:49.062589+00:00",
   "azioni": [
     {
       "t": "CRDO",
@@ -147329,11 +147329,11 @@
       "n": "Lionheart Holdings - Warrant",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.13,
+      "p": 0.12,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 18.2,
+      "dmin": 13.5,
       "smax": 0.0,
       "s": [
         3,
@@ -149853,8 +149853,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.0,
-      "smax": 0.9,
+      "dmin": 0.9,
+      "smax": 0.0,
       "s": [
         3,
         4,
@@ -153976,7 +153976,7 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 30.5,
+      "dmin": 26.8,
       "smax": 7.0,
       "s": [
         3,
@@ -160258,12 +160258,12 @@
       "n": "Roman DBDR Acquisition Corp. II - Warrants",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.08,
+      "p": 0.07,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 13.9,
-      "smax": 0.0,
+      "dmin": 0.0,
+      "smax": 12.2,
       "s": [
         3,
         4,
@@ -170000,7 +170000,7 @@
       "dcf": 0.0,
       "up": 0.0,
       "dmin": 0.0,
-      "smax": 19.4,
+      "smax": 0.4,
       "s": [
         3,
         4,
@@ -173502,12 +173502,12 @@
       "n": "Estrella Immunopharma, Inc. - Warrant",
       "sec": "Mercato",
       "m": "USA",
-      "p": 0.09,
+      "p": 0.05,
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 67.2,
-      "smax": 0.0,
+      "dmin": 0.0,
+      "smax": 40.2,
       "s": [
         3,
         4,
