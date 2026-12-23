@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T12:49:56.397518+00:00",
+  "updatedAt": "2026-12-23T13:57:14.853034+00:00",
   "azioni": [
     {
       "t": "CRDO",
@@ -3085,12 +3085,12 @@
       "n": "ASML Holding NV",
       "sec": "Semiconductors",
       "m": "Europa",
-      "p": 1257.4,
+      "p": 1256.4,
       "cur": "EUR",
       "dcf": 860.0,
       "up": -31.6,
-      "dmin": 41.4,
-      "smax": 27.6,
+      "dmin": 41.3,
+      "smax": 27.7,
       "s": [
         4,
         5,
@@ -3301,11 +3301,11 @@
       "n": "STMicroelectronics NV",
       "sec": "Semiconductors",
       "m": "Europa",
-      "p": 41.88,
+      "p": 41.87,
       "cur": "EUR",
       "dcf": 30.0,
-      "up": -28.4,
-      "dmin": 92.1,
+      "up": -28.3,
+      "dmin": 92.0,
       "smax": 40.6,
       "s": [
         5,
@@ -3356,11 +3356,11 @@
       "n": "Infineon Technologies AG",
       "sec": "Semiconductors",
       "m": "Europa",
-      "p": 49.15,
+      "p": 49.08,
       "cur": "EUR",
       "dcf": 36.5,
-      "up": -25.7,
-      "dmin": 37.4,
+      "up": -25.6,
+      "dmin": 37.2,
       "smax": 44.7,
       "s": [
         5,
@@ -6671,12 +6671,12 @@
       "n": "SAP SE",
       "sec": "Technology",
       "m": "Europa",
-      "p": 191.32,
+      "p": 190.02,
       "cur": "EUR",
       "dcf": 265.0,
-      "up": 38.5,
-      "dmin": 50.1,
-      "smax": 12.9,
+      "up": 39.5,
+      "dmin": 49.0,
+      "smax": 13.5,
       "s": [
         4,
         5,
@@ -6887,12 +6887,12 @@
       "n": "LVMH Moet Hennessy",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 372.4,
+      "p": 371.55,
       "cur": "EUR",
       "dcf": 720.0,
-      "up": 93.3,
-      "dmin": 4.3,
-      "smax": 41.3,
+      "up": 93.8,
+      "dmin": 4.0,
+      "smax": 41.5,
       "s": [
         4,
         4,
@@ -7064,7 +7064,7 @@
       },
       "fund": {
         "evEbitda": 10.36,
-        "trailingPE": 16.938126,
+        "trailingPE": 16.91083,
         "forwardPE": 15.393312,
         "netIncome": 10876999680,
         "totalRevenue": 79641001984,
@@ -7075,7 +7075,7 @@
         "debtToEquity": 53.306,
         "revenueGrowth": -0.029,
         "targetMean": 475.3185,
-        "pe": 16.938126
+        "pe": 16.91083
       }
     },
     {
@@ -7083,12 +7083,12 @@
       "n": "Siemens AG",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 264.05,
+      "p": 263.1,
       "cur": "EUR",
       "dcf": 215.0,
-      "up": -18.6,
-      "dmin": 33.4,
-      "smax": 9.5,
+      "up": -18.3,
+      "dmin": 32.9,
+      "smax": 9.8,
       "s": [
         4,
         4,
@@ -7299,12 +7299,12 @@
       "n": "Allianz SE",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 482.7,
+      "p": 482.2,
       "cur": "EUR",
       "dcf": 325.0,
-      "up": -32.7,
-      "dmin": 49.0,
-      "smax": 0.1,
+      "up": -32.6,
+      "dmin": 48.9,
+      "smax": 0.2,
       "s": [
         5,
         4,
@@ -7515,12 +7515,12 @@
       "n": "TotalEnergies SE",
       "sec": "Energy",
       "m": "Europa",
-      "p": 78.75,
+      "p": 78.62,
       "cur": "EUR",
       "dcf": 66.0,
-      "up": -16.2,
-      "dmin": 53.0,
-      "smax": 8.4,
+      "up": -16.1,
+      "dmin": 52.7,
+      "smax": 8.5,
       "s": [
         5,
         3,
@@ -7731,12 +7731,12 @@
       "n": "Enel SpA",
       "sec": "Utilities",
       "m": "Europa",
-      "p": 10.06,
+      "p": 10.07,
       "cur": "EUR",
       "dcf": 7.8,
       "up": -22.5,
-      "dmin": 21.6,
-      "smax": 0.4,
+      "dmin": 21.7,
+      "smax": 0.3,
       "s": [
         5,
         3,
@@ -7951,7 +7951,7 @@
       "cur": "EUR",
       "dcf": 4.3,
       "up": -25.9,
-      "dmin": 29.6,
+      "dmin": 29.5,
       "smax": 13.1,
       "s": [
         5,
@@ -8124,7 +8124,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 10.185966,
+        "trailingPE": 10.166667,
         "forwardPE": 8.287149,
         "netIncome": 2645000000.0,
         "totalRevenue": 7131000000.0,
@@ -8136,7 +8136,7 @@
         "revenueGrowth": 0.055,
         "targetMean": 7.49769,
         "quarter": "2026-09-30",
-        "pe": 10.185966,
+        "pe": 10.166667,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -8162,12 +8162,12 @@
       "n": "UniCredit SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 81.89,
+      "p": 81.92,
       "cur": "EUR",
       "dcf": 45.0,
-      "up": -45.0,
-      "dmin": 52.1,
-      "smax": 1.5,
+      "up": -45.1,
+      "dmin": 52.2,
+      "smax": 1.4,
       "s": [
         5,
         4,
@@ -8339,7 +8339,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 10.890958,
+        "trailingPE": 10.881649,
         "forwardPE": 8.523312,
         "netIncome": 3307000000.0,
         "totalRevenue": 6902000000.0,
@@ -8351,7 +8351,7 @@
         "revenueGrowth": 0.116,
         "targetMean": 100.75737,
         "quarter": "2026-09-30",
-        "pe": 10.890958,
+        "pe": 10.881649,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -8377,12 +8377,12 @@
       "n": "Ferrari NV",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 385.45,
+      "p": 384.85,
       "cur": "EUR",
       "dcf": 465.0,
-      "up": 20.6,
-      "dmin": 44.9,
-      "smax": 1.3,
+      "up": 20.8,
+      "dmin": 44.7,
+      "smax": 1.5,
       "s": [
         3,
         5,
@@ -8593,11 +8593,11 @@
       "n": "Leonardo SpA",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 60.71,
+      "p": 60.66,
       "cur": "EUR",
       "dcf": 30.0,
-      "up": -50.6,
-      "dmin": 37.2,
+      "up": -50.5,
+      "dmin": 37.1,
       "smax": 7.3,
       "s": [
         4,
@@ -8809,12 +8809,12 @@
       "n": "Prysmian SpA",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 105.0,
+      "p": 104.45,
       "cur": "EUR",
       "dcf": 72.0,
-      "up": -31.4,
-      "dmin": 25.0,
-      "smax": 33.2,
+      "up": -31.1,
+      "dmin": 24.3,
+      "smax": 33.6,
       "s": [
         4,
         5,
@@ -9025,11 +9025,11 @@
       "n": "Stellantis NV",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 2.95,
+      "p": 2.94,
       "cur": "EUR",
       "dcf": 14.5,
-      "up": 391.5,
-      "dmin": 22.8,
+      "up": 393.2,
+      "dmin": 22.6,
       "smax": 70.1,
       "s": [
         5,
@@ -9241,12 +9241,12 @@
       "n": "Hermes International",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 1195.0,
+      "p": 1192.5,
       "cur": "EUR",
       "dcf": 2350.0,
-      "up": 96.7,
-      "dmin": 3.5,
-      "smax": 47.5,
+      "up": 97.1,
+      "dmin": 3.3,
+      "smax": 47.6,
       "s": [
         3,
         5,
@@ -9257,7 +9257,7 @@
       "chk": {},
       "fund": {
         "evEbitda": 16.14,
-        "trailingPE": 27.767443,
+        "trailingPE": 27.732557,
         "forwardPE": 24.539165,
         "netIncome": 4515999744,
         "totalRevenue": 16131000320,
@@ -9268,7 +9268,7 @@
         "debtToEquity": 11.984,
         "revenueGrowth": 0.016,
         "targetMean": 1447.0125,
-        "pe": 27.767443
+        "pe": 27.732557
       }
     },
     {
@@ -9276,11 +9276,11 @@
       "n": "L'Oreal SA",
       "sec": "Consumer Defensive",
       "m": "Europa",
-      "p": 455.55,
+      "p": 455.25,
       "cur": "EUR",
       "dcf": 390.0,
-      "up": -14.4,
-      "dmin": 37.1,
+      "up": -14.3,
+      "dmin": 37.0,
       "smax": 3.0,
       "s": [
         3,
@@ -9453,7 +9453,7 @@
       },
       "fund": {
         "evEbitda": 24.384,
-        "trailingPE": 38.67148,
+        "trailingPE": 38.64177,
         "forwardPE": 29.725391,
         "netIncome": 6306299904,
         "totalRevenue": 45354799104,
@@ -9464,7 +9464,7 @@
         "debtToEquity": 49.316,
         "revenueGrowth": 0.058,
         "targetMean": 459.41666,
-        "pe": 38.67148
+        "pe": 38.64177
       }
     },
     {
@@ -9688,12 +9688,12 @@
       "n": "Terna SpA",
       "sec": "Utilities",
       "m": "Europa",
-      "p": 9.54,
+      "p": 9.52,
       "cur": "EUR",
       "dcf": 8.4,
-      "up": -11.9,
-      "dmin": 11.7,
-      "smax": 7.2,
+      "up": -11.8,
+      "dmin": 11.5,
+      "smax": 7.4,
       "s": [
         4,
         3,
@@ -9908,7 +9908,7 @@
       "cur": "EUR",
       "dcf": 4.9,
       "up": -18.7,
-      "dmin": 13.2,
+      "dmin": 13.1,
       "smax": 9.7,
       "s": [
         5,
@@ -10120,12 +10120,12 @@
       "n": "Airbus SE",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 210.05,
+      "p": 209.55,
       "cur": "EUR",
       "dcf": 227.91,
-      "up": 8.5,
-      "dmin": 35.9,
-      "smax": 3.3,
+      "up": 8.8,
+      "dmin": 35.6,
+      "smax": 3.6,
       "s": [
         3,
         4,
@@ -10336,11 +10336,11 @@
       "n": "Sanofi SA",
       "sec": "Healthcare",
       "m": "Europa",
-      "p": 99.98,
+      "p": 100.02,
       "cur": "EUR",
       "dcf": 112.91,
       "up": 12.9,
-      "dmin": 43.3,
+      "dmin": 43.4,
       "smax": 2.3,
       "s": [
         3,
@@ -10552,12 +10552,12 @@
       "n": "Schneider Electric SE",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 235.15,
+      "p": 234.65,
       "cur": "EUR",
       "dcf": 255.24,
-      "up": 8.5,
-      "dmin": 9.1,
-      "smax": 24.7,
+      "up": 8.8,
+      "dmin": 8.9,
+      "smax": 24.9,
       "s": [
         3,
         4,
@@ -10729,7 +10729,7 @@
       },
       "fund": {
         "evEbitda": 17.231,
-        "trailingPE": 28.211285,
+        "trailingPE": 28.163267,
         "forwardPE": 17.681793,
         "netIncome": 4737999872,
         "totalRevenue": 42041999360,
@@ -10740,7 +10740,7 @@
         "debtToEquity": 84.124,
         "revenueGrowth": 0.098,
         "targetMean": 315.18042,
-        "pe": 28.211285
+        "pe": 28.163267
       }
     },
     {
@@ -10748,12 +10748,12 @@
       "n": "BNP Paribas SA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 95.6,
+      "p": 95.96,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 29.0,
-      "smax": 13.2,
+      "dmin": 29.5,
+      "smax": 12.9,
       "s": [
         3,
         4,
@@ -10925,7 +10925,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 8.299479,
+        "trailingPE": 8.322048,
         "forwardPE": 6.8840904,
         "netIncome": 3456000000.0,
         "totalRevenue": 13757000000.0,
@@ -10937,7 +10937,7 @@
         "revenueGrowth": 0.097,
         "targetMean": 121.49789,
         "quarter": "2026-09-30",
-        "pe": 8.299479,
+        "pe": 8.322048,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -10963,12 +10963,12 @@
       "n": "Deutsche Telekom AG",
       "sec": "Communication Services",
       "m": "Europa",
-      "p": 29.19,
+      "p": 29.15,
       "cur": "EUR",
       "dcf": 31.29,
-      "up": 7.2,
-      "dmin": 24.1,
-      "smax": 12.3,
+      "up": 7.3,
+      "dmin": 23.9,
+      "smax": 12.4,
       "s": [
         3,
         4,
@@ -11179,12 +11179,12 @@
       "n": "Munich Re",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 595.8,
+      "p": 594.8,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 36.2,
-      "smax": 1.2,
+      "dmin": 36.0,
+      "smax": 1.3,
       "s": [
         3,
         4,
@@ -11395,11 +11395,11 @@
       "n": "Adidas AG",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 163.4,
+      "p": 163.25,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 28.1,
+      "dmin": 28.0,
       "smax": 13.5,
       "s": [
         3,
@@ -11666,12 +11666,12 @@
       "n": "Bayerische Motoren Werke AG",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 62.06,
+      "p": 62.04,
       "cur": "EUR",
       "dcf": 68.01,
       "up": 9.6,
       "dmin": 19.4,
-      "smax": 32.5,
+      "smax": 32.6,
       "s": [
         3,
         4,
@@ -11882,12 +11882,12 @@
       "n": "BASF SE",
       "sec": "Basic Materials",
       "m": "Europa",
-      "p": 50.62,
+      "p": 50.5,
       "cur": "EUR",
       "dcf": 56.55,
-      "up": 11.7,
-      "dmin": 21.8,
-      "smax": 10.5,
+      "up": 12.0,
+      "dmin": 21.5,
+      "smax": 10.7,
       "s": [
         3,
         4,
@@ -12098,12 +12098,12 @@
       "n": "Bouygues SA",
       "sec": "Industrials",
       "m": "Europa",
-      "p": 48.43,
+      "p": 48.48,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 21.9,
-      "smax": 9.0,
+      "dmin": 22.0,
+      "smax": 8.9,
       "s": [
         3,
         4,
@@ -12153,12 +12153,12 @@
       "n": "Capgemini SE",
       "sec": "Technology",
       "m": "Europa",
-      "p": 128.9,
+      "p": 128.15,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 50.5,
-      "smax": 12.9,
+      "dmin": 49.7,
+      "smax": 13.4,
       "s": [
         3,
         4,
@@ -12169,7 +12169,7 @@
       "chk": {},
       "fund": {
         "evEbitda": 9.532,
-        "trailingPE": 16.39949,
+        "trailingPE": 16.29771,
         "forwardPE": 8.528868,
         "netIncome": 1375000064,
         "totalRevenue": 23439998976,
@@ -12180,7 +12180,7 @@
         "debtToEquity": 87.509,
         "revenueGrowth": 0.088,
         "targetMean": 151.11472,
-        "pe": 16.39949
+        "pe": 16.29771
       }
     },
     {
@@ -12188,12 +12188,12 @@
       "n": "Kering SA",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 150.12,
+      "p": 149.98,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.9,
-      "smax": 52.5,
+      "dmin": 0.8,
+      "smax": 52.6,
       "s": [
         3,
         4,
@@ -12204,7 +12204,7 @@
       "chk": {},
       "fund": {
         "evEbitda": 11.417,
-        "trailingPE": 17.852089,
+        "trailingPE": 17.830687,
         "forwardPE": 18.038265,
         "netIncome": -322000000,
         "totalRevenue": 14456000512,
@@ -12215,7 +12215,7 @@
         "debtToEquity": 116.567,
         "revenueGrowth": -0.029,
         "targetMean": 228.49231,
-        "pe": 17.852089
+        "pe": 17.830687
       }
     },
     {
@@ -12223,12 +12223,12 @@
       "n": "Pernod Ricard SA",
       "sec": "Consumer Defensive",
       "m": "Europa",
-      "p": 67.88,
+      "p": 68.02,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 24.2,
-      "smax": 16.9,
+      "dmin": 24.5,
+      "smax": 16.8,
       "s": [
         3,
         4,
@@ -12239,7 +12239,7 @@
       "chk": {},
       "fund": {
         "evEbitda": 10.963,
-        "trailingPE": 14.230607,
+        "trailingPE": 14.247379,
         "forwardPE": 11.879959,
         "netIncome": 1203000064,
         "totalRevenue": 9404000256,
@@ -12250,7 +12250,7 @@
         "debtToEquity": 76.644,
         "revenueGrowth": -0.132,
         "targetMean": 80.07895,
-        "pe": 14.230607
+        "pe": 14.247379
       }
     },
     {
@@ -12262,8 +12262,8 @@
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.1,
-      "smax": 11.9,
+      "dmin": 6.9,
+      "smax": 12.1,
       "s": [
         3,
         4,
@@ -12435,7 +12435,7 @@
       },
       "fund": {
         "evEbitda": 6.44,
-        "trailingPE": 10.476191,
+        "trailingPE": 10.452381,
         "forwardPE": 10.9854355,
         "netIncome": 655000000,
         "totalRevenue": 17592000512,
@@ -12446,7 +12446,7 @@
         "debtToEquity": 118.56,
         "revenueGrowth": null,
         "targetMean": 2.6375,
-        "pe": 10.476191
+        "pe": 10.452381
       }
     },
     {
@@ -12454,12 +12454,12 @@
       "n": "Unipol Gruppo SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 29.08,
+      "p": 29.03,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 67.1,
-      "smax": 1.2,
+      "dmin": 66.8,
+      "smax": 1.4,
       "s": [
         3,
         4,
@@ -12470,7 +12470,7 @@
       "chk": {},
       "fund": {
         "evEbitda": 6.97,
-        "trailingPE": 12.534483,
+        "trailingPE": 12.49569,
         "forwardPE": 12.520029,
         "netIncome": 1696999936,
         "totalRevenue": 11680000000,
@@ -12481,7 +12481,7 @@
         "debtToEquity": 40.819,
         "revenueGrowth": 0.057,
         "targetMean": 31.57143,
-        "pe": 12.534483
+        "pe": 12.49569
       }
     },
     {
@@ -12489,12 +12489,12 @@
       "n": "Assicurazioni Generali SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 45.96,
+      "p": 45.93,
       "cur": "EUR",
       "dcf": 50.32,
-      "up": 9.5,
-      "dmin": 49.7,
-      "smax": 0.6,
+      "up": 9.6,
+      "dmin": 49.6,
+      "smax": 0.7,
       "s": [
         3,
         4,
@@ -12666,7 +12666,7 @@
       },
       "fund": {
         "evEbitda": 13.003,
-        "trailingPE": 15.569491,
+        "trailingPE": 15.562712,
         "forwardPE": 12.718193,
         "netIncome": 4526000128,
         "totalRevenue": 59320000512,
@@ -12677,7 +12677,7 @@
         "debtToEquity": 118.93,
         "revenueGrowth": 0.054,
         "targetMean": 44.775,
-        "pe": 15.569491
+        "pe": 15.562712
       }
     },
     {
@@ -12888,12 +12888,12 @@
       "n": "Banca Mediolanum SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 21.4,
+      "p": 21.42,
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 41.4,
-      "smax": 11.9,
+      "dmin": 41.5,
+      "smax": 11.8,
       "s": [
         3,
         4,
@@ -12904,7 +12904,7 @@
       "chk": {},
       "fund": {
         "evEbitda": null,
-        "trailingPE": 12.090395,
+        "trailingPE": 12.084745,
         "forwardPE": 12.294479,
         "netIncome": 511859000.0,
         "totalRevenue": 801598000.0,
@@ -12916,7 +12916,7 @@
         "revenueGrowth": 0.106,
         "targetMean": 26.225,
         "quarter": "2025-12-31",
-        "pe": 12.090395,
+        "pe": 12.084745,
         "quarterlyHistory": [
           {
             "quarter": "2025-12-31",
@@ -12997,12 +12997,12 @@
       "n": "Amplifon SpA",
       "sec": "Healthcare",
       "m": "Europa",
-      "p": 13.13,
+      "p": 13.16,
       "cur": "EUR",
       "dcf": 14.52,
-      "up": 10.6,
-      "dmin": 72.1,
-      "smax": 6.3,
+      "up": 10.3,
+      "dmin": 72.5,
+      "smax": 6.1,
       "s": [
         3,
         4,
@@ -13213,12 +13213,12 @@
       "n": "Moncler SpA",
       "sec": "Consumer Cyclical",
       "m": "Europa",
-      "p": 35.86,
+      "p": 35.75,
       "cur": "EUR",
       "dcf": 40.85,
-      "up": 13.9,
-      "dmin": 3.8,
-      "smax": 37.8,
+      "up": 14.3,
+      "dmin": 3.4,
+      "smax": 38.0,
       "s": [
         3,
         4,
@@ -13390,7 +13390,7 @@
       },
       "fund": {
         "evEbitda": 10.765,
-        "trailingPE": 15.251064,
+        "trailingPE": 15.204256,
         "forwardPE": 14.093648,
         "netIncome": 637921984,
         "totalRevenue": 3196375040,
@@ -13401,7 +13401,7 @@
         "debtToEquity": 33.88,
         "revenueGrowth": 0.052,
         "targetMean": 54.128,
-        "pe": 15.251064
+        "pe": 15.204256
       }
     },
     {
@@ -13409,12 +13409,12 @@
       "n": "Buzzi SpA",
       "sec": "Basic Materials",
       "m": "Europa",
-      "p": 44.72,
+      "p": 44.94,
       "cur": "EUR",
       "dcf": 48.9,
-      "up": 9.3,
-      "dmin": 25.9,
-      "smax": 17.0,
+      "up": 8.8,
+      "dmin": 26.5,
+      "smax": 16.6,
       "s": [
         3,
         4,
@@ -13586,7 +13586,7 @@
       },
       "fund": {
         "evEbitda": 6.177,
-        "trailingPE": 9.340293,
+        "trailingPE": 9.36952,
         "forwardPE": 8.80845,
         "netIncome": 859011008,
         "totalRevenue": 4529731072,
@@ -13597,7 +13597,7 @@
         "debtToEquity": 6.827,
         "revenueGrowth": 0.001,
         "targetMean": 47.73529,
-        "pe": 9.340293
+        "pe": 9.36952
       }
     },
     {
@@ -13605,12 +13605,12 @@
       "n": "Nexi SpA",
       "sec": "Financial Services",
       "m": "Europa",
-      "p": 4.5,
+      "p": 4.49,
       "cur": "EUR",
       "dcf": 4.83,
-      "up": 7.3,
-      "dmin": 85.2,
-      "smax": 4.9,
+      "up": 7.6,
+      "dmin": 85.0,
+      "smax": 5.0,
       "s": [
         3,
         4,
@@ -13782,7 +13782,7 @@
       },
       "fund": {
         "evEbitda": 7.64,
-        "trailingPE": 6.808653,
+        "trailingPE": 6.793515,
         "forwardPE": 6.3394036,
         "netIncome": -3364000000,
         "totalRevenue": 6321999872,
@@ -13793,7 +13793,7 @@
         "debtToEquity": 86.669,
         "revenueGrowth": 0.016,
         "targetMean": 4.31235,
-        "pe": 6.808653
+        "pe": 6.793515
       }
     },
     {
@@ -30594,7 +30594,7 @@
       "chk": {},
       "fund": {
         "evEbitda": -0.893,
-        "trailingPE": 1.7503126,
+        "trailingPE": 1.6972727,
         "forwardPE": null,
         "netIncome": 577826,
         "totalRevenue": 30561200,
@@ -30605,7 +30605,7 @@
         "debtToEquity": 6.408,
         "revenueGrowth": -0.637,
         "targetMean": null,
-        "pe": 1.7503126
+        "pe": 1.6972727
       }
     },
     {
