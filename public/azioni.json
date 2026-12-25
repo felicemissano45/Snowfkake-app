@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T09:46:09.351357+00:00",
+  "updatedAt": "2026-12-25T10:45:15.004244+00:00",
   "azioni": [
     {
       "t": "CRDO",
@@ -7064,7 +7064,7 @@
       },
       "fund": {
         "evEbitda": 10.5,
-        "trailingPE": 16.979073,
+        "trailingPE": 17.010027,
         "forwardPE": 15.393312,
         "netIncome": 10876999680,
         "totalRevenue": 79641001984,
@@ -7075,7 +7075,7 @@
         "debtToEquity": 53.306,
         "revenueGrowth": -0.029,
         "targetMean": 475.3185,
-        "pe": 16.979073
+        "pe": 17.010027
       }
     },
     {
@@ -8339,7 +8339,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 10.87367,
+        "trailingPE": 10.745071,
         "forwardPE": 8.523312,
         "netIncome": 3307000000.0,
         "totalRevenue": 6902000000.0,
@@ -8351,7 +8351,7 @@
         "revenueGrowth": 0.116,
         "targetMean": 100.75737,
         "quarter": "2026-09-30",
-        "pe": 10.87367,
+        "pe": 10.745071,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -9257,7 +9257,7 @@
       "chk": {},
       "fund": {
         "evEbitda": 16.496,
-        "trailingPE": 28.069767,
+        "trailingPE": 28.326683,
         "forwardPE": 24.539165,
         "netIncome": 4515999744,
         "totalRevenue": 16131000320,
@@ -9268,7 +9268,7 @@
         "debtToEquity": 11.984,
         "revenueGrowth": 0.016,
         "targetMean": 1447.0125,
-        "pe": 28.069767
+        "pe": 28.326683
       }
     },
     {
@@ -12169,7 +12169,7 @@
       "chk": {},
       "fund": {
         "evEbitda": 9.657,
-        "trailingPE": 16.507633,
+        "trailingPE": 15.881273,
         "forwardPE": 8.528868,
         "netIncome": 1375000064,
         "totalRevenue": 23439998976,
@@ -12180,7 +12180,7 @@
         "debtToEquity": 87.509,
         "revenueGrowth": 0.088,
         "targetMean": 151.11472,
-        "pe": 16.507633
+        "pe": 15.881273
       }
     },
     {
@@ -12435,7 +12435,7 @@
       },
       "fund": {
         "evEbitda": 6.475,
-        "trailingPE": 10.452381,
+        "trailingPE": 9.977272,
         "forwardPE": 10.9854355,
         "netIncome": 655000000,
         "totalRevenue": 17592000512,
@@ -12446,7 +12446,7 @@
         "debtToEquity": 118.56,
         "revenueGrowth": null,
         "targetMean": 2.6375,
-        "pe": 10.452381
+        "pe": 9.977272
       }
     },
     {
@@ -12904,7 +12904,7 @@
       "chk": {},
       "fund": {
         "evEbitda": null,
-        "trailingPE": 11.977529,
+        "trailingPE": 12.0451975,
         "forwardPE": 12.294479,
         "netIncome": 511859000.0,
         "totalRevenue": 801598000.0,
@@ -12916,7 +12916,7 @@
         "revenueGrowth": 0.106,
         "targetMean": 26.225,
         "quarter": "2025-12-31",
-        "pe": 11.977529,
+        "pe": 12.0451975,
         "quarterlyHistory": [
           {
             "quarter": "2025-12-31",
@@ -12946,8 +12946,8 @@
       "cur": "EUR",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 2.9,
-      "smax": 2.0,
+      "dmin": 0.0,
+      "smax": 0.4,
       "s": [
         3,
         4,
@@ -13390,7 +13390,7 @@
       },
       "fund": {
         "evEbitda": 10.83,
-        "trailingPE": 15.276597,
+        "trailingPE": 15.341882,
         "forwardPE": 14.093648,
         "netIncome": 637921984,
         "totalRevenue": 3196375040,
@@ -13401,7 +13401,7 @@
         "debtToEquity": 33.88,
         "revenueGrowth": 0.052,
         "targetMean": 54.128,
-        "pe": 15.276597
+        "pe": 15.341882
       }
     },
     {
@@ -26657,7 +26657,7 @@
       "chk": {},
       "fund": {
         "evEbitda": -0.359,
-        "trailingPE": 0.0002589695,
+        "trailingPE": 0.00025925977,
         "forwardPE": null,
         "netIncome": -13542330,
         "totalRevenue": 62274980,
@@ -26668,7 +26668,7 @@
         "debtToEquity": 11.412,
         "revenueGrowth": -0.386,
         "targetMean": null,
-        "pe": 0.0002589695
+        "pe": 0.00025925977
       }
     },
     {
@@ -30595,7 +30595,7 @@
       "chk": {},
       "fund": {
         "evEbitda": -0.882,
-        "trailingPE": 1.6035293,
+        "trailingPE": 1.6521211,
         "forwardPE": null,
         "netIncome": 577826,
         "totalRevenue": 30561200,
@@ -30606,7 +30606,7 @@
         "debtToEquity": 6.408,
         "revenueGrowth": -0.637,
         "targetMean": null,
-        "pe": 1.6035293
+        "pe": 1.6521211
       }
     },
     {
@@ -42907,7 +42907,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 10.4425,
+        "trailingPE": 10.262899,
         "forwardPE": 8.74928,
         "netIncome": 36434000.0,
         "totalRevenue": 101515000.0,
@@ -42919,7 +42919,7 @@
         "revenueGrowth": 0.221,
         "targetMean": 56.0,
         "quarter": "2026-09-30",
-        "pe": 10.4425,
+        "pe": 10.262899,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -57936,7 +57936,7 @@
         ]
       },
       "fund": {
-        "evEbitda": -7.995,
+        "evEbitda": -7.911,
         "trailingPE": -18.179247,
         "forwardPE": -13.64151,
         "netIncome": -48978000,
@@ -64677,7 +64677,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 7.231707,
+        "trailingPE": 7.317374,
         "forwardPE": 5.2738805,
         "netIncome": 95350000.0,
         "totalRevenue": 744314000.0,
@@ -64689,7 +64689,7 @@
         "revenueGrowth": 0.801,
         "targetMean": 129.25,
         "quarter": "2026-09-30",
-        "pe": 7.231707,
+        "pe": 7.317374,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -67131,7 +67131,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 11.554622,
+        "trailingPE": 11.044177,
         "forwardPE": null,
         "netIncome": 2523000.0,
         "totalRevenue": 8401000.0,
@@ -67143,7 +67143,7 @@
         "revenueGrowth": 0.044,
         "targetMean": null,
         "quarter": "2026-09-30",
-        "pe": 11.554622,
+        "pe": 11.044177,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -69338,7 +69338,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 9.102273,
+        "trailingPE": 9.286957,
         "forwardPE": 7.8887744,
         "netIncome": 10184000.0,
         "totalRevenue": 30370000.0,
@@ -69350,7 +69350,7 @@
         "revenueGrowth": null,
         "targetMean": 41.0,
         "quarter": "2026-09-30",
-        "pe": 9.102273,
+        "pe": 9.286957,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -75085,7 +75085,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 13.180481,
+        "trailingPE": 13.110372,
         "forwardPE": 12.456171,
         "netIncome": 67254000.0,
         "totalRevenue": 187385000.0,
@@ -75097,7 +75097,7 @@
         "revenueGrowth": 0.077,
         "targetMean": 122.33333,
         "quarter": "2026-09-30",
-        "pe": 13.180481,
+        "pe": 13.110372,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -75586,7 +75586,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 16.311926,
+        "trailingPE": 16.616823,
         "forwardPE": 7.7444935,
         "netIncome": 13457693,
         "totalRevenue": 26503580,
@@ -75597,7 +75597,7 @@
         "debtToEquity": 20.05,
         "revenueGrowth": -0.002,
         "targetMean": null,
-        "pe": 16.311926
+        "pe": 16.616823
       }
     },
     {
@@ -77865,7 +77865,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 11.134079,
+        "trailingPE": 11.01105,
         "forwardPE": 10.4,
         "netIncome": 14016000.0,
         "totalRevenue": 46046000.0,
@@ -77877,7 +77877,7 @@
         "revenueGrowth": -0.052,
         "targetMean": 24.75,
         "quarter": "2026-09-30",
-        "pe": 11.134079,
+        "pe": 11.01105,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -80089,8 +80089,8 @@
       ],
       "chk": {},
       "fund": {
-        "pe": 0.0027986844,
-        "trailingPE": 0.0027986844,
+        "pe": 0.0034713368,
+        "trailingPE": 0.0034713368,
         "evEbitda": 0.346,
         "roe": -0.41997
       }
@@ -84410,8 +84410,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 10.642384,
-        "trailingPE": 10.642384,
+        "pe": 10.695507,
+        "trailingPE": 10.695507,
         "netIncome": 36387000.0,
         "totalRevenue": 117939000.0,
         "freeCashflow": 40088000.0,
@@ -85926,8 +85926,8 @@
       ],
       "chk": {},
       "fund": {
-        "pe": 0.03416459,
-        "trailingPE": 0.03416459,
+        "pe": 0.03088368,
+        "trailingPE": 0.03088368,
         "evEbitda": -0.955,
         "roe": -0.30751
       }
@@ -92242,8 +92242,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 10.19964,
-        "trailingPE": 10.19964,
+        "pe": 10.227231,
+        "trailingPE": 10.227231,
         "netIncome": 159853000.0,
         "totalRevenue": 550782000.0,
         "freeCashflow": 279990000.0,
@@ -92979,8 +92979,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.116732,
-        "trailingPE": 9.116732,
+        "pe": 8.841509,
+        "trailingPE": 8.841509,
         "netIncome": 3321000.0,
         "totalRevenue": 13673000.0,
         "freeCashflow": 6247000.0,
@@ -93362,8 +93362,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 8.486434,
-        "trailingPE": 8.486434,
+        "pe": 8.541612,
+        "trailingPE": 8.541612,
         "netIncome": 242385000.0,
         "totalRevenue": 834918000.0,
         "freeCashflow": 218594000.0,
@@ -93601,8 +93601,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 13.323232,
-        "trailingPE": 13.323232,
+        "pe": 13.234114,
+        "trailingPE": 13.234114,
         "netIncome": 1019000.0,
         "totalRevenue": 22468000.0,
         "freeCashflow": 5462000.0,
@@ -100247,8 +100247,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 13.045752,
-        "trailingPE": 13.045752,
+        "pe": 13.306666,
+        "trailingPE": 13.306666,
         "netIncome": 3436000.0,
         "totalRevenue": 9758000.0,
         "freeCashflow": 742000.0,
@@ -102751,8 +102751,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 10.204545,
-        "trailingPE": 10.204545,
+        "pe": 10.127819,
+        "trailingPE": 10.127819,
         "netIncome": 22821000.0,
         "totalRevenue": 66888000.0,
         "freeCashflow": 33309000.0,
@@ -106877,8 +106877,8 @@
       },
       "fund": {
         "quarter": "2026-06-30",
-        "pe": 7.910319,
-        "trailingPE": 7.910319,
+        "pe": 7.9592085,
+        "trailingPE": 7.9592085,
         "netIncome": 28969000.0,
         "totalRevenue": 156125000.0,
         "freeCashflow": 19848000.0,
@@ -108039,8 +108039,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 10.363117,
-        "trailingPE": 10.363117,
+        "pe": 10.057195,
+        "trailingPE": 10.057195,
         "netIncome": 95174000.0,
         "totalRevenue": 254648000.0,
         "freeCashflow": 80727000.0,
@@ -108298,8 +108298,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 17.166668,
-        "trailingPE": 17.166668,
+        "pe": 17.080402,
+        "trailingPE": 17.080402,
         "netIncome": 116242000.0,
         "totalRevenue": 285656000.0,
         "freeCashflow": 147397000.0,
@@ -108507,8 +108507,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 10.435672,
-        "trailingPE": 10.435672,
+        "pe": 10.405247,
+        "trailingPE": 10.405247,
         "netIncome": 5327000.0,
         "totalRevenue": 15521000.0,
         "freeCashflow": -2768000.0,
@@ -109979,8 +109979,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 11.419192,
-        "trailingPE": 11.419192,
+        "pe": 11.506361,
+        "trailingPE": 11.506361,
         "netIncome": 154990000.0,
         "totalRevenue": 498440000.0,
         "freeCashflow": 181037000.0,
@@ -110938,8 +110938,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 12.189041,
-        "trailingPE": 12.189041,
+        "pe": 12.155738,
+        "trailingPE": 12.155738,
         "netIncome": 16940000.0,
         "totalRevenue": 61881000.0,
         "freeCashflow": 29156000.0,
@@ -112250,8 +112250,8 @@
         ]
       },
       "fund": {
-        "pe": 22.15619,
-        "trailingPE": 22.15619,
+        "pe": 22.63035,
+        "trailingPE": 22.63035,
         "evEbitda": 17.625,
         "roe": 0.23544
       }
@@ -113003,8 +113003,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 7.3494897,
-        "trailingPE": 7.3494897,
+        "pe": 7.3871794,
+        "trailingPE": 7.3871794,
         "netIncome": 28061000.0,
         "totalRevenue": 86341000.0,
         "freeCashflow": 3643000.0,
@@ -114693,8 +114693,8 @@
         ]
       },
       "fund": {
-        "pe": 30.076925,
-        "trailingPE": 30.076925,
+        "pe": 28.962963,
+        "trailingPE": 28.962963,
         "evEbitda": 36.236,
         "roe": 0.34046
       }
@@ -119288,8 +119288,8 @@
       },
       "fund": {
         "quarter": "2026-06-30",
-        "pe": 10.294118,
-        "trailingPE": 10.294118,
+        "pe": 10.144928,
+        "trailingPE": 10.144928,
         "netIncome": 23570000.0,
         "totalRevenue": 59520000.0,
         "freeCashflow": 15679000.0,
@@ -123590,8 +123590,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 8.78481,
-        "trailingPE": 8.78481,
+        "pe": 8.707654,
+        "trailingPE": 8.707654,
         "netIncome": 12707000.0,
         "totalRevenue": 31695000.0,
         "freeCashflow": 10747000.0,
@@ -125244,8 +125244,8 @@
         ]
       },
       "fund": {
-        "pe": 2.4340277,
-        "trailingPE": 2.4340277,
+        "pe": 2.442509,
+        "trailingPE": 2.442509,
         "roe": 0.34390998
       }
     },
@@ -125454,8 +125454,8 @@
         ]
       },
       "fund": {
-        "pe": 2.630435,
-        "trailingPE": 2.630435,
+        "pe": 2.643204,
+        "trailingPE": 2.643204,
         "roe": 0.36298
       }
     },
@@ -128221,8 +128221,8 @@
       ],
       "chk": {},
       "fund": {
-        "pe": 1.9424,
-        "trailingPE": 1.9424,
+        "pe": 2.312381,
+        "trailingPE": 2.312381,
         "evEbitda": 5.579,
         "roe": 0.08217
       }
@@ -132937,8 +132937,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 9.250872,
-        "trailingPE": 9.250872,
+        "pe": 9.155171,
+        "trailingPE": 9.155171,
         "netIncome": 31399000.0,
         "totalRevenue": 102800000.0,
         "freeCashflow": 84903000.0,
@@ -135160,8 +135160,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 8.472677,
-        "trailingPE": 8.472677,
+        "pe": 8.5662985,
+        "trailingPE": 8.5662985,
         "netIncome": 14545000.0,
         "totalRevenue": 45190000.0,
         "freeCashflow": 14572000.0,
@@ -381553,8 +381553,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 3.5,
-      "smax": 7.7,
+      "dmin": 5.1,
+      "smax": 97.3,
       "s": [
         3,
         4,
@@ -396995,8 +396995,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 0.8,
-      "smax": 7.1,
+      "dmin": 45.7,
+      "smax": 97.0,
       "s": [
         3,
         4,
@@ -461073,8 +461073,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 7.9,
-      "smax": 1.5,
+      "dmin": 54.7,
+      "smax": 100.0,
       "s": [
         3,
         4,
@@ -768170,8 +768170,8 @@
       "cur": "USD",
       "dcf": 0.0,
       "up": 0.0,
-      "dmin": 4.2,
-      "smax": 0.0,
+      "dmin": 16.8,
+      "smax": 92.8,
       "s": [
         3,
         4,
