@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:51:00.315897+00:00",
+  "updatedAt": "2026-12-25T09:46:09.351357+00:00",
   "azioni": [
     {
       "t": "CRDO",
@@ -10925,7 +10925,7 @@
       },
       "fund": {
         "evEbitda": null,
-        "trailingPE": 8.370728,
+        "trailingPE": 8.35608,
         "forwardPE": 6.8840904,
         "netIncome": 3456000000.0,
         "totalRevenue": 13757000000.0,
@@ -10937,7 +10937,7 @@
         "revenueGrowth": 0.097,
         "targetMean": 121.49789,
         "quarter": "2026-09-30",
-        "pe": 8.370728,
+        "pe": 8.35608,
         "quarterlyHistory": [
           {
             "quarter": "2026-09-30",
@@ -92785,8 +92785,8 @@
       },
       "fund": {
         "quarter": "2025-08-31",
-        "pe": 352.42856,
-        "trailingPE": 352.42856,
+        "pe": 308.375,
+        "trailingPE": 308.375,
         "netIncome": -145852.0,
         "roe": -0.0005,
         "quarterlyHistory": [
@@ -98237,8 +98237,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 11.909091,
-        "trailingPE": 11.909091,
+        "pe": 11.881394,
+        "trailingPE": 11.881394,
         "netIncome": 10203000.0,
         "totalRevenue": 23370000.0,
         "freeCashflow": 14413000.0,
@@ -108927,8 +108927,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 10.1843,
-        "trailingPE": 10.1843,
+        "pe": 10.115254,
+        "trailingPE": 10.115254,
         "netIncome": 10868147.0,
         "totalRevenue": 25186392.0,
         "freeCashflow": 8970069.0,
@@ -118870,8 +118870,8 @@
       },
       "fund": {
         "quarter": "2026-09-30",
-        "pe": 8.872832,
-        "trailingPE": 8.872832,
+        "pe": 8.847262,
+        "trailingPE": 8.847262,
         "netIncome": 6033000.0,
         "totalRevenue": 16507000.0,
         "freeCashflow": 8397000.0,
@@ -121099,8 +121099,8 @@
         ]
       },
       "fund": {
-        "pe": 2.4630044,
-        "trailingPE": 2.4630044,
+        "pe": 2.4574945,
+        "trailingPE": 2.4574945,
         "roe": 0.35322
       }
     },
